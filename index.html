@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دفترچه ثبت و تحلیل زمان</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg: #f4f2ed;
+      --card: #fffdf9;
+      --soft-box: #f8f6f1;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e2d8;
+      --success: #15803d;
+      --success-hover: #166534;
+      --danger: #b91c1c;
+      --danger-hover: #991b1b;
+      --font-ui: 'Vazirmatn', Tahoma, sans-serif;
+      --font-num: 'JetBrains Mono', 'Vazirmatn', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px;
+      font-size: 16px;
+      line-height: 1.8;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.05);
+      margin-bottom: 22px;
+      border: 1.5px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 6px 0;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    h4 {
+      margin: 0 0 10px 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .date-strip {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--soft-box);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .date-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #292524;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #d6d3d1;
+      font-size: 15.5px;
+      font-weight: 500;
+      background: #fff;
+      color: var(--text);
+      min-height: 48px;
+    }
+
+    input[type="date"],
+    input.time-24 {
+      font-family: var(--font-num);
+      font-size: 14.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input.time-24 {
+      direction: ltr;
+      text-align: center;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      min-height: 48px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:hover { background: var(--primary-hover); }
+
+    button.success { background: var(--success); width: auto; }
+    button.success:hover { background: var(--success-hover); }
+
+    button.secondary { background: #57534e; width: auto; }
+    button.secondary:hover { background: #44403c; }
+
+    button.danger {
+      background: var(--danger);
+      width: auto;
+      min-height: 38px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      border-radius: 10px;
+    }
+    button.danger:hover { background: var(--danger-hover); }
+
+    button.outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid #d6d3d1;
+      width: auto;
+      min-height: 42px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    button.outline:hover { background: #f5f5f4; }
+    button.outline.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .helper-bar {
+      background: var(--soft-box);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .timer-display {
+      font-family: var(--font-num);
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      direction: ltr;
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 13px 10px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      background: var(--soft-box);
+      color: #292524;
+      font-weight: 800;
+    }
+
+    td.num-mono {
+      font-family: var(--font-num);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #faf8f5;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 13px; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- صفحه ورود با نام کاربری و رمز عبور -->
+  <div id="login-view" class="card" style="max-width: 440px; margin: 65px auto;">
+    <div style="text-align:center; margin-bottom:22px;">
+      <h2>ورود به دفترچه زمان</h2>
+      <p class="subtitle">نام کاربری و رمز عبور خود را وارد کنید</p>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label>نام کاربری</label>
+      <input type="text" id="username" placeholder="نام کاربری" dir="ltr" autocomplete="off" />
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <label>رمز عبور</label>
+      <input type="password" id="password" placeholder="••••••••" dir="ltr" autocomplete="new-password" onkeydown="if(event.key==='Enter') login()" />
+    </div>
+
+    <button id="login-btn" onclick="login()">ورود به صفحه اصلی</button>
+    <div id="login-error" class="error"></div>
+  </div>
+
+  <!-- صفحه اصلی -->
+  <div id="app-view" class="hidden">
+
+    <!-- نوار بالا -->
+    <div class="card topbar">
+      <div>
+        <h2>دفترچه ثبت و تحلیل زمان</h2>
+        <p class="subtitle" id="user-label"></p>
+      </div>
+      <div class="actions-row no-print">
+        <button class="success" onclick="exportCSV('filtered')">📥 دانلود فایل اکسل</button>
+        <button class="outline" onclick="exportCSV('all')">📊 دانلود همه داده‌ها</button>
+        <button class="outline" onclick="window.print()">🖨️ چاپ گزارش</button>
+        <button class="secondary" onclick="logout()">خروج</button>
+      </div>
+    </div>
+
+    <!-- ۱. انتخاب تاریخ در بالا (سمت راست) -->
+    <div class="date-strip no-print">
+      <div class="date-controls-right">
+        <div>
+          <label style="margin-bottom:4px;">تاریخ</label>
+          <div style="width:190px;">
+            <input type="date" id="main-date" onchange="onMainDateChange()" title="تاریخ" />
+          </div>
+        </div>
+        <button class="outline" onclick="setTodayDate()" style="margin-top:22px;">امروز</button>
+      </div>
+      <div>
+        <h3 style="margin:0;">انتخاب تاریخ گزارش و ثبت کار</h3>
+        <p class="subtitle">تاریخ را انتخاب کنید تا کارها، جدول و نمودارها بر اساس آن نمایش داده شوند</p>
+      </div>
+    </div>
+
+    <!-- ۲. ثبت کار جدید -->
+    <div class="card no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3 style="margin:0;">ثبت کار جدید</h3>
+          <p class="subtitle">ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="outline" onclick="quickFill(30)">۳۰ دقیقه گذشته تا الان</button>
+          <button class="outline" onclick="quickFill(60)">۱ ساعت گذشته تا الان</button>
+        </div>
+      </div>
+
+      <!-- زمان‌سنج ساده -->
+      <div class="helper-bar">
+        <div>
+          <strong style="font-size:15px;">⏱️ زمان‌سنج ساده:</strong>
+          <span style="font-size:14px; color:var(--muted);">اگر همین الان کاری را شروع می‌کنید، «شروع» و بعد از تمام شدن «پایان» را بزنید.</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="timer-display" id="timer-display">00:00:00</span>
+          <button id="timer-btn" class="success" onclick="toggleTimer()">شروع کار</button>
+        </div>
+      </div>
+
+      <div class="grid-form">
+        <div>
+          <label>ساعت شروع (۲۴ ساعته)</label>
+          <input type="time" id="start-time" class="time-24" step="60" />
+        </div>
+        <div>
+          <label>ساعت پایان (۲۴ ساعته)</label>
+          <input type="time" id="end-time" class="time-24" step="60" />
+        </div>
+        <div>
+          <label>نوع کار / حوزه</label>
+          <select id="category"></select>
+        </div>
+        <div>
+          <label>توضیح کوتاه (اختیاری)</label>
+          <input type="text" id="activity" placeholder="مثلاً: پیاده‌روی، ناهار، استراحت..." onkeydown="if(event.key==='Enter') addLog()" />
+        </div>
+        <div>
+          <button onclick="addLog()">✓ ثبت کار</button>
+        </div>
+      </div>
+      <div id="form-error" class="error"></div>
+    </div>
+
+    <!-- ۳. فهرست کارهای ثبت‌شده -->
+    <div class="card" style="overflow-x:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;">فهرست کارهای ثبت‌شده</h3>
+          <p class="subtitle">کارهایی که تا این لحظه ثبت شده‌اند</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; align-items:center;">
+          <label style="margin:0;">نمایش:</label>
+          <select id="log-filter-mode" onchange="renderLogsTable()" style="width:auto; min-height:42px; padding:8px 12px;">
+            <option value="day">فقط تاریخ انتخابی</option>
+            <option value="week">کل هفته تاریخ انتخابی</option>
+            <option value="month">کل ماه تاریخ انتخابی</option>
+            <option value="all">همه کارها</option>
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>تاریخ</th>
+            <th>شروع</th>
+            <th>پایان</th>
+            <th>مدت</th>
+            <th>حوزه</th>
+            <th>توضیح</th>
+            <th class="no-print">حذف</th>
+          </tr>
+        </thead>
+        <tbody id="logs-body"></tbody>
+      </table>
+    </div>
+
+    <!-- ۴. جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد) -->
+    <div class="card" style="overflow-x:auto;">
+      <h3>جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)</h3>
+      <p class="subtitle" style="margin-bottom:8px;">مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی</p>
+      <table>
+        <thead>
+          <tr>
+            <th>حوزه</th>
+            <th>امروز (تاریخ انتخابی)</th>
+            <th>این هفته</th>
+            <th>این ماه</th>
+            <th>امسال</th>
+            <th>درصد بازه انتخابی</th>
+            <th>درصد کل سال</th>
+          </tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+    </div>
+
+    <!-- ۵. نمودارهای گزارش -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:18px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;" class="no-print">
+          <div style="width:175px;">
+            <input type="date" id="ref-date" onchange="onChartDateChange()" title="تاریخ گزارش" />
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" id="period-tabs">
+            <button class="outline active" data-period="day" onclick="setChartPeriod('day')">امروز</button>
+            <button class="outline" data-period="week" onclick="setChartPeriod('week')">هفتگی</button>
+            <button class="outline" data-period="month" onclick="setChartPeriod('month')">ماهانه</button>
+            <button class="outline" data-period="year" onclick="setChartPeriod('year')">سالانه</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0;">نمودارهای گزارش</h3>
+          <p class="subtitle">بازه زمانی و تاریخ مورد نظر را انتخاب کنید</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
+          <h4 style="text-align:center;" id="pie-title">نمودار دایره‌ای (امروز)</h4>
+          <div class="chart-box">
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+
+        <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
+          <h4 style="text-align:center;" id="bar-title">نمودار ستونی (امروز)</h4>
+          <div class="chart-box">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://uweqwfrvbwwqbjzbdwds.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_iIZDBtUg3YLVX8Cu-vNyMA_boO794or";
+  const INTERNAL_DOMAIN = "timesheet.local";
+
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true
+    }
+  });
+
+  function usernameToAuthEmail(rawUser) {
+    const clean = (rawUser || "").trim().toLowerCase();
+    if (!clean) return "";
+    if (clean.includes("@")) return clean;
+    const safeUser = clean.replace(/[^a-z0-9._-]/g, "");
+    return safeUser ? `${safeUser}@${INTERNAL_DOMAIN}` : "";
+  }
+
+  function extractDisplayUsername(email) {
+    if (!email) return "";
+    if (email.endsWith(`@${INTERNAL_DOMAIN}`)) {
+      return email.replace(`@${INTERNAL_DOMAIN}`, "");
+    }
+    return email;
+  }
+
+  const CATEGORY_CONFIG = [
+    { name: "کار", color: "#1d4ed8" },
+    { name: "بهبودی", color: "#15803d" },
+    { name: "چشم انداز", color: "#7e22ce" },
+    { name: "خانواده", color: "#be185d" },
+    { name: "مراقبت", color: "#0e7490" },
+    { name: "لذت و تفریح", color: "#d97706" },
+    { name: "خواب و استراحت", color: "#4338ca" },
+    { name: "غذا و آشپزی", color: "#ea580c" },
+    { name: "رفت‌وآمد", color: "#0369a1" },
+    { name: "امور خانه و روزمره", color: "#57534e" },
+    { name: "از دست دادن زمان", color: "#b91c1c" }
+  ];
+
+  let allLogs = [];
+  let currentChartPeriod = "day";
+  let pieChartInstance = null;
+  let barChartInstance = null;
+
+  let timerInterval = null;
+  let timerStartTime = null;
+
+  const catSelect = document.getElementById("category");
+  CATEGORY_CONFIG.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.name;
+    opt.textContent = c.name;
+    catSelect.appendChild(opt);
+  });
+
+  function getLocalDateStr(dateObj = new Date()) {
+    const offset = dateObj.getTimezoneOffset();
+    const local = new Date(dateObj.getTime() - (offset * 60 * 1000));
+    return local.toISOString().split("T")[0];
+  }
+
+  function format24Time(dateObj) {
+    const hh = String(dateObj.getHours()).padStart(2, "0");
+    const mm = String(dateObj.getMinutes()).padStart(2, "0");
+    return `${hh}:${mm}`;
+  }
+
+  function parseAndFormat24Time(rawVal) {
+    if (!rawVal) return null;
+    const cleaned = rawVal.trim().replace(/[۰-۹]/g, d => "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)]);
+    let hh, mm;
+
+    if (/^\d{3,4}$/.test(cleaned)) {
+      mm = Number(cleaned.slice(-2));
+      hh = Number(cleaned.slice(0, -2));
+    } else if (/^\d{1,2}:\d{1,2}(:\d{1,2})?$/.test(cleaned)) {
+      const parts = cleaned.split(":");
+      hh = Number(parts[0]);
+      mm = Number(parts[1]);
+    } else {
+      return null;
+    }
+
+    if (Number.isNaN(hh) || Number.isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+      return null;
+    }
+
+    return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  }
+
+  const todayStr = getLocalDateStr();
+  document.getElementById("main-date").value = todayStr;
+  document.getElementById("ref-date").value = todayStr;
+
+  function setTodayDate() {
+    const nowLocal = getLocalDateStr();
+    document.getElementById("main-date").value = nowLocal;
+    document.getElementById("ref-date").value = nowLocal;
+    renderAll();
+  }
+
+  function onMainDateChange() {
+    const chosen = document.getElementById("main-date").value || getLocalDateStr();
+    document.getElementById("ref-date").value = chosen;
+    renderAll();
+  }
+
+  function onChartDateChange() {
+    const chosen = document.getElementById("ref-date").value || getLocalDateStr();
+    document.getElementById("main-date").value = chosen;
+    renderAll();
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById("timer-btn");
+    if (!timerInterval) {
+      timerStartTime = new Date();
+      const startStr = getLocalDateStr(timerStartTime);
+      document.getElementById("main-date").value = startStr;
+      document.getElementById("ref-date").value = startStr;
+      document.getElementById("start-time").value = format24Time(timerStartTime);
+      btn.textContent = "پایان کار";
+      btn.classList.remove("success");
+      btn.classList.add("danger");
+      timerInterval = setInterval(() => {
+        const diffSec = Math.floor((new Date() - timerStartTime) / 1000);
+        const h = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+        const s = String(diffSec % 60).padStart(2, "0");
+        document.getElementById("timer-display").textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      const now = new Date();
+      document.getElementById("end-time").value = format24Time(now);
+      btn.textContent = "شروع کار";
+      btn.classList.remove("danger");
+      btn.classList.add("success");
+      document.getElementById("timer-display").textContent = "00:00:00";
+    }
+  }
+
+  function quickFill(mins) {
+    const now = new Date();
+    const start = new Date(now.getTime() - mins * 60000);
+    const nowStr = getLocalDateStr(now);
+    document.getElementById("main-date").value = nowStr;
+    document.getElementById("ref-date").value = nowStr;
+    document.getElementById("start-time").value = format24Time(start);
+    document.getElementById("end-time").value = format24Time(now);
+  }
+
+  function applyAuthUI(session) {
+    const loginView = document.getElementById("login-view");
+    const appView = document.getElementById("app-view");
+    if (session && session.user) {
+      loginView.classList.add("hidden");
+      appView.classList.remove("hidden");
+      document.getElementById("user-label").textContent = "نام کاربری: " + extractDisplayUsername(session.user.email);
+      fetchLogs();
+    } else {
+      allLogs = [];
+      loginView.classList.remove("hidden");
+      appView.classList.add("hidden");
+      document.getElementById("password").value = "";
+    }
+  }
+
+  async function checkSession() {
+    const { data, error } = await sb.auth.getSession();
+    if (error || !data || !data.session) {
+      applyAuthUI(null);
+      return;
+    }
+    applyAuthUI(data.session);
+  }
+
+  async function login() {
+    const errorEl = document.getElementById("login-error");
+    const loginBtn = document.getElementById("login-btn");
+    errorEl.textContent = "";
+
+    const rawUser = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const authEmail = usernameToAuthEmail(rawUser);
+
+    if (!authEmail || !password) {
+      errorEl.textContent = "لطفاً نام کاربری و رمز عبور را وارد کنید.";
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "در حال ورود...";
+
+    const { data, error } = await sb.auth.signInWithPassword({ email: authEmail, password });
+
+    loginBtn.disabled = false;
+    loginBtn.textContent = "ورود به صفحه اصلی";
+
+    if (error || !data || !data.session) {
+      errorEl.textContent = "نام کاربری یا رمز عبور درست نیست.";
+      applyAuthUI(null);
+      return;
+    }
+
+    applyAuthUI(data.session);
+  }
+
+  async function logout() {
+    await sb.auth.signOut({ scope: "local" });
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith("sb-")) localStorage.removeItem(k);
+    });
+    applyAuthUI(null);
+  }
+
+  async function fetchLogs() {
+    const { data, error } = await sb
+      .from("time_logs")
+      .select("*")
+      .order("log_date", { ascending: false })
+      .order("start_time", { ascending: false });
+    if (!error) {
+      allLogs = data || [];
+      renderAll();
+    }
+  }
+
+  async function addLog() {
+    document.getElementById("form-error").textContent = "";
+    const log_date = document.getElementById("main-date").value || getLocalDateStr();
+    const rawStart = document.getElementById("start-time").value;
+    const rawEnd = document.getElementById("end-time").value;
+    const category = document.getElementById("category").value;
+    const activity = document.getElementById("activity").value.trim();
+
+    if (!log_date || !rawStart || !rawEnd) {
+      document.getElementById("form-error").textContent = "لطفاً ساعت شروع و ساعت پایان را وارد کنید.";
+      return;
+    }
+
+    const start_time = parseAndFormat24Time(rawStart);
+    const end_time = parseAndFormat24Time(rawEnd);
+
+    if (!start_time || !end_time) {
+      document.getElementById("form-error").textContent = "ساعت واردشده درست نیست.";
+      return;
+    }
+
+    const [sh, sm] = start_time.split(":").map(Number);
+    const [eh, em] = end_time.split(":").map(Number);
+    let diff = (eh * 60 + em) - (sh * 60 + sm);
+    if (diff <= 0) diff += 24 * 60;
+
+    const { error } = await sb.from("time_logs").insert([{
+      log_date, start_time, end_time, duration_minutes: diff, category, activity
+    }]);
+
+    if (error) {
+      document.getElementById("form-error").textContent = "خطا در ذخیره کردن: " + error.message;
+    } else {
+      document.getElementById("activity").value = "";
+      document.getElementById("start-time").value = end_time;
+      document.getElementById("end-time").value = "";
+      document.getElementById("ref-date").value = log_date;
+      await fetchLogs();
+    }
+  }
+
+  async function deleteLog(id) {
+    if (!confirm("این مورد حذف شود؟")) return;
+    await sb.from("time_logs").delete().eq("id", id);
+    await fetchLogs();
+  }
+
+  function getWeekRange(dateStr) {
+    const d = new Date(dateStr + "T00:00:00");
+    const day = d.getDay();
+    const diffToSaturday = (day === 6 ? 0 : -(day + 1));
+    const sat = new Date(d);
+    sat.setDate(d.getDate() + diffToSaturday);
+    const fri = new Date(sat);
+    fri.setDate(sat.getDate() + 6);
+    return [getLocalDateStr(sat), getLocalDateStr(fri)];
+  }
+
+  function setChartPeriod(period) {
+    currentChartPeriod = period;
+    document.querySelectorAll("#period-tabs button").forEach(b => {
+      b.classList.toggle("active", b.dataset.period === period);
+    });
+    renderAll();
+  }
+
+  function computeStats() {
+    const ref = document.getElementById("ref-date").value || document.getElementById("main-date").value || getLocalDateStr();
+    const [weekStart, weekEnd] = getWeekRange(ref);
+    const monthPrefix = ref.slice(0, 7);
+    const yearPrefix = ref.slice(0, 4);
+
+    const totals = { day: 0, week: 0, month: 0, year: 0 };
+    const stats = {};
+    CATEGORY_CONFIG.forEach(c => stats[c.name] = { day: 0, week: 0, month: 0, year: 0, color: c.color });
+
+    allLogs.forEach(row => {
+      if (!stats[row.category]) {
+        stats[row.category] = { day: 0, week: 0, month: 0, year: 0, color: "#78716c" };
+      }
+      const hrs = row.duration_minutes / 60;
+      if (row.log_date === ref) { stats[row.category].day += hrs; totals.day += hrs; }
+      if (row.log_date >= weekStart && row.log_date <= weekEnd) { stats[row.category].week += hrs; totals.week += hrs; }
+      if (row.log_date.startsWith(monthPrefix)) { stats[row.category].month += hrs; totals.month += hrs; }
+      if (row.log_date.startsWith(yearPrefix)) { stats[row.category].year += hrs; totals.year += hrs; }
+    });
+
+    return { ref, weekStart, weekEnd, monthPrefix, yearPrefix, totals, stats };
+  }
+
+  function renderAll() {
+    const { totals, stats } = computeStats();
+
+    const periodTotal = totals[currentChartPeriod];
+    const summaryBody = document.getElementById("summary-body");
+    summaryBody.innerHTML = Object.entries(stats).map(([cat, s]) => {
+      const selPct = periodTotal > 0 ? ((s[currentChartPeriod] / periodTotal) * 100).toFixed(1) : "0.0";
+      const yearPct = totals.year > 0 ? ((s.year / totals.year) * 100).toFixed(1) : "0.0";
+      return `<tr>
+        <td style="text-align:right;"><span class="badge" style="background:${s.color}18; color:${s.color};"><span class="dot" style="background:${s.color};"></span>${cat}</span></td>
+        <td class="num-mono">${s.day.toFixed(2)}</td>
+        <td class="num-mono">${s.week.toFixed(2)}</td>
+        <td class="num-mono">${s.month.toFixed(2)}</td>
+        <td class="num-mono">${s.year.toFixed(2)}</td>
+        <td class="num-mono"><strong>${selPct}%</strong></td>
+        <td class="num-mono">${yearPct}%</td>
+      </tr>`;
+    }).join("") + `<tr style="font-weight:800; background:#f5f5f4;">
+      <td style="text-align:right;">جمع کل (ساعت)</td>
+      <td class="num-mono">${totals.day.toFixed(2)}</td>
+      <td class="num-mono">${totals.week.toFixed(2)}</td>
+      <td class="num-mono">${totals.month.toFixed(2)}</td>
+      <td class="num-mono">${totals.year.toFixed(2)}</td>
+      <td class="num-mono">100%</td>
+      <td class="num-mono">100%</td>
+    </tr>`;
+
+    renderCharts(stats);
+    renderLogsTable();
+  }
+
+  function renderCharts(stats) {
+    const labels = Object.keys(stats);
+    const values = labels.map(l => Number(stats[l][currentChartPeriod].toFixed(2)));
+    const colors = labels.map(l => stats[l].color);
+
+    const periodNames = { day: "امروز", week: "هفتگی", month: "ماهانه", year: "سالانه" };
+    document.getElementById("pie-title").textContent = `نمودار دایره‌ای (${periodNames[currentChartPeriod]})`;
+    document.getElementById("bar-title").textContent = `نمودار ستونی (${periodNames[currentChartPeriod]})`;
+
+    if (pieChartInstance) pieChartInstance.destroy();
+    if (barChartInstance) barChartInstance.destroy();
+
+    const pieCtx = document.getElementById("pieChart").getContext("2d");
+    pieChartInstance = new Chart(pieCtx, {
+      type: "doughnut",
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: colors,
+          borderWidth: 2,
+          borderColor: "#fffdf9"
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom", labels: { font: { family: "Vazirmatn", size: 12.5, weight: "600" } } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                const pct = total > 0 ? ((ctx.raw / total) * 100).toFixed(1) : 0;
+                return ` ${ctx.label}: ${ctx.raw} ساعت (${pct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    const barCtx = document.getElementById("barChart").getContext("2d");
+    barChartInstance = new Chart(barCtx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "ساعت",
+          data: values,
+          backgroundColor: colors,
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: { ticks: { font: { family: "Vazirmatn", size: 12, weight: "600" } } },
+          y: { beginAtZero: true, ticks: { font: { family: "JetBrains Mono", size: 12 } } }
+        }
+      }
+    });
+  }
+
+  function getFilteredLogs() {
+    const mode = document.getElementById("log-filter-mode").value;
+    const ref = document.getElementById("main-date").value || getLocalDateStr();
+    const [weekStart, weekEnd] = getWeekRange(ref);
+    const monthPrefix = ref.slice(0, 7);
+
+    if (mode === "day") return allLogs.filter(r => r.log_date === ref);
+    if (mode === "week") return allLogs.filter(r => r.log_date >= weekStart && r.log_date <= weekEnd);
+    if (mode === "month") return allLogs.filter(r => r.log_date.startsWith(monthPrefix));
+    return allLogs;
+  }
+
+  function renderLogsTable() {
+    const list = getFilteredLogs();
+    const logsBody = document.getElementById("logs-body");
+    const colorMap = {};
+    CATEGORY_CONFIG.forEach(c => colorMap[c.name] = c.color);
+
+    logsBody.innerHTML = list.length ? list.map(r => {
+      const col = colorMap[r.category] || "#57534e";
+      const s24 = parseAndFormat24Time(r.start_time) || r.start_time.slice(0, 5);
+      const e24 = parseAndFormat24Time(r.end_time) || r.end_time.slice(0, 5);
+      return `<tr>
+        <td class="num-mono">${r.log_date}</td>
+        <td class="num-mono" dir="ltr">${s24}</td>
+        <td class="num-mono" dir="ltr">${e24}</td>
+        <td>${r.duration_minutes} دقیقه (${(r.duration_minutes/60).toFixed(2)} ساعت)</td>
+        <td><span class="badge" style="background:${col}18; color:${col};"><span class="dot" style="background:${col};"></span>${r.category}</span></td>
+        <td>${r.activity || "-"}</td>
+        <td class="no-print"><button class="danger" onclick="deleteLog('${r.id}')">حذف</button></td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="7" style="color:var(--muted); padding:22px;">در این بازه زمانی کاری ثبت نشده است.</td></tr>`;
+  }
+
+  function exportCSV(scope) {
+    const rows = scope === "all" ? allLogs : getFilteredLogs();
+    if (!rows.length) {
+      alert("اطلاعاتی برای دانلود وجود ندارد.");
+      return;
+    }
+    const headers = ["تاریخ", "ساعت شروع", "ساعت پایان", "مدت (دقیقه)", "مدت (ساعت)", "حوزه", "توضیح"];
+    const csvLines = [headers.join(",")];
+
+    rows.forEach(r => {
+      const s24 = parseAndFormat24Time(r.start_time) || r.start_time.slice(0, 5);
+      const e24 = parseAndFormat24Time(r.end_time) || r.end_time.slice(0, 5);
+      const line = [
+        r.log_date,
+        s24,
+        e24,
+        r.duration_minutes,
+        (r.duration_minutes / 60).toFixed(2),
+        `"${(r.category || "").replace(/"/g, '""')}"`,
+        `"${(r.activity || "").replace(/"/g, '""')}"`
+      ];
+      csvLines.push(line.join(","));
+    });
+
+    const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `time-log-${scope}-${getLocalDateStr()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  checkSession();
+</script>
+</body>
+</html>
