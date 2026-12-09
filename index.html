@@ -157,6 +157,30 @@
       flex-wrap: wrap;
     }
 
+    .page-date-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+    }
+
+    .page-date-badge {
+      font-family: var(--font-num);
+      font-size: 15px;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(9, 18, 36, 0.85);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+    }
+
     label {
       display: block;
       font-size: 14.5px;
@@ -179,7 +203,7 @@
     }
 
     textarea {
-      min-height: 130px;
+      min-height: 120px;
       resize: vertical;
       line-height: 1.8;
     }
@@ -402,6 +426,38 @@
       color: #f1f5f9;
     }
 
+    .numbered-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px 14px;
+      margin-top: 14px;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(9, 18, 36, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .slot-num {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 14px;
+      color: #93c5fd;
+      min-width: 26px;
+      text-align: center;
+    }
+
+    .slot-row input {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 14.5px;
+    }
+
     .gratitude-item {
       background: var(--soft-box);
       border: 1px solid var(--border);
@@ -418,6 +474,16 @@
       margin-bottom: 8px;
       font-size: 13px;
       color: var(--muted);
+    }
+
+    .numbered-list {
+      margin: 8px 0 0 0;
+      padding-inline-start: 22px;
+    }
+
+    .numbered-list li {
+      margin-bottom: 6px;
+      line-height: 1.75;
     }
 
     .error {
@@ -438,10 +504,78 @@
       display: none !important;
     }
 
+    @page {
+      margin: 10mm;
+      size: A4 portrait;
+    }
+
     @media print {
-      body { background: #fff; color: #000; padding: 0; font-size: 13px; }
-      .no-print { display: none !important; }
-      .card { background: #fff; color: #000; box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+        min-height: auto !important;
+      }
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        margin-bottom: 10px !important;
+        backdrop-filter: none !important;
+        break-inside: avoid;
+      }
+      .page-date-header {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+        border-radius: 8px !important;
+        padding: 8px 12px !important;
+        margin-bottom: 10px !important;
+      }
+      .page-date-badge {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      .gratitude-item {
+        background: #f8fafc !important;
+        color: #000 !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 10px 12px !important;
+        margin-bottom: 8px !important;
+        break-inside: avoid;
+      }
+      .grid-2 {
+        gap: 10px !important;
+      }
+      .chart-box {
+        height: 210px !important;
+      }
+      th, td {
+        padding: 6px 6px !important;
+        color: #000 !important;
+      }
+      th {
+        background: #f1f5f9 !important;
+      }
+      h2 { font-size: 17px !important; margin-bottom: 2px !important; }
+      h3 { font-size: 14.5px !important; margin-bottom: 4px !important; }
+      h4 { font-size: 13px !important; margin-bottom: 6px !important; }
+      .subtitle { color: #334155 !important; font-size: 11.5px !important; }
     }
   </style>
 </head>
@@ -497,7 +631,7 @@
         🗓️ ۱. تاریخ و کارهای روزانه
       </button>
       <button type="button" class="nav-tab" data-page="gratitude" onclick="switchPage('gratitude')" id="nav-gratitude">
-        🙏 ۲. شکرگزاری
+        🙏 ۲. شکرگزاری و افتخارات
       </button>
       <button type="button" class="nav-tab" data-page="analytics" onclick="switchPage('analytics')" id="nav-analytics">
         📈 ۳. جداول و نمودارها
@@ -517,12 +651,13 @@
       </div>
       <div>
         <h3 style="margin:0;" id="date-strip-title">انتخاب تاریخ گزارش و ثبت کار</h3>
-        <p class="subtitle" id="date-strip-sub">تاریخ را انتخاب کنید تا کارها، شکرگزاری، جدول و نمودارها بر اساس آن نمایش داده شوند</p>
+        <p class="subtitle" id="date-strip-sub">تاریخ را انتخاب کنید تا کارها، شکرگزاری و افتخارات، جدول و نمودارها بر اساس آن نمایش داده شوند</p>
       </div>
     </div>
 
     <!-- ==================== صفحه ۱: تاریخ و کارهای روزانه ==================== -->
     <div id="page-daily">
+      <div class="page-date-header" id="header-daily-date"></div>
 
       <!-- مدیریت حوزه‌های کاری کاربر (قبل از ثبت کار جدید) -->
       <div class="card no-print">
@@ -631,30 +766,42 @@
       </div>
     </div>
 
-    <!-- ==================== صفحه ۲: شکرگزاری ==================== -->
+    <!-- ==================== صفحه ۲: شکرگزاری و افتخارات ==================== -->
     <div id="page-gratitude" class="hidden">
+      <div class="page-date-header" id="header-gratitude-date"></div>
+
+      <!-- فرم ۱۰ مورد شکرگزاری -->
       <div class="card no-print">
-        <h3 id="grat-title">دفترچه شکرگزاری</h3>
-        <p class="subtitle" id="grat-sub">موارد شکرگزاری و یادداشت‌های روزانه خود را بنویسید</p>
-
-        <div style="margin-top:14px;">
-          <label id="lbl-grat-text">متن شکرگزاری</label>
-          <textarea id="grat-text" onkeydown="if(event.ctrlKey && event.key==='Enter') saveGratitude()"></textarea>
-        </div>
-
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <h3 id="grat-title">دفترچه شکرگزاری (۱۰ مورد)</h3>
+        <p class="subtitle" id="grat-sub">تا ۱۰ مورد شکرگزاری خود را به ترتیب ۱ تا ۱۰ برای تاریخ انتخابی بنویسید</p>
+        <div class="numbered-slots" id="grat-slots"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
           <button type="button" class="success" onclick="saveGratitude()" id="btn-save-grat">✓ ذخیره شکرگزاری</button>
-          <button type="button" class="outline hidden" onclick="cancelGratitudeEdit()" id="btn-cancel-grat">انصراف از ویرایش</button>
+          <button type="button" class="outline" onclick="clearGratitudeSlots()" id="btn-clear-grat">پاک کردن فرم</button>
         </div>
         <div id="grat-error" class="error"></div>
         <div id="grat-notice" class="notice"></div>
       </div>
 
+      <!-- فرم ۵ مورد افتخارات -->
+      <div class="card no-print">
+        <h3 id="wins-title">دفترچه افتخارات (۵ مورد)</h3>
+        <p class="subtitle" id="wins-sub">تا ۵ دستاورد و افتخار خود را به ترتیب ۱ تا ۵ برای تاریخ انتخابی بنویسید</p>
+        <div class="numbered-slots" id="wins-slots"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="success" onclick="saveWins()" id="btn-save-wins">✓ ذخیره افتخارات</button>
+          <button type="button" class="outline" onclick="clearWinsSlots()" id="btn-clear-wins">پاک کردن فرم</button>
+        </div>
+        <div id="wins-error" class="error"></div>
+        <div id="wins-notice" class="notice"></div>
+      </div>
+
+      <!-- نمایش شکرگزاری‌های ذخیره‌شده -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
-            <h3 style="margin:0;" id="grat-list-title">یادداشت‌های شکرگزاری</h3>
-            <p class="subtitle" id="grat-list-sub">نمایش یادداشت‌های تاریخ انتخابی یا همه روزها</p>
+            <h3 style="margin:0;" id="grat-list-title">فهرست شکرگزاری‌های ثبت‌شده (۱ تا ۱۰)</h3>
+            <p class="subtitle" id="grat-list-sub">نمایش شکرگزاری‌های تاریخ انتخابی یا همه روزها</p>
           </div>
           <div class="no-print" style="display:flex; gap:8px; align-items:center;">
             <select id="grat-filter-mode" onchange="renderGratitudeList()" style="width:auto; min-height:42px; padding:8px 12px;">
@@ -665,10 +812,29 @@
         </div>
         <div id="gratitude-list"></div>
       </div>
+
+      <!-- نمایش افتخارات ذخیره‌شده -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;" id="wins-list-title">فهرست افتخارات ثبت‌شده (۱ تا ۵)</h3>
+            <p class="subtitle" id="wins-list-sub">نمایش افتخارات تاریخ انتخابی یا همه روزها</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; align-items:center;">
+            <select id="wins-filter-mode" onchange="renderWinsList()" style="width:auto; min-height:42px; padding:8px 12px;">
+              <option value="day" id="opt-w-day">فقط تاریخ انتخابی</option>
+              <option value="all" id="opt-w-all">همه یادداشت‌ها</option>
+            </select>
+          </div>
+        </div>
+        <div id="wins-list"></div>
+      </div>
     </div>
 
     <!-- ==================== صفحه ۳: جداول و نمودارها ==================== -->
     <div id="page-analytics" class="hidden">
+      <div class="page-date-header" id="header-analytics-date"></div>
+
       <div class="card" style="overflow-x:auto;">
         <h3 id="summary-title">جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)</h3>
         <p class="subtitle" style="margin-bottom:8px;" id="summary-sub">مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی</p>
@@ -781,12 +947,16 @@
       printBtn: "🖨️ چاپ گزارش",
       logoutBtn: "خروج",
       navDaily: "🗓️ ۱. تاریخ و کارهای روزانه",
-      navGratitude: "🙏 ۲. شکرگزاری",
+      navGratitude: "🙏 ۲. شکرگزاری و افتخارات",
       navAnalytics: "📈 ۳. جداول و نمودارها",
       lblDate: "تاریخ",
       btnToday: "امروز",
       dateStripTitle: "انتخاب تاریخ گزارش و ثبت کار",
-      dateStripSub: "تاریخ را انتخاب کنید تا کارها، شکرگزاری، جدول و نمودارها بر اساس آن نمایش داده شوند",
+      dateStripSub: "تاریخ را انتخاب کنید تا کارها، شکرگزاری و افتخارات، جدول و نمودارها بر اساس آن نمایش داده شوند",
+      reportForDate: "گزارش و اطلاعات مربوط به تاریخ:",
+      pageNameDaily: "کارهای روزانه",
+      pageNameGratitude: "شکرگزاری و افتخارات",
+      pageNameAnalytics: "جداول و نمودارها",
       entryTitle: "ثبت کار جدید",
       entrySub: "ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید",
       q30: "۳۰ دقیقه گذشته تا الان",
@@ -835,19 +1005,27 @@
       errCatName: "لطفاً نام حوزه را وارد کنید.",
       errCatDup: "این نام حوزه قبلاً ثبت شده است.",
       confirmDelCat: "این حوزه حذف شود؟",
-      gratTitle: "دفترچه شکرگزاری",
-      gratSub: "موارد شکرگزاری و یادداشت‌های روزانه خود را بنویسید",
-      lblGrat: "متن شکرگزاری",
-      phGrat: "امروز بابت چه چیزهایی سپاسگزار هستید؟",
+      gratTitle: "دفترچه شکرگزاری (۱۰ مورد)",
+      gratSub: "تا ۱۰ مورد شکرگزاری خود را به ترتیب ۱ تا ۱۰ برای تاریخ انتخابی بنویسید",
+      phGratSlot: "مورد شکرگزاری...",
       btnSaveGrat: "✓ ذخیره شکرگزاری",
-      btnUpdateGrat: "✓ ذخیره ویرایش یادداشت",
-      errEmptyGrat: "لطفاً متن شکرگزاری را بنویسید.",
-      noticeSavedGrat: "شکرگزاری با موفقیت ذخیره شد.",
-      gratListTitle: "یادداشت‌های شکرگزاری",
-      gratListSub: "نمایش یادداشت‌های تاریخ انتخابی یا همه روزها",
+      btnClear: "پاک کردن فرم",
+      errEmptyGrat: "لطفاً حداقل یک مورد شکرگزاری بنویسید.",
+      noticeSavedGrat: "موارد شکرگزاری با موفقیت ذخیره شد.",
+      gratListTitle: "فهرست شکرگزاری‌های ثبت‌شده (۱ تا ۱۰)",
+      gratListSub: "نمایش شکرگزاری‌های تاریخ انتخابی یا همه روزها",
+      winsTitle: "دفترچه افتخارات (۵ مورد)",
+      winsSub: "تا ۵ دستاورد و افتخار خود را به ترتیب ۱ تا ۵ برای تاریخ انتخابی بنویسید",
+      phWinSlot: "مورد افتخار یا دستاورد...",
+      btnSaveWins: "✓ ذخیره افتخارات",
+      errEmptyWins: "لطفاً حداقل یک مورد افتخار بنویسید.",
+      noticeSavedWins: "موارد افتخارات با موفقیت ذخیره شد.",
+      winsListTitle: "فهرست افتخارات ثبت‌شده (۱ تا ۵)",
+      winsListSub: "نمایش افتخارات تاریخ انتخابی یا همه روزها",
       gDay: "فقط تاریخ انتخابی",
       gAll: "همه یادداشت‌ها",
-      noGrat: "یادداشت شکرگزاری ثبت نشده است.",
+      noGrat: "مورد شکرگزاری برای این تاریخ ثبت نشده است.",
+      noWins: "مورد افتخاری برای این تاریخ ثبت نشده است.",
       confirmDelGrat: "این یادداشت حذف شود؟",
       summaryTitle: "جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)",
       summarySub: "مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی",
@@ -888,12 +1066,16 @@
       printBtn: "🖨️ Print Report",
       logoutBtn: "Sign Out",
       navDaily: "🗓️ 1. Date & Daily Tasks",
-      navGratitude: "🙏 2. Gratitude",
+      navGratitude: "🙏 2. Gratitude & Wins",
       navAnalytics: "📈 3. Tables & Charts",
       lblDate: "Date",
       btnToday: "Today",
       dateStripTitle: "Select Report Date & Log Tasks",
-      dateStripSub: "Pick a date to synchronize daily tasks, gratitude notes, summary table, and charts",
+      dateStripSub: "Pick a date to synchronize daily tasks, gratitude & wins, summary table, and charts",
+      reportForDate: "Report & Entries for Date:",
+      pageNameDaily: "Daily Tasks",
+      pageNameGratitude: "Gratitude & Wins",
+      pageNameAnalytics: "Tables & Charts",
       entryTitle: "Log New Activity",
       entrySub: "Enter 24-hour start/end times and choose a category",
       q30: "Last 30 mins to now",
@@ -942,20 +1124,28 @@
       errCatName: "Please enter a category name.",
       errCatDup: "This category name already exists.",
       confirmDelCat: "Delete this category?",
-      gratTitle: "Gratitude Journal",
-      gratSub: "Write your daily gratitude notes and reflections",
-      lblGrat: "Gratitude Note",
-      phGrat: "What are you grateful for today?",
+      gratTitle: "Gratitude Journal (10 Items)",
+      gratSub: "Write up to 10 gratitude items numbered 1 to 10 for the selected date",
+      phGratSlot: "Gratitude item...",
       btnSaveGrat: "✓ Save Gratitude",
-      btnUpdateGrat: "✓ Save Note Edit",
-      errEmptyGrat: "Please write a gratitude note first.",
-      noticeSavedGrat: "Gratitude note saved.",
-      gratListTitle: "Gratitude Entries",
-      gratListSub: "Showing entries for selected date or all dates",
+      btnClear: "Clear Form",
+      errEmptyGrat: "Please write at least one gratitude item.",
+      noticeSavedGrat: "Gratitude items saved.",
+      gratListTitle: "Saved Gratitude List (1–10)",
+      gratListSub: "Showing gratitude entries for selected date or all dates",
+      winsTitle: "Wins & Achievements (5 Items)",
+      winsSub: "Write up to 5 wins/achievements numbered 1 to 5 for the selected date",
+      phWinSlot: "Win or achievement...",
+      btnSaveWins: "✓ Save Wins",
+      errEmptyWins: "Please write at least one win or achievement.",
+      noticeSavedWins: "Wins & achievements saved.",
+      winsListTitle: "Saved Wins List (1–5)",
+      winsListSub: "Showing wins for selected date or all dates",
       gDay: "Selected date only",
       gAll: "All entries",
-      noGrat: "No gratitude notes found.",
-      confirmDelGrat: "Delete this note?",
+      noGrat: "No gratitude items recorded for this date.",
+      noWins: "No wins recorded for this date.",
+      confirmDelGrat: "Delete this entry?",
       summaryTitle: "Category Summary Table (Hours & Share)",
       summarySub: "Time breakdown by category for selected day, week, month, and year",
       thSumCat: "Category",
@@ -985,7 +1175,7 @@
   let userCategories = DEFAULT_CATEGORIES.map(d => ({ ...d }));
   let editingCatIndex = null;
   let gratitudeEntries = [];
-  let editingGratId = null;
+  let winsEntries = [];
   let currentChartPeriod = "day";
   let pieChartInstance = null;
   let barChartInstance = null;
@@ -1014,6 +1204,42 @@
     if (!found) return categoryName;
     if (currentLang === "en") return found.en || found.name;
     return found.fa || found.name;
+  }
+
+  function buildNumberedSlots(containerId, count, placeholderKey) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const prevValues = Array.from(container.querySelectorAll("input")).map(inp => inp.value);
+    container.innerHTML = Array.from({ length: count }, (_, idx) => {
+      const num = idx + 1;
+      const val = prevValues[idx] || "";
+      return `
+        <div class="slot-row">
+          <span class="slot-num">${num}.</span>
+          <input type="text" id="${containerId}-input-${num}" value="${escapeHtml(val)}" placeholder="${num}. ${escapeHtml(t(placeholderKey))}" />
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderPageDateHeaders() {
+    const dateStr = document.getElementById("main-date")?.value || getTodayStr();
+    const map = [
+      { id: "header-daily-date", pageLabel: t("pageNameDaily") },
+      { id: "header-gratitude-date", pageLabel: t("pageNameGratitude") },
+      { id: "header-analytics-date", pageLabel: t("pageNameAnalytics") }
+    ];
+    map.forEach(item => {
+      const el = document.getElementById(item.id);
+      if (!el) return;
+      el.innerHTML = `
+        <div>
+          <strong style="font-size:15px;">${escapeHtml(item.pageLabel)}</strong>
+          <span class="subtitle" style="margin-inline-start:8px;">— ${escapeHtml(t("reportForDate"))}</span>
+        </div>
+        <span class="page-date-badge">${escapeHtml(dateStr)}</span>
+      `;
+    });
   }
 
   function applyLanguage() {
@@ -1084,16 +1310,25 @@
     setText("lbl-new-cat-color", "lblCatColor");
     setText("btn-save-cat", editingCatIndex !== null ? "btnUpdateCat" : "btnAddCat");
     setText("btn-cancel-cat", "btnCancel");
+
     setText("grat-title", "gratTitle");
     setText("grat-sub", "gratSub");
-    setText("lbl-grat-text", "lblGrat");
-    setPh("grat-text", "phGrat");
-    setText("btn-save-grat", editingGratId ? "btnUpdateGrat" : "btnSaveGrat");
-    setText("btn-cancel-grat", "btnCancel");
+    setText("btn-save-grat", "btnSaveGrat");
+    setText("btn-clear-grat", "btnClear");
     setText("grat-list-title", "gratListTitle");
     setText("grat-list-sub", "gratListSub");
     setText("opt-g-day", "gDay");
     setText("opt-g-all", "gAll");
+
+    setText("wins-title", "winsTitle");
+    setText("wins-sub", "winsSub");
+    setText("btn-save-wins", "btnSaveWins");
+    setText("btn-clear-wins", "btnClear");
+    setText("wins-list-title", "winsListTitle");
+    setText("wins-list-sub", "winsListSub");
+    setText("opt-w-day", "gDay");
+    setText("opt-w-all", "gAll");
+
     setText("summary-title", "summaryTitle");
     setText("summary-sub", "summarySub");
     setText("th-sum-cat", "thSumCat");
@@ -1112,12 +1347,18 @@
     setText("pie-title", "pieTitle");
     setText("bar-title", "barTitle");
 
+    buildNumberedSlots("grat-slots", 10, "phGratSlot");
+    buildNumberedSlots("wins-slots", 5, "phWinSlot");
+    renderPageDateHeaders();
+
     if (!document.getElementById("app-view").classList.contains("hidden")) {
       document.getElementById("user-label").textContent = t("userPrefix") + currentUserKey;
+      syncSlotsWithSelectedDate();
       renderCategorySelect();
       renderCategoriesManager();
       renderLogsTable();
       renderGratitudeList();
+      renderWinsList();
       renderSummaryAndCharts();
     }
   }
@@ -1182,6 +1423,7 @@
     currentUserKey = "guest";
     allLogs = [];
     gratitudeEntries = [];
+    winsEntries = [];
     document.getElementById("app-view").classList.add("hidden");
     document.getElementById("login-view").classList.remove("hidden");
     document.getElementById("password").value = "";
@@ -1214,6 +1456,28 @@
     return `${prefix}_${currentUserKey}`;
   }
 
+  function normalizeNumberedEntries(rawList, maxCount) {
+    if (!Array.isArray(rawList)) return [];
+    const grouped = {};
+    rawList.forEach(item => {
+      if (!item || !item.date) return;
+      if (!grouped[item.date]) grouped[item.date] = Array(maxCount).fill("");
+      if (Array.isArray(item.items)) {
+        item.items.forEach((txt, idx) => {
+          if (idx < maxCount && typeof txt === "string") grouped[item.date][idx] = txt;
+        });
+      } else if (typeof item.text === "string" && item.text.trim()) {
+        const slotIndex = typeof item.number === "number" && item.number >= 1 && item.number <= maxCount
+          ? item.number - 1
+          : grouped[item.date].findIndex(v => !v);
+        if (slotIndex >= 0) grouped[item.date][slotIndex] = item.text.trim();
+      }
+    });
+    return Object.entries(grouped)
+      .map(([date, items]) => ({ id: date, date, items }))
+      .sort((a, b) => b.date.localeCompare(a.date));
+  }
+
   function loadLocalPreferences() {
     try {
       const savedCats = JSON.parse(localStorage.getItem(storageKey("ts_cats")) || "null");
@@ -1228,10 +1492,19 @@
     }
 
     try {
-      const savedGrat = JSON.parse(localStorage.getItem(storageKey("ts_grat")) || "[]");
-      gratitudeEntries = Array.isArray(savedGrat) ? savedGrat : [];
+      const savedGrat = JSON.parse(localStorage.getItem(storageKey("ts_grat_v2")) || localStorage.getItem(storageKey("ts_grat")) || "[]");
+      gratitudeEntries = normalizeNumberedEntries(savedGrat, 10);
+      saveGratitudeLocal();
     } catch (_) {
       gratitudeEntries = [];
+    }
+
+    try {
+      const savedWins = JSON.parse(localStorage.getItem(storageKey("ts_wins_v1")) || "[]");
+      winsEntries = normalizeNumberedEntries(savedWins, 5);
+      saveWinsLocal();
+    } catch (_) {
+      winsEntries = [];
     }
   }
 
@@ -1240,7 +1513,26 @@
   }
 
   function saveGratitudeLocal() {
-    localStorage.setItem(storageKey("ts_grat"), JSON.stringify(gratitudeEntries));
+    localStorage.setItem(storageKey("ts_grat_v2"), JSON.stringify(gratitudeEntries));
+  }
+
+  function saveWinsLocal() {
+    localStorage.setItem(storageKey("ts_wins_v1"), JSON.stringify(winsEntries));
+  }
+
+  function syncSlotsWithSelectedDate() {
+    const dateStr = document.getElementById("main-date")?.value || getTodayStr();
+    const gEntry = gratitudeEntries.find(g => g.date === dateStr);
+    for (let i = 1; i <= 10; i++) {
+      const inp = document.getElementById(`grat-slots-input-${i}`);
+      if (inp) inp.value = (gEntry?.items?.[i - 1] || "");
+    }
+
+    const wEntry = winsEntries.find(w => w.date === dateStr);
+    for (let i = 1; i <= 5; i++) {
+      const inp = document.getElementById(`wins-slots-input-${i}`);
+      if (inp) inp.value = (wEntry?.items?.[i - 1] || "");
+    }
   }
 
   function switchPage(page) {
@@ -1249,10 +1541,13 @@
       document.getElementById(`page-${p}`).classList.toggle("hidden", p !== page);
       document.querySelector(`.nav-tab[data-page="${p}"]`)?.classList.toggle("active", p === page);
     });
+    renderPageDateHeaders();
     if (page === "analytics") {
       renderSummaryAndCharts();
     } else if (page === "gratitude") {
+      syncSlotsWithSelectedDate();
       renderGratitudeList();
+      renderWinsList();
     } else {
       renderLogsTable();
     }
@@ -1261,8 +1556,11 @@
   function onMainDateChange() {
     const d = document.getElementById("main-date").value || getTodayStr();
     document.getElementById("ref-date").value = d;
+    renderPageDateHeaders();
+    syncSlotsWithSelectedDate();
     renderLogsTable();
     renderGratitudeList();
+    renderWinsList();
     renderSummaryAndCharts();
   }
 
@@ -1552,86 +1850,163 @@
     }).join("");
   }
 
+  function readNumberedSlotValues(prefix, count) {
+    return Array.from({ length: count }, (_, idx) => {
+      const el = document.getElementById(`${prefix}-input-${idx + 1}`);
+      return (el ? el.value : "").trim();
+    });
+  }
+
   function saveGratitude() {
-    const ta = document.getElementById("grat-text");
     const errEl = document.getElementById("grat-error");
     const noticeEl = document.getElementById("grat-notice");
     errEl.textContent = "";
     noticeEl.textContent = "";
 
-    const text = ta.value.trim();
-    if (!text) {
+    const items = readNumberedSlotValues("grat-slots", 10);
+    if (!items.some(Boolean)) {
       errEl.textContent = t("errEmptyGrat");
       return;
     }
 
     const dateStr = document.getElementById("main-date").value || getTodayStr();
-    if (editingGratId) {
-      gratitudeEntries = gratitudeEntries.map(g => g.id === editingGratId ? { ...g, text, date: dateStr } : g);
-      editingGratId = null;
-      document.getElementById("btn-save-grat").textContent = t("btnSaveGrat");
-      document.getElementById("btn-cancel-grat").classList.add("hidden");
+    const existingIdx = gratitudeEntries.findIndex(g => g.date === dateStr);
+    if (existingIdx >= 0) {
+      gratitudeEntries[existingIdx] = { id: dateStr, date: dateStr, items };
     } else {
-      gratitudeEntries.unshift({
-        id: String(Date.now()),
-        date: dateStr,
-        text
-      });
+      gratitudeEntries.unshift({ id: dateStr, date: dateStr, items });
+      gratitudeEntries.sort((a, b) => b.date.localeCompare(a.date));
     }
 
     saveGratitudeLocal();
-    ta.value = "";
     noticeEl.textContent = t("noticeSavedGrat");
     renderGratitudeList();
   }
 
-  function startEditGratitude(id) {
-    const item = gratitudeEntries.find(g => g.id === id);
-    if (!item) return;
-    editingGratId = id;
-    document.getElementById("grat-text").value = item.text;
-    document.getElementById("btn-save-grat").textContent = t("btnUpdateGrat");
-    document.getElementById("btn-cancel-grat").classList.remove("hidden");
+  function clearGratitudeSlots() {
+    for (let i = 1; i <= 10; i++) {
+      const el = document.getElementById(`grat-slots-input-${i}`);
+      if (el) el.value = "";
+    }
+    document.getElementById("grat-error").textContent = "";
+    document.getElementById("grat-notice").textContent = "";
   }
 
-  function cancelGratitudeEdit() {
-    editingGratId = null;
-    document.getElementById("grat-text").value = "";
-    document.getElementById("btn-save-grat").textContent = t("btnSaveGrat");
-    document.getElementById("btn-cancel-grat").classList.add("hidden");
-  }
-
-  function deleteGratitude(id) {
+  function deleteGratitude(dateStr) {
     if (!confirm(t("confirmDelGrat"))) return;
-    gratitudeEntries = gratitudeEntries.filter(g => g.id !== id);
-    if (editingGratId === id) cancelGratitudeEdit();
+    gratitudeEntries = gratitudeEntries.filter(g => g.date !== dateStr);
     saveGratitudeLocal();
+    if ((document.getElementById("main-date")?.value || getTodayStr()) === dateStr) {
+      clearGratitudeSlots();
+    }
     renderGratitudeList();
+  }
+
+  function renderNumberedEntryCard(entry, onDeleteFnName, isGratitude) {
+    const rowsHtml = (entry.items || [])
+      .map((txt, idx) => txt ? `<li value="${idx + 1}">${escapeHtml(txt)}</li>` : "")
+      .filter(Boolean)
+      .join("");
+
+    return `
+      <div class="gratitude-item">
+        <div class="gratitude-meta">
+          <span class="num-mono">${escapeHtml(entry.date)}</span>
+          <div class="no-print" style="display:flex; gap:6px;">
+            <button type="button" class="outline sm" onclick="${isGratitude ? "loadGratitudeToForm" : "loadWinsToForm"}('${escapeHtml(entry.date)}')">${t("btnEdit")}</button>
+            <button type="button" class="danger" onclick="${onDeleteFnName}('${escapeHtml(entry.date)}')">${t("btnDel")}</button>
+          </div>
+        </div>
+        <ol class="numbered-list">${rowsHtml}</ol>
+      </div>
+    `;
+  }
+
+  function loadGratitudeToForm(dateStr) {
+    document.getElementById("main-date").value = dateStr;
+    onMainDateChange();
+    document.getElementById("grat-slots-input-1")?.focus();
+  }
+
+  function loadWinsToForm(dateStr) {
+    document.getElementById("main-date").value = dateStr;
+    onMainDateChange();
+    document.getElementById("wins-slots-input-1")?.focus();
   }
 
   function renderGratitudeList() {
     const mode = document.getElementById("grat-filter-mode")?.value || "day";
     const refDate = document.getElementById("main-date")?.value || getTodayStr();
     const listEl = document.getElementById("gratitude-list");
-    const items = mode === "all" ? gratitudeEntries : gratitudeEntries.filter(g => g.date === refDate);
+    const entries = (mode === "all" ? gratitudeEntries : gratitudeEntries.filter(g => g.date === refDate))
+      .filter(g => Array.isArray(g.items) && g.items.some(Boolean));
 
-    if (!items.length) {
+    if (!entries.length) {
       listEl.innerHTML = `<p class="subtitle" style="padding:12px 0;">${t("noGrat")}</p>`;
       return;
     }
 
-    listEl.innerHTML = items.map(g => `
-      <div class="gratitude-item">
-        <div class="gratitude-meta">
-          <span class="num-mono">${escapeHtml(g.date)}</span>
-          <div class="no-print" style="display:flex; gap:6px;">
-            <button type="button" class="outline sm" onclick="startEditGratitude('${g.id}')">${t("btnEdit")}</button>
-            <button type="button" class="danger" onclick="deleteGratitude('${g.id}')">${t("btnDel")}</button>
-          </div>
-        </div>
-        <div style="white-space:pre-wrap;">${escapeHtml(g.text)}</div>
-      </div>
-    `).join("");
+    listEl.innerHTML = entries.map(g => renderNumberedEntryCard(g, "deleteGratitude", true)).join("");
+  }
+
+  function saveWins() {
+    const errEl = document.getElementById("wins-error");
+    const noticeEl = document.getElementById("wins-notice");
+    errEl.textContent = "";
+    noticeEl.textContent = "";
+
+    const items = readNumberedSlotValues("wins-slots", 5);
+    if (!items.some(Boolean)) {
+      errEl.textContent = t("errEmptyWins");
+      return;
+    }
+
+    const dateStr = document.getElementById("main-date").value || getTodayStr();
+    const existingIdx = winsEntries.findIndex(w => w.date === dateStr);
+    if (existingIdx >= 0) {
+      winsEntries[existingIdx] = { id: dateStr, date: dateStr, items };
+    } else {
+      winsEntries.unshift({ id: dateStr, date: dateStr, items });
+      winsEntries.sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    saveWinsLocal();
+    noticeEl.textContent = t("noticeSavedWins");
+    renderWinsList();
+  }
+
+  function clearWinsSlots() {
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById(`wins-slots-input-${i}`);
+      if (el) el.value = "";
+    }
+    document.getElementById("wins-error").textContent = "";
+    document.getElementById("wins-notice").textContent = "";
+  }
+
+  function deleteWins(dateStr) {
+    if (!confirm(t("confirmDelGrat"))) return;
+    winsEntries = winsEntries.filter(w => w.date !== dateStr);
+    saveWinsLocal();
+    if ((document.getElementById("main-date")?.value || getTodayStr()) === dateStr) {
+      clearWinsSlots();
+    }
+    renderWinsList();
+  }
+
+  function renderWinsList() {
+    const mode = document.getElementById("wins-filter-mode")?.value || "day";
+    const refDate = document.getElementById("main-date")?.value || getTodayStr();
+    const listEl = document.getElementById("wins-list");
+    const entries = (mode === "all" ? winsEntries : winsEntries.filter(w => w.date === refDate))
+      .filter(w => Array.isArray(w.items) && w.items.some(Boolean));
+
+    if (!entries.length) {
+      listEl.innerHTML = `<p class="subtitle" style="padding:12px 0;">${t("noWins")}</p>`;
+      return;
+    }
+
+    listEl.innerHTML = entries.map(w => renderNumberedEntryCard(w, "deleteWins", false)).join("");
   }
 
   function renderSummaryAndCharts() {
