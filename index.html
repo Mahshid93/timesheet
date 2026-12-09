@@ -12,18 +12,20 @@
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --bg: #f4f2ed;
-      --card: #fffdf9;
-      --soft-box: #f8f6f1;
-      --text: #1c1917;
-      --muted: #57534e;
-      --border: #e7e2d8;
-      --success: #15803d;
-      --success-hover: #166534;
-      --danger: #b91c1c;
-      --danger-hover: #991b1b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --bg: #070d1b;
+      --bg-grad: radial-gradient(circle at top right, #132347 0%, #070d1b 55%, #050914 100%);
+      --card: #0e182e;
+      --soft-box: #13203d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(96, 165, 250, 0.35);
+      --success: #10b981;
+      --success-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
       --font-ui: 'Vazirmatn', Tahoma, sans-serif;
       --font-num: 'JetBrains Mono', 'Vazirmatn', monospace;
     }
@@ -36,9 +38,10 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background: var(--bg-grad);
       color: var(--text);
-      padding: 20px 14px;
+      padding: 24px 14px;
       font-size: 16px;
       line-height: 1.8;
       letter-spacing: -0.01em;
@@ -50,12 +53,13 @@
     }
 
     .card {
-      background: var(--card);
-      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(16, 28, 54, 0.96) 0%, rgba(11, 20, 40, 0.98) 100%);
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.05);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
       margin-bottom: 22px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
     }
 
     h2 {
@@ -114,16 +118,23 @@
       flex: 1 1 200px;
       background: var(--card);
       color: var(--text);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       min-height: 52px;
       font-size: 15px;
       font-weight: 700;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.3);
+    }
+
+    .nav-tab:hover {
+      background: var(--soft-box);
+      border-color: var(--border-strong);
     }
 
     .nav-tab.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
-      border-color: var(--primary);
+      border-color: rgba(147, 197, 253, 0.45);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
     }
 
     .date-strip {
@@ -133,8 +144,8 @@
       flex-wrap: wrap;
       gap: 16px;
       background: var(--soft-box);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 16px 20px;
       margin-bottom: 22px;
     }
@@ -150,7 +161,7 @@
       display: block;
       font-size: 14.5px;
       font-weight: 700;
-      color: #292524;
+      color: #e2e8f0;
       margin-bottom: 6px;
     }
 
@@ -158,12 +169,13 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1.5px solid #d6d3d1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
       font-size: 15.5px;
       font-weight: 500;
-      background: #fff;
+      background: #091224;
       color: var(--text);
       min-height: 48px;
+      color-scheme: dark;
     }
 
     textarea {
@@ -193,13 +205,13 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
     }
 
     button {
-      background: var(--primary);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(147, 197, 253, 0.25);
       border-radius: 12px;
       padding: 12px 18px;
       min-height: 48px;
@@ -213,39 +225,58 @@
       gap: 8px;
     }
 
-    button:hover { background: var(--primary-hover); }
+    button:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      transform: translateY(-1px);
+    }
 
-    button.success { background: var(--success); width: auto; }
-    button.success:hover { background: var(--success-hover); }
+    button.success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: rgba(110, 231, 183, 0.3);
+      width: auto;
+    }
+    button.success:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
 
-    button.secondary { background: #57534e; width: auto; }
-    button.secondary:hover { background: #44403c; }
+    button.secondary {
+      background: #1e293b;
+      border-color: rgba(148, 163, 184, 0.25);
+      width: auto;
+    }
+    button.secondary:hover { background: #334155; }
 
     button.danger {
-      background: var(--danger);
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      border-color: rgba(252, 165, 165, 0.25);
       width: auto;
       min-height: 36px;
       padding: 6px 12px;
       font-size: 13px;
       border-radius: 10px;
     }
-    button.danger:hover { background: var(--danger-hover); }
+    button.danger:hover {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    }
 
     button.outline {
-      background: #fff;
-      color: var(--text);
-      border: 1.5px solid #d6d3d1;
+      background: rgba(19, 32, 61, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
       width: auto;
       min-height: 42px;
       padding: 8px 14px;
       font-size: 14px;
       font-weight: 600;
     }
-    button.outline:hover { background: #f5f5f4; }
+    button.outline:hover {
+      background: #1a2d54;
+      border-color: var(--border-strong);
+    }
     button.outline.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       color: #fff;
-      border-color: var(--primary);
+      border-color: rgba(147, 197, 253, 0.45);
     }
 
     button.sm {
@@ -271,7 +302,7 @@
 
     .helper-bar {
       background: var(--soft-box);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px 16px;
       display: flex;
@@ -288,12 +319,12 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
-      color: var(--primary);
+      color: #60a5fa;
       direction: ltr;
-      background: #fff;
+      background: #081020;
       padding: 6px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
     }
 
     .chart-box {
@@ -310,7 +341,7 @@
     }
 
     th, td {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       padding: 13px 10px;
       text-align: center;
       font-variant-numeric: tabular-nums;
@@ -318,7 +349,7 @@
 
     th {
       background: var(--soft-box);
-      color: #292524;
+      color: #f8fafc;
       font-weight: 800;
     }
 
@@ -326,10 +357,11 @@
       font-family: var(--font-num);
       font-size: 13.5px;
       font-weight: 600;
+      color: #cbd5e1;
     }
 
     tr:hover {
-      background: #faf8f5;
+      background: rgba(59, 130, 246, 0.06);
     }
 
     .badge {
@@ -340,6 +372,7 @@
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .dot {
@@ -353,7 +386,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .cat-chip {
@@ -366,11 +399,12 @@
       border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
+      color: #f1f5f9;
     }
 
     .gratitude-item {
       background: var(--soft-box);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
@@ -387,14 +421,14 @@
     }
 
     .error {
-      color: var(--danger);
+      color: #f87171;
       font-size: 14.5px;
       font-weight: 700;
       margin-top: 10px;
     }
 
     .notice {
-      color: var(--success);
+      color: #34d399;
       font-size: 14px;
       font-weight: 700;
       margin-top: 8px;
@@ -405,16 +439,16 @@
     }
 
     @media print {
-      body { background: #fff; padding: 0; font-size: 13px; }
+      body { background: #fff; color: #000; padding: 0; font-size: 13px; }
       .no-print { display: none !important; }
-      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      .card { background: #fff; color: #000; box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- صفحه ورود -->
+  <!-- صفحه ورود با دکمه کوچک تغییر زبان در بالا -->
   <div id="login-view" class="card" style="max-width: 440px; margin: 55px auto;">
     <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
       <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-login">🌐 English</button>
@@ -489,6 +523,32 @@
 
     <!-- ==================== صفحه ۱: تاریخ و کارهای روزانه ==================== -->
     <div id="page-daily">
+
+      <!-- مدیریت حوزه‌های کاری کاربر (قبل از ثبت کار جدید) -->
+      <div class="card no-print">
+        <h3 id="cat-mgr-title">مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)</h3>
+        <p class="subtitle" id="cat-mgr-sub">هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود</p>
+
+        <div class="grid-form" style="margin-top:14px;">
+          <div>
+            <label id="lbl-new-cat-name">نام حوزه</label>
+            <input type="text" id="cat-input-name" onkeydown="if(event.key==='Enter') saveCategory()" />
+          </div>
+          <div style="max-width:120px;">
+            <label id="lbl-new-cat-color">رنگ</label>
+            <input type="color" id="cat-input-color" value="#3b82f6" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="success" onclick="saveCategory()" id="btn-save-cat">+ افزودن حوزه</button>
+            <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
+          </div>
+        </div>
+        <div id="cat-error" class="error"></div>
+
+        <div class="cat-chips" id="categories-manager-list"></div>
+      </div>
+
+      <!-- ثبت کار جدید -->
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
@@ -501,6 +561,7 @@
           </div>
         </div>
 
+        <!-- زمان‌سنج ساده -->
         <div class="helper-bar">
           <div>
             <strong style="font-size:15px;" id="timer-label">⏱️ زمان‌سنج ساده:</strong>
@@ -536,6 +597,7 @@
         <div id="form-error" class="error"></div>
       </div>
 
+      <!-- فهرست کارهای ثبت‌شده -->
       <div class="card" style="overflow-x:auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
           <div>
@@ -566,29 +628,6 @@
           </thead>
           <tbody id="logs-body"></tbody>
         </table>
-      </div>
-
-      <div class="card no-print">
-        <h3 id="cat-mgr-title">مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)</h3>
-        <p class="subtitle" id="cat-mgr-sub">هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود</p>
-
-        <div class="grid-form" style="margin-top:14px;">
-          <div>
-            <label id="lbl-new-cat-name">نام حوزه</label>
-            <input type="text" id="cat-input-name" onkeydown="if(event.key==='Enter') saveCategory()" />
-          </div>
-          <div style="max-width:120px;">
-            <label id="lbl-new-cat-color">رنگ</label>
-            <input type="color" id="cat-input-color" value="#1d4ed8" />
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="success" onclick="saveCategory()" id="btn-save-cat">+ افزودن حوزه</button>
-            <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
-          </div>
-        </div>
-        <div id="cat-error" class="error"></div>
-
-        <div class="cat-chips" id="categories-manager-list"></div>
       </div>
     </div>
 
@@ -702,17 +741,17 @@
   });
 
   const DEFAULT_CATEGORIES = [
-    { name: "کار", color: "#1d4ed8" },
-    { name: "بهبودی", color: "#15803d" },
-    { name: "چشم انداز", color: "#7e22ce" },
-    { name: "خانواده", color: "#be185d" },
-    { name: "مراقبت", color: "#0e7490" },
-    { name: "لذت و تفریح", color: "#d97706" },
-    { name: "خواب و استراحت", color: "#4338ca" },
-    { name: "غذا و آشپزی", color: "#ea580c" },
-    { name: "رفت‌وآمد", color: "#0369a1" },
-    { name: "امور خانه و روزمره", color: "#57534e" },
-    { name: "از دست دادن زمان", color: "#b91c1c" }
+    { name: "کار", color: "#3b82f6" },
+    { name: "بهبودی", color: "#10b981" },
+    { name: "چشم انداز", color: "#a855f7" },
+    { name: "خانواده", color: "#ec4899" },
+    { name: "مراقبت", color: "#06b6d4" },
+    { name: "لذت و تفریح", color: "#f59e0b" },
+    { name: "خواب و استراحت", color: "#6366f1" },
+    { name: "غذا و آشپزی", color: "#f97316" },
+    { name: "رفت‌وآمد", color: "#0ea5e9" },
+    { name: "امور خانه و روزمره", color: "#94a3b8" },
+    { name: "از دست دادن زمان", color: "#ef4444" }
   ];
 
   const I18N = {
@@ -1099,12 +1138,12 @@
       const email = formatEmailFromUsername(rawUser);
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error || !data.user) {
-        errEl.textContent = t("errBadCreds");
+        errEl.textContent = `${t("errBadCreds")}${error?.message ? " (" + error.message + ")" : ""}`;
       } else {
         await showApp(data.user);
       }
     } catch (e) {
-      errEl.textContent = t("errBadCreds");
+      errEl.textContent = `${t("errBadCreds")}${e?.message ? " (" + e.message + ")" : ""}`;
     } finally {
       btn.disabled = false;
       btn.textContent = t("loginBtn");
@@ -1249,7 +1288,7 @@
     errEl.textContent = "";
 
     const name = nameInput.value.trim();
-    const color = colorInput.value || "#1d4ed8";
+    const color = colorInput.value || "#3b82f6";
 
     if (!name) {
       errEl.textContent = t("errCatName");
@@ -1288,7 +1327,7 @@
   function cancelCategoryEdit() {
     editingCatIndex = null;
     document.getElementById("cat-input-name").value = "";
-    document.getElementById("cat-input-color").value = "#1d4ed8";
+    document.getElementById("cat-input-color").value = "#3b82f6";
     document.getElementById("btn-save-cat").textContent = t("btnAddCat");
     document.getElementById("btn-cancel-cat").classList.add("hidden");
     document.getElementById("cat-error").textContent = "";
@@ -1427,7 +1466,7 @@
     if (period === "week") {
       const ref = new Date(refDateStr + "T00:00:00");
       const target = new Date(dateStr + "T00:00:00");
-      const dayOfWeek = (ref.getDay() + 1) % 7; // شنبه = 0
+      const dayOfWeek = (ref.getDay() + 1) % 7;
       const start = new Date(ref);
       start.setDate(ref.getDate() - dayOfWeek);
       const end = new Date(start);
@@ -1462,7 +1501,7 @@
           <td class="num-mono">${escapeHtml((l.start_time || "").slice(0, 5))}</td>
           <td class="num-mono">${escapeHtml((l.end_time || "").slice(0, 5))}</td>
           <td>${formatDuration(l.duration_minutes)}</td>
-          <td><span class="badge" style="background:${color}18; color:${color};"><span class="dot" style="background:${color};"></span>${escapeHtml(l.category)}</span></td>
+          <td><span class="badge" style="background:${color}22; color:${color};"><span class="dot" style="background:${color};"></span>${escapeHtml(l.category)}</span></td>
           <td>${escapeHtml(l.activity || "-")}</td>
           <td class="no-print"><button class="danger" onclick="deleteLog('${l.id}')">${t("btnDel")}</button></td>
         </tr>
@@ -1593,7 +1632,7 @@
       const s = mSel[c.name] || 0;
       return `
         <tr>
-          <td><span class="badge" style="background:${c.color}18; color:${c.color};"><span class="dot" style="background:${c.color};"></span>${escapeHtml(c.name)}</span></td>
+          <td><span class="badge" style="background:${c.color}22; color:${c.color};"><span class="dot" style="background:${c.color};"></span>${escapeHtml(c.name)}</span></td>
           <td class="num-mono">${toHrs(d)}</td>
           <td class="num-mono">${toHrs(w)}</td>
           <td class="num-mono">${toHrs(m)}</td>
@@ -1630,7 +1669,11 @@
         labels,
         datasets: [{ data: values, backgroundColor: colors }]
       },
-      options: { responsive: true, maintainAspectRatio: false }
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: "#e2e8f0" } } }
+      }
     });
 
     barChartInstance = new Chart(barCtx, {
@@ -1639,7 +1682,15 @@
         labels,
         datasets: [{ label: t("hrUnit"), data: values, backgroundColor: colors, borderRadius: 8 }]
       },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.12)" } },
+          y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.12)" } }
+        }
+      }
     });
   }
 
