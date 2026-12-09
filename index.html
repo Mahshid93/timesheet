@@ -357,6 +357,10 @@
       width: 100%;
     }
 
+    .print-chart-img {
+      display: none;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -585,22 +589,34 @@
       }
       .chart-box {
         position: relative !important;
-        height: 220px !important;
+        height: auto !important;
+        max-height: none !important;
         width: 100% !important;
         overflow: hidden !important;
+        text-align: center !important;
       }
       .chart-box canvas {
-        width: 100% !important;
-        height: 100% !important;
-        max-height: 220px !important;
+        display: none !important;
+      }
+      .print-chart-img {
+        display: block !important;
+        max-width: 100% !important;
+        max-height: 230px !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 auto !important;
       }
       table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        font-size: 11px !important;
         color: #0f172a !important;
       }
       th, td {
-        padding: 7px 6px !important;
+        padding: 5px 4px !important;
+        word-wrap: break-word !important;
         color: #0f172a !important;
-        border-bottom: 1px solid #cbd5e1 !important;
+        border: 1px solid #cbd5e1 !important;
       }
       th {
         background: #e2e8f0 !important;
@@ -660,7 +676,7 @@
         <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
         <button class="success" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 دانلود فایل اکسل</button>
         <button class="outline" onclick="exportCSV('all')" id="btn-export-all">📊 دانلود همه داده‌ها</button>
-        <button class="outline" onclick="window.print()" id="btn-print">🖨️ چاپ گزارش</button>
+        <button class="outline" onclick="printReportSafe()" id="btn-print">🖨️ چاپ گزارش</button>
         <button class="secondary" onclick="logout()" id="btn-logout">خروج</button>
       </div>
     </div>
@@ -2175,13 +2191,46 @@
     }
   }
 
-  window.addEventListener("beforeprint", () => {
+  function prepareChartsForPrint() {
     applyPrintChartStyle(true);
-  });
+    [
+      { instance: pieChartInstance, canvasId: "pieChart" },
+      { instance: barChartInstance, canvasId: "barChart" }
+    ].forEach(({ instance, canvasId }) => {
+      const canvas = document.getElementById(canvasId);
+      if (!instance || !canvas) return;
+      let img = canvas.parentElement.querySelector(".print-chart-img");
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "print-chart-img";
+        canvas.parentElement.appendChild(img);
+      }
+      img.src = instance.toBase64Image("image/png", 1);
+      img.style.display = "block";
+      canvas.style.display = "none";
+    });
+  }
 
-  window.addEventListener("afterprint", () => {
+  function restoreChartsAfterPrint() {
+    document.querySelectorAll(".print-chart-img").forEach(img => {
+      img.style.display = "none";
+    });
+    ["pieChart", "barChart"].forEach(id => {
+      const c = document.getElementById(id);
+      if (c) c.style.display = "block";
+    });
     applyPrintChartStyle(false);
-  });
+  }
+
+  function printReportSafe() {
+    prepareChartsForPrint();
+    setTimeout(() => {
+      window.print();
+    }, 120);
+  }
+
+  window.addEventListener("beforeprint", prepareChartsForPrint);
+  window.addEventListener("afterprint", restoreChartsAfterPrint);
 
   function exportCSV(scope) {
     const mode = scope === "all" ? "all" : (document.getElementById("log-filter-mode")?.value || "day");
