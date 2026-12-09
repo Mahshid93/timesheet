@@ -103,9 +103,32 @@
       align-items: center;
     }
 
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .nav-tab {
+      flex: 1 1 200px;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      min-height: 52px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
     .date-strip {
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
@@ -116,7 +139,7 @@
       margin-bottom: 22px;
     }
 
-    .date-controls-right {
+    .date-controls {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -131,7 +154,7 @@
       margin-bottom: 6px;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -141,6 +164,17 @@
       background: #fff;
       color: var(--text);
       min-height: 48px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    input[type="color"] {
+      padding: 4px 6px;
+      cursor: pointer;
     }
 
     input[type="date"],
@@ -156,7 +190,7 @@
       text-align: center;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
@@ -190,9 +224,9 @@
     button.danger {
       background: var(--danger);
       width: auto;
-      min-height: 38px;
-      padding: 7px 14px;
-      font-size: 13.5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
       border-radius: 10px;
     }
     button.danger:hover { background: var(--danger-hover); }
@@ -212,6 +246,14 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+    }
+
+    button.sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+      width: auto;
     }
 
     .grid-form {
@@ -307,11 +349,55 @@
       display: inline-block;
     }
 
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--soft-box);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .gratitude-item {
+      background: var(--soft-box);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .gratitude-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .error {
       color: var(--danger);
       font-size: 14.5px;
       font-weight: 700;
       margin-top: 10px;
+    }
+
+    .notice {
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
     }
 
     .hidden {
@@ -328,195 +414,279 @@
 <body>
 <div class="container">
 
-  <!-- صفحه ورود با نام کاربری و رمز عبور -->
-  <div id="login-view" class="card" style="max-width: 440px; margin: 65px auto;">
+  <!-- صفحه ورود با دکمه کوچک تغییر زبان در بالا -->
+  <div id="login-view" class="card" style="max-width: 440px; margin: 55px auto;">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+      <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-login">🌐 English</button>
+    </div>
+
     <div style="text-align:center; margin-bottom:22px;">
-      <h2>ورود به دفترچه زمان</h2>
-      <p class="subtitle">نام کاربری و رمز عبور خود را وارد کنید</p>
+      <h2 id="login-title">ورود به دفترچه زمان</h2>
+      <p class="subtitle" id="login-subtitle">نام کاربری و رمز عبور خود را وارد کنید</p>
     </div>
 
     <div style="margin-bottom:14px;">
-      <label>نام کاربری</label>
-      <input type="text" id="username" placeholder="نام کاربری" dir="ltr" autocomplete="off" />
+      <label id="lbl-username">نام کاربری</label>
+      <input type="text" id="username" dir="ltr" autocomplete="off" />
     </div>
 
     <div style="margin-bottom:20px;">
-      <label>رمز عبور</label>
+      <label id="lbl-password">رمز عبور</label>
       <input type="password" id="password" placeholder="••••••••" dir="ltr" autocomplete="new-password" onkeydown="if(event.key==='Enter') login()" />
     </div>
 
-    <button id="login-btn" onclick="login()">ورود به صفحه اصلی</button>
+    <button id="login-btn" onclick="login()" style="width:100%;">ورود به صفحه اصلی</button>
     <div id="login-error" class="error"></div>
   </div>
 
-  <!-- صفحه اصلی -->
+  <!-- صفحه اصلی پس از ورود -->
   <div id="app-view" class="hidden">
 
     <!-- نوار بالا -->
     <div class="card topbar">
       <div>
-        <h2>دفترچه ثبت و تحلیل زمان</h2>
+        <h2 id="app-title">دفترچه ثبت و تحلیل زمان</h2>
         <p class="subtitle" id="user-label"></p>
       </div>
       <div class="actions-row no-print">
-        <button class="success" onclick="exportCSV('filtered')">📥 دانلود فایل اکسل</button>
-        <button class="outline" onclick="exportCSV('all')">📊 دانلود همه داده‌ها</button>
-        <button class="outline" onclick="window.print()">🖨️ چاپ گزارش</button>
-        <button class="secondary" onclick="logout()">خروج</button>
+        <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
+        <button class="success" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 دانلود فایل اکسل</button>
+        <button class="outline" onclick="exportCSV('all')" id="btn-export-all">📊 دانلود همه داده‌ها</button>
+        <button class="outline" onclick="window.print()" id="btn-print">🖨️ چاپ گزارش</button>
+        <button class="secondary" onclick="logout()" id="btn-logout">خروج</button>
       </div>
     </div>
 
-    <!-- ۱. انتخاب تاریخ در بالا (سمت راست) -->
+    <!-- منوی ۳ صفحه پس از ورود -->
+    <div class="nav-tabs no-print">
+      <button type="button" class="nav-tab active" data-page="daily" onclick="switchPage('daily')" id="nav-daily">
+        🗓️ ۱. تاریخ و کارهای روزانه
+      </button>
+      <button type="button" class="nav-tab" data-page="gratitude" onclick="switchPage('gratitude')" id="nav-gratitude">
+        🙏 ۲. شکرگزاری
+      </button>
+      <button type="button" class="nav-tab" data-page="analytics" onclick="switchPage('analytics')" id="nav-analytics">
+        📈 ۳. جداول و نمودارها
+      </button>
+    </div>
+
+    <!-- نوار مشترک تاریخ -->
     <div class="date-strip no-print">
-      <div class="date-controls-right">
+      <div class="date-controls">
         <div>
-          <label style="margin-bottom:4px;">تاریخ</label>
+          <label style="margin-bottom:4px;" id="lbl-main-date">تاریخ</label>
           <div style="width:190px;">
-            <input type="date" id="main-date" onchange="onMainDateChange()" title="تاریخ" />
+            <input type="date" id="main-date" onchange="onMainDateChange()" />
           </div>
         </div>
-        <button class="outline" onclick="setTodayDate()" style="margin-top:22px;">امروز</button>
+        <button class="outline" onclick="setTodayDate()" style="margin-top:22px;" id="btn-today">امروز</button>
       </div>
       <div>
-        <h3 style="margin:0;">انتخاب تاریخ گزارش و ثبت کار</h3>
-        <p class="subtitle">تاریخ را انتخاب کنید تا کارها، جدول و نمودارها بر اساس آن نمایش داده شوند</p>
+        <h3 style="margin:0;" id="date-strip-title">انتخاب تاریخ گزارش و ثبت کار</h3>
+        <p class="subtitle" id="date-strip-sub">تاریخ را انتخاب کنید تا کارها، شکرگزاری، جدول و نمودارها بر اساس آن نمایش داده شوند</p>
       </div>
     </div>
 
-    <!-- ۲. ثبت کار جدید -->
-    <div class="card no-print">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <div>
-          <h3 style="margin:0;">ثبت کار جدید</h3>
-          <p class="subtitle">ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="outline" onclick="quickFill(30)">۳۰ دقیقه گذشته تا الان</button>
-          <button class="outline" onclick="quickFill(60)">۱ ساعت گذشته تا الان</button>
-        </div>
-      </div>
-
-      <!-- زمان‌سنج ساده -->
-      <div class="helper-bar">
-        <div>
-          <strong style="font-size:15px;">⏱️ زمان‌سنج ساده:</strong>
-          <span style="font-size:14px; color:var(--muted);">اگر همین الان کاری را شروع می‌کنید، «شروع» و بعد از تمام شدن «پایان» را بزنید.</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span class="timer-display" id="timer-display">00:00:00</span>
-          <button id="timer-btn" class="success" onclick="toggleTimer()">شروع کار</button>
-        </div>
-      </div>
-
-      <div class="grid-form">
-        <div>
-          <label>ساعت شروع (۲۴ ساعته)</label>
-          <input type="time" id="start-time" class="time-24" step="60" />
-        </div>
-        <div>
-          <label>ساعت پایان (۲۴ ساعته)</label>
-          <input type="time" id="end-time" class="time-24" step="60" />
-        </div>
-        <div>
-          <label>نوع کار / حوزه</label>
-          <select id="category"></select>
-        </div>
-        <div>
-          <label>توضیح کوتاه (اختیاری)</label>
-          <input type="text" id="activity" placeholder="مثلاً: پیاده‌روی، ناهار، استراحت..." onkeydown="if(event.key==='Enter') addLog()" />
-        </div>
-        <div>
-          <button onclick="addLog()">✓ ثبت کار</button>
-        </div>
-      </div>
-      <div id="form-error" class="error"></div>
-    </div>
-
-    <!-- ۳. فهرست کارهای ثبت‌شده -->
-    <div class="card" style="overflow-x:auto;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
-        <div>
-          <h3 style="margin:0;">فهرست کارهای ثبت‌شده</h3>
-          <p class="subtitle">کارهایی که تا این لحظه ثبت شده‌اند</p>
-        </div>
-        <div class="no-print" style="display:flex; gap:8px; align-items:center;">
-          <label style="margin:0;">نمایش:</label>
-          <select id="log-filter-mode" onchange="renderLogsTable()" style="width:auto; min-height:42px; padding:8px 12px;">
-            <option value="day">فقط تاریخ انتخابی</option>
-            <option value="week">کل هفته تاریخ انتخابی</option>
-            <option value="month">کل ماه تاریخ انتخابی</option>
-            <option value="all">همه کارها</option>
-          </select>
-        </div>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>تاریخ</th>
-            <th>شروع</th>
-            <th>پایان</th>
-            <th>مدت</th>
-            <th>حوزه</th>
-            <th>توضیح</th>
-            <th class="no-print">حذف</th>
-          </tr>
-        </thead>
-        <tbody id="logs-body"></tbody>
-      </table>
-    </div>
-
-    <!-- ۴. جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد) -->
-    <div class="card" style="overflow-x:auto;">
-      <h3>جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)</h3>
-      <p class="subtitle" style="margin-bottom:8px;">مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی</p>
-      <table>
-        <thead>
-          <tr>
-            <th>حوزه</th>
-            <th>امروز (تاریخ انتخابی)</th>
-            <th>این هفته</th>
-            <th>این ماه</th>
-            <th>امسال</th>
-            <th>درصد بازه انتخابی</th>
-            <th>درصد کل سال</th>
-          </tr>
-        </thead>
-        <tbody id="summary-body"></tbody>
-      </table>
-    </div>
-
-    <!-- ۵. نمودارهای گزارش -->
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:18px;">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;" class="no-print">
-          <div style="width:175px;">
-            <input type="date" id="ref-date" onchange="onChartDateChange()" title="تاریخ گزارش" />
+    <!-- ==================== صفحه ۱: تاریخ و کارهای روزانه ==================== -->
+    <div id="page-daily">
+      <!-- ثبت کار جدید -->
+      <div class="card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0;" id="entry-title">ثبت کار جدید</h3>
+            <p class="subtitle" id="entry-sub">ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید</p>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;" id="period-tabs">
-            <button class="outline active" data-period="day" onclick="setChartPeriod('day')">امروز</button>
-            <button class="outline" data-period="week" onclick="setChartPeriod('week')">هفتگی</button>
-            <button class="outline" data-period="month" onclick="setChartPeriod('month')">ماهانه</button>
-            <button class="outline" data-period="year" onclick="setChartPeriod('year')">سالانه</button>
-          </div>
-        </div>
-        <div>
-          <h3 style="margin:0;">نمودارهای گزارش</h3>
-          <p class="subtitle">بازه زمانی و تاریخ مورد نظر را انتخاب کنید</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
-          <h4 style="text-align:center;" id="pie-title">نمودار دایره‌ای (امروز)</h4>
-          <div class="chart-box">
-            <canvas id="pieChart"></canvas>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="outline" onclick="quickFill(30)" id="btn-q30">۳۰ دقیقه گذشته تا الان</button>
+            <button class="outline" onclick="quickFill(60)" id="btn-q60">۱ ساعت گذشته تا الان</button>
           </div>
         </div>
 
-        <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
-          <h4 style="text-align:center;" id="bar-title">نمودار ستونی (امروز)</h4>
-          <div class="chart-box">
-            <canvas id="barChart"></canvas>
+        <!-- زمان‌سنج ساده -->
+        <div class="helper-bar">
+          <div>
+            <strong style="font-size:15px;" id="timer-label">⏱️ زمان‌سنج ساده:</strong>
+            <span style="font-size:14px; color:var(--muted);" id="timer-hint">اگر همین الان کاری را شروع می‌کنید، «شروع» و بعد از تمام شدن «پایان» را بزنید.</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="timer-display" id="timer-display">00:00:00</span>
+            <button id="timer-btn" class="success" onclick="toggleTimer()">شروع کار</button>
+          </div>
+        </div>
+
+        <div class="grid-form">
+          <div>
+            <label id="lbl-start">ساعت شروع (۲۴ ساعته)</label>
+            <input type="time" id="start-time" class="time-24" step="60" />
+          </div>
+          <div>
+            <label id="lbl-end">ساعت پایان (۲۴ ساعته)</label>
+            <input type="time" id="end-time" class="time-24" step="60" />
+          </div>
+          <div>
+            <label id="lbl-cat">نوع کار / حوزه</label>
+            <select id="category"></select>
+          </div>
+          <div>
+            <label id="lbl-activity">توضیح کوتاه (اختیاری)</label>
+            <input type="text" id="activity" onkeydown="if(event.key==='Enter') addLog()" />
+          </div>
+          <div>
+            <button onclick="addLog()" id="btn-add-log" style="width:100%;">✓ ثبت کار</button>
+          </div>
+        </div>
+        <div id="form-error" class="error"></div>
+      </div>
+
+      <!-- فهرست کارهای ثبت‌شده -->
+      <div class="card" style="overflow-x:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
+          <div>
+            <h3 style="margin:0;" id="logs-title">فهرست کارهای ثبت‌شده</h3>
+            <p class="subtitle" id="logs-sub">کارهایی که تا این لحظه ثبت شده‌اند</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; align-items:center;">
+            <label style="margin:0;" id="lbl-filter">نمایش:</label>
+            <select id="log-filter-mode" onchange="renderLogsTable()" style="width:auto; min-height:42px; padding:8px 12px;">
+              <option value="day" id="opt-f-day">فقط تاریخ انتخابی</option>
+              <option value="week" id="opt-f-week">کل هفته تاریخ انتخابی</option>
+              <option value="month" id="opt-f-month">کل ماه تاریخ انتخابی</option>
+              <option value="all" id="opt-f-all">همه کارها</option>
+            </select>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th id="th-date">تاریخ</th>
+              <th id="th-start">شروع</th>
+              <th id="th-end">پایان</th>
+              <th id="th-dur">مدت</th>
+              <th id="th-cat">حوزه</th>
+              <th id="th-act">توضیح</th>
+              <th class="no-print" id="th-del">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="logs-body"></tbody>
+        </table>
+      </div>
+
+      <!-- مدیریت حوزه‌های کاری کاربر (افزودن، ویرایش، حذف) -->
+      <div class="card no-print">
+        <h3 id="cat-mgr-title">مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)</h3>
+        <p class="subtitle" id="cat-mgr-sub">هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود</p>
+
+        <div class="grid-form" style="margin-top:14px;">
+          <div>
+            <label id="lbl-new-cat-name">نام حوزه</label>
+            <input type="text" id="cat-input-name" onkeydown="if(event.key==='Enter') saveCategory()" />
+          </div>
+          <div style="max-width:120px;">
+            <label id="lbl-new-cat-color">رنگ</label>
+            <input type="color" id="cat-input-color" value="#1d4ed8" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="success" onclick="saveCategory()" id="btn-save-cat">+ افزودن حوزه</button>
+            <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
+          </div>
+        </div>
+        <div id="cat-error" class="error"></div>
+
+        <div class="cat-chips" id="categories-manager-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== صفحه ۲: شکرگزاری ==================== -->
+    <div id="page-gratitude" class="hidden">
+      <div class="card no-print">
+        <h3 id="grat-title">دفترچه شکرگزاری</h3>
+        <p class="subtitle" id="grat-sub">موارد شکرگزاری و یادداشت‌های روزانه خود را بنویسید</p>
+
+        <div style="margin-top:14px;">
+          <label id="lbl-grat-text">متن شکرگزاری</label>
+          <textarea id="grat-text" onkeydown="if(event.ctrlKey && event.key==='Enter') saveGratitude()"></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" class="success" onclick="saveGratitude()" id="btn-save-grat">✓ ذخیره شکرگزاری</button>
+          <button type="button" class="outline hidden" onclick="cancelGratitudeEdit()" id="btn-cancel-grat">انصراف از ویرایش</button>
+        </div>
+        <div id="grat-error" class="error"></div>
+        <div id="grat-notice" class="notice"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;" id="grat-list-title">یادداشت‌های شکرگزاری</h3>
+            <p class="subtitle" id="grat-list-sub">نمایش یادداشت‌های تاریخ انتخابی یا همه روزها</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; align-items:center;">
+            <select id="grat-filter-mode" onchange="renderGratitudeList()" style="width:auto; min-height:42px; padding:8px 12px;">
+              <option value="day" id="opt-g-day">فقط تاریخ انتخابی</option>
+              <option value="all" id="opt-g-all">همه یادداشت‌ها</option>
+            </select>
+          </div>
+        </div>
+        <div id="gratitude-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== صفحه ۳: جداول و نمودارها ==================== -->
+    <div id="page-analytics" class="hidden">
+      <!-- جدول خلاصه بر اساس حوزه‌ها -->
+      <div class="card" style="overflow-x:auto;">
+        <h3 id="summary-title">جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)</h3>
+        <p class="subtitle" style="margin-bottom:8px;" id="summary-sub">مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی</p>
+        <table>
+          <thead>
+            <tr>
+              <th id="th-sum-cat">حوزه</th>
+              <th id="th-sum-day">امروز</th>
+              <th id="th-sum-week">این هفته</th>
+              <th id="th-sum-month">این ماه</th>
+              <th id="th-sum-year">امسال</th>
+              <th id="th-sum-selpct">درصد بازه انتخابی</th>
+              <th id="th-sum-yearpct">درصد کل سال</th>
+            </tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+        </table>
+      </div>
+
+      <!-- نمودارهای گزارش (روز، هفته، ماه، سال) -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:18px;">
+          <div>
+            <h3 style="margin:0;" id="charts-title">نمودارهای گزارش</h3>
+            <p class="subtitle" id="charts-sub">بازه زمانی (روز، هفته، ماه، سال) و تاریخ مورد نظر را انتخاب کنید</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;" class="no-print">
+            <div style="width:175px;">
+              <input type="date" id="ref-date" onchange="onChartDateChange()" />
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="period-tabs">
+              <button class="outline active" data-period="day" onclick="setChartPeriod('day')" id="tab-p-day">روز</button>
+              <button class="outline" data-period="week" onclick="setChartPeriod('week')" id="tab-p-week">هفته</button>
+              <button class="outline" data-period="month" onclick="setChartPeriod('month')" id="tab-p-month">ماه</button>
+              <button class="outline" data-period="year" onclick="setChartPeriod('year')" id="tab-p-year">سال</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
+            <h4 style="text-align:center;" id="pie-title">نمودار دایره‌ای</h4>
+            <div class="chart-box">
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+
+          <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
+            <h4 style="text-align:center;" id="bar-title">نمودار ستونی</h4>
+            <div class="chart-box">
+              <canvas id="barChart"></canvas>
+            </div>
           </div>
         </div>
       </div>
@@ -537,23 +707,7 @@
     }
   });
 
-  function usernameToAuthEmail(rawUser) {
-    const clean = (rawUser || "").trim().toLowerCase();
-    if (!clean) return "";
-    if (clean.includes("@")) return clean;
-    const safeUser = clean.replace(/[^a-z0-9._-]/g, "");
-    return safeUser ? `${safeUser}@${INTERNAL_DOMAIN}` : "";
-  }
-
-  function extractDisplayUsername(email) {
-    if (!email) return "";
-    if (email.endsWith(`@${INTERNAL_DOMAIN}`)) {
-      return email.replace(`@${INTERNAL_DOMAIN}`, "");
-    }
-    return email;
-  }
-
-  const CATEGORY_CONFIG = [
+  const DEFAULT_CATEGORIES = [
     { name: "کار", color: "#1d4ed8" },
     { name: "بهبودی", color: "#15803d" },
     { name: "چشم انداز", color: "#7e22ce" },
@@ -567,7 +721,231 @@
     { name: "از دست دادن زمان", color: "#b91c1c" }
   ];
 
+  const I18N = {
+    fa: {
+      langBtn: "🌐 English",
+      pageTitle: "دفترچه ثبت و تحلیل زمان",
+      loginTitle: "ورود به دفترچه زمان",
+      loginSub: "نام کاربری و رمز عبور خود را وارد کنید",
+      lblUsername: "نام کاربری",
+      phUsername: "نام کاربری",
+      lblPassword: "رمز عبور",
+      loginBtn: "ورود به صفحه اصلی",
+      loggingIn: "در حال ورود...",
+      errEmptyCreds: "لطفاً نام کاربری و رمز عبور را وارد کنید.",
+      errBadCreds: "نام کاربری یا رمز عبور درست نیست.",
+      appTitle: "دفترچه ثبت و تحلیل زمان",
+      userPrefix: "نام کاربری: ",
+      exportFiltered: "📥 دانلود فایل اکسل",
+      exportAll: "📊 دانلود همه داده‌ها",
+      printBtn: "🖨️ چاپ گزارش",
+      logoutBtn: "خروج",
+      navDaily: "🗓️ ۱. تاریخ و کارهای روزانه",
+      navGratitude: "🙏 ۲. شکرگزاری",
+      navAnalytics: "📈 ۳. جداول و نمودارها",
+      lblDate: "تاریخ",
+      btnToday: "امروز",
+      dateStripTitle: "انتخاب تاریخ گزارش و ثبت کار",
+      dateStripSub: "تاریخ را انتخاب کنید تا کارها، شکرگزاری، جدول و نمودارها بر اساس آن نمایش داده شوند",
+      entryTitle: "ثبت کار جدید",
+      entrySub: "ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید",
+      q30: "۳۰ دقیقه گذشته تا الان",
+      q60: "۱ ساعت گذشته تا الان",
+      timerLabel: "⏱️ زمان‌سنج ساده:",
+      timerHint: "اگر همین الان کاری را شروع می‌کنید، «شروع» و بعد از تمام شدن «پایان» را بزنید.",
+      timerStart: "شروع کار",
+      timerStop: "پایان کار",
+      lblStart: "ساعت شروع (۲۴ ساعته)",
+      lblEnd: "ساعت پایان (۲۴ ساعته)",
+      lblCat: "نوع کار / حوزه",
+      lblAct: "توضیح کوتاه (اختیاری)",
+      phAct: "مثلاً: پیاده‌روی، ناهار، استراحت...",
+      btnAddLog: "✓ ثبت کار",
+      errNeedTimes: "لطفاً ساعت شروع و ساعت پایان را وارد کنید.",
+      errBadTime: "ساعت واردشده درست نیست.",
+      errSaveLog: "خطا در ذخیره کردن: ",
+      logsTitle: "فهرست کارهای ثبت‌شده",
+      logsSub: "کارهایی که تا این لحظه ثبت شده‌اند",
+      lblFilter: "نمایش:",
+      fDay: "فقط تاریخ انتخابی",
+      fWeek: "کل هفته تاریخ انتخابی",
+      fMonth: "کل ماه تاریخ انتخابی",
+      fAll: "همه کارها",
+      thDate: "تاریخ",
+      thStart: "شروع",
+      thEnd: "پایان",
+      thDur: "مدت",
+      thCat: "حوزه",
+      thAct: "توضیح",
+      thDel: "حذف",
+      btnDel: "حذف",
+      btnEdit: "ویرایش",
+      confirmDelLog: "این مورد حذف شود؟",
+      noLogs: "در این بازه زمانی کاری ثبت نشده است.",
+      minUnit: "دقیقه",
+      hrUnit: "ساعت",
+      catMgrTitle: "مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)",
+      catMgrSub: "هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود",
+      lblCatName: "نام حوزه",
+      phCatName: "مثلاً: مطالعه یا ورزش",
+      lblCatColor: "رنگ",
+      btnAddCat: "+ افزودن حوزه",
+      btnUpdateCat: "✓ ذخیره ویرایش حوزه",
+      btnCancel: "انصراف",
+      errCatName: "لطفاً نام حوزه را وارد کنید.",
+      errCatDup: "این نام حوزه قبلاً ثبت شده است.",
+      confirmDelCat: "این حوزه حذف شود؟",
+      gratTitle: "دفترچه شکرگزاری",
+      gratSub: "موارد شکرگزاری و یادداشت‌های روزانه خود را بنویسید",
+      lblGrat: "متن شکرگزاری",
+      phGrat: "امروز بابت چه چیزهایی سپاسگزار هستید؟",
+      btnSaveGrat: "✓ ذخیره شکرگزاری",
+      btnUpdateGrat: "✓ ذخیره ویرایش یادداشت",
+      errEmptyGrat: "لطفاً متن شکرگزاری را بنویسید.",
+      noticeSavedGrat: "شکرگزاری با موفقیت ذخیره شد.",
+      gratListTitle: "یادداشت‌های شکرگزاری",
+      gratListSub: "نمایش یادداشت‌های تاریخ انتخابی یا همه روزها",
+      gDay: "فقط تاریخ انتخابی",
+      gAll: "همه یادداشت‌ها",
+      noGrat: "یادداشت شکرگزاری ثبت نشده است.",
+      confirmDelGrat: "این یادداشت حذف شود؟",
+      summaryTitle: "جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)",
+      summarySub: "مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی",
+      thSumCat: "حوزه",
+      thSumDay: "امروز",
+      thSumWeek: "این هفته",
+      thSumMonth: "این ماه",
+      thSumYear: "امسال",
+      thSumSelPct: "درصد بازه انتخابی",
+      thSumYearPct: "درصد کل سال",
+      totalRow: "جمع کل (ساعت)",
+      chartsTitle: "نمودارهای گزارش",
+      chartsSub: "بازه زمانی (روز، هفته، ماه، سال) و تاریخ مورد نظر را انتخاب کنید",
+      pDay: "روز",
+      pWeek: "هفته",
+      pMonth: "ماه",
+      pYear: "سال",
+      pieTitle: "نمودار دایره‌ای",
+      barTitle: "نمودار ستونی",
+      noExportData: "اطلاعاتی برای دانلود وجود ندارد."
+    },
+    en: {
+      langBtn: "🌐 فارسی",
+      pageTitle: "Time Log & Analytics",
+      loginTitle: "Sign In to Time Log",
+      loginSub: "Enter your username and password",
+      lblUsername: "Username",
+      phUsername: "Username",
+      lblPassword: "Password",
+      loginBtn: "Sign In",
+      loggingIn: "Signing in...",
+      errEmptyCreds: "Please enter both username and password.",
+      errBadCreds: "Invalid username or password.",
+      appTitle: "Time Log & Analytics",
+      userPrefix: "User: ",
+      exportFiltered: "📥 Export CSV",
+      exportAll: "📊 Export All Data",
+      printBtn: "🖨️ Print Report",
+      logoutBtn: "Sign Out",
+      navDaily: "🗓️ 1. Date & Daily Tasks",
+      navGratitude: "🙏 2. Gratitude",
+      navAnalytics: "📈 3. Tables & Charts",
+      lblDate: "Date",
+      btnToday: "Today",
+      dateStripTitle: "Select Report Date & Log Tasks",
+      dateStripSub: "Pick a date to synchronize daily tasks, gratitude notes, summary table, and charts",
+      entryTitle: "Log New Activity",
+      entrySub: "Enter 24-hour start/end times and choose a category",
+      q30: "Last 30 mins to now",
+      q60: "Last 1 hour to now",
+      timerLabel: "⏱️ Quick Timer:",
+      timerHint: "Tap Start when beginning a task and Stop when finished.",
+      timerStart: "Start",
+      timerStop: "Stop",
+      lblStart: "Start Time (24h)",
+      lblEnd: "End Time (24h)",
+      lblCat: "Category / Domain",
+      lblAct: "Short Note (Optional)",
+      phAct: "e.g., Walking, Lunch, Rest...",
+      btnAddLog: "✓ Save Activity",
+      errNeedTimes: "Please enter both start and end times.",
+      errBadTime: "Invalid time format.",
+      errSaveLog: "Error saving entry: ",
+      logsTitle: "Logged Activities",
+      logsSub: "Activities recorded so far",
+      lblFilter: "Show:",
+      fDay: "Selected date only",
+      fWeek: "Selected week",
+      fMonth: "Selected month",
+      fAll: "All entries",
+      thDate: "Date",
+      thStart: "Start",
+      thEnd: "End",
+      thDur: "Duration",
+      thCat: "Category",
+      thAct: "Note",
+      thDel: "Delete",
+      btnDel: "Delete",
+      btnEdit: "Edit",
+      confirmDelLog: "Delete this entry?",
+      noLogs: "No activities logged for this period.",
+      minUnit: "min",
+      hrUnit: "hrs",
+      catMgrTitle: "Manage Categories (Add, Edit & Delete)",
+      catMgrSub: "Changes apply immediately to the activity form, summary table, and charts",
+      lblCatName: "Category Name",
+      phCatName: "e.g., Study or Exercise",
+      lblCatColor: "Color",
+      btnAddCat: "+ Add Category",
+      btnUpdateCat: "✓ Save Category Edit",
+      btnCancel: "Cancel",
+      errCatName: "Please enter a category name.",
+      errCatDup: "This category name already exists.",
+      confirmDelCat: "Delete this category?",
+      gratTitle: "Gratitude Journal",
+      gratSub: "Write your daily gratitude notes and reflections",
+      lblGrat: "Gratitude Note",
+      phGrat: "What are you grateful for today?",
+      btnSaveGrat: "✓ Save Gratitude",
+      btnUpdateGrat: "✓ Save Note Edit",
+      errEmptyGrat: "Please write a gratitude note first.",
+      noticeSavedGrat: "Gratitude note saved.",
+      gratListTitle: "Gratitude Entries",
+      gratListSub: "Showing entries for selected date or all dates",
+      gDay: "Selected date only",
+      gAll: "All entries",
+      noGrat: "No gratitude notes found.",
+      confirmDelGrat: "Delete this note?",
+      summaryTitle: "Category Summary Table (Hours & Share)",
+      summarySub: "Time breakdown by category for selected day, week, month, and year",
+      thSumCat: "Category",
+      thSumDay: "Day",
+      thSumWeek: "Week",
+      thSumMonth: "Month",
+      thSumYear: "Year",
+      thSumSelPct: "Selected Period %",
+      thSumYearPct: "Year %",
+      totalRow: "Total (Hours)",
+      chartsTitle: "Analytics Charts",
+      chartsSub: "Choose period (Day, Week, Month, Year) and reference date",
+      pDay: "Day",
+      pWeek: "Week",
+      pMonth: "Month",
+      pYear: "Year",
+      pieTitle: "Doughnut Chart",
+      barTitle: "Bar Chart",
+      noExportData: "No data available to export."
+    }
+  };
+
+  let currentLang = localStorage.getItem("ts_lang") || "fa";
+  let currentUserKey = "guest";
+  let currentPage = "daily";
   let allLogs = [];
+  let userCategories = [...DEFAULT_CATEGORIES];
+  let editingCatIndex = null;
+  let gratitudeEntries = [];
+  let editingGratId = null;
   let currentChartPeriod = "day";
   let pieChartInstance = null;
   let barChartInstance = null;
@@ -575,13 +953,395 @@
   let timerInterval = null;
   let timerStartTime = null;
 
-  const catSelect = document.getElementById("category");
-  CATEGORY_CONFIG.forEach(c => {
-    const opt = document.createElement("option");
-    opt.value = c.name;
-    opt.textContent = c.name;
-    catSelect.appendChild(opt);
-  });
+  function t(key) {
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
+  }
+
+  function applyLanguage() {
+    const isEn = currentLang === "en";
+    document.documentElement.lang = isEn ? "en" : "fa";
+    document.documentElement.dir = isEn ? "ltr" : "rtl";
+    document.title = t("pageTitle");
+
+    document.getElementById("lang-btn-login").textContent = t("langBtn");
+    document.getElementById("lang-btn-app").textContent = t("langBtn");
+    document.getElementById("login-title").textContent = t("loginTitle");
+    document.getElementById("login-subtitle").textContent = t("loginSub");
+    document.getElementById("lbl-username").textContent = t("lblUsername");
+    document.getElementById("username").placeholder = t("phUsername");
+    document.getElementById("lbl-password").textContent = t("lblPassword");
+    document.getElementById("login-btn").textContent = t("loginBtn");
+
+    document.getElementById("app-title").textContent = t("appTitle");
+    if (currentUserKey && currentUserKey !== "guest") {
+      document.getElementById("user-label").textContent = t("userPrefix") + currentUserKey;
+    }
+    document.getElementById("btn-export-filtered").textContent = t("exportFiltered");
+    document.getElementById("btn-export-all").textContent = t("exportAll");
+    document.getElementById("btn-print").textContent = t("printBtn");
+    document.getElementById("btn-logout").textContent = t("logoutBtn");
+
+    document.getElementById("nav-daily").textContent = t("navDaily");
+    document.getElementById("nav-gratitude").textContent = t("navGratitude");
+    document.getElementById("nav-analytics").textContent = t("navAnalytics");
+
+    document.getElementById("lbl-main-date").textContent = t("lblDate");
+    document.getElementById("btn-today").textContent = t("btnToday");
+    document.getElementById("date-strip-title").textContent = t("dateStripTitle");
+    document.getElementById("date-strip-sub").textContent = t("dateStripSub");
+
+    document.getElementById("entry-title").textContent = t("entryTitle");
+    document.getElementById("entry-sub").textContent = t("entrySub");
+    document.getElementById("btn-q30").textContent = t("q30");
+    document.getElementById("btn-q60").textContent = t("q60");
+    document.getElementById("timer-label").textContent = t("timerLabel");
+    document.getElementById("timer-hint").textContent = t("timerHint");
+    document.getElementById("timer-btn").textContent = timerInterval ? t("timerStop") : t("timerStart");
+
+    document.getElementById("lbl-start").textContent = t("lblStart");
+    document.getElementById("lbl-end").textContent = t("lblEnd");
+    document.getElementById("lbl-cat").textContent = t("lblCat");
+    document.getElementById("lbl-activity").textContent = t("lblAct");
+    document.getElementById("activity").placeholder = t("phAct");
+    document.getElementById("btn-add-log").textContent = t("btnAddLog");
+
+    document.getElementById("logs-title").textContent = t("logsTitle");
+    document.getElementById("logs-sub").textContent = t("logsSub");
+    document.getElementById("lbl-filter").textContent = t("lblFilter");
+    document.getElementById("opt-f-day").textContent = t("fDay");
+    document.getElementById("opt-f-week").textContent = t("fWeek");
+    document.getElementById("opt-f-month").textContent = t("fMonth");
+    document.getElementById("opt-f-all").textContent = t("fAll");
+    document.getElementById("th-date").textContent = t("thDate");
+    document.getElementById("th-start").textContent = t("thStart");
+    document.getElementById("th-end").textContent = t("thEnd");
+    document.getElementById("th-dur").textContent = t("thDur");
+    document.getElementById("th-cat").textContent = t("thCat");
+    document.getElementById("th-act").textContent = t("thAct");
+    document.getElementById("th-del").textContent = t("thDel");
+
+    document.getElementById("cat-mgr-title").textContent = t("catMgrTitle");
+    document.getElementById("cat-mgr-sub").textContent = t("catMgrSub");
+    document.getElementById("lbl-new-cat-name").textContent = t("lblCatName");
+    document.getElementById("cat-input-name").placeholder = t("phCatName");
+    document.getElementById("lbl-new-cat-color").textContent = t("lblCatColor");
+    document.getElementById("btn-save-cat").textContent = editingCatIndex !== null ? t("btnUpdateCat") : t("btnAddCat");
+    document.getElementById("btn-cancel-cat").textContent = t("btnCancel");
+
+    document.getElementById("grat-title").textContent = t("gratTitle");
+    document.getElementById("grat-sub").textContent = t("gratSub");
+    document.getElementById("lbl-grat-text").textContent = t("lblGrat");
+    document.getElementById("grat-text").placeholder = t("phGrat");
+    document.getElementById("btn-save-grat").textContent = editingGratId ? t("btnUpdateGrat") : t("btnSaveGrat");
+    document.getElementById("btn-cancel-grat").textContent = t("btnCancel");
+    document.getElementById("grat-list-title").textContent = t("gratListTitle");
+    document.getElementById("grat-list-sub").textContent = t("gratListSub");
+    document.getElementById("opt-g-day").textContent = t("gDay");
+    document.getElementById("opt-g-all").textContent = t("gAll");
+
+    document.getElementById("summary-title").textContent = t("summaryTitle");
+    document.getElementById("summary-sub").textContent = t("summarySub");
+    document.getElementById("th-sum-cat").textContent = t("thSumCat");
+    document.getElementById("th-sum-day").textContent = t("thSumDay");
+    document.getElementById("th-sum-week").textContent = t("thSumWeek");
+    document.getElementById("th-sum-month").textContent = t("thSumMonth");
+    document.getElementById("th-sum-year").textContent = t("thSumYear");
+    document.getElementById("th-sum-selpct").textContent = t("thSumSelPct");
+    document.getElementById("th-sum-yearpct").textContent = t("thSumYearPct");
+
+    document.getElementById("charts-title").textContent = t("chartsTitle");
+    document.getElementById("charts-sub").textContent = t("chartsSub");
+    document.getElementById("tab-p-day").textContent = t("pDay");
+    document.getElementById("tab-p-week").textContent = t("pWeek");
+    document.getElementById("tab-p-month").textContent = t("pMonth");
+    document.getElementById("tab-p-year").textContent = t("pYear");
+
+    renderCategorySelect();
+    renderCategoriesManager();
+    renderGratitudeList();
+    renderAll();
+  }
+
+  function toggleLanguage() {
+    currentLang = currentLang === "fa" ? "en" : "fa";
+    localStorage.setItem("ts_lang", currentLang);
+    applyLanguage();
+  }
+
+  function switchPage(pageName) {
+    currentPage = pageName;
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.page === pageName);
+    });
+    document.getElementById("page-daily").classList.toggle("hidden", pageName !== "daily");
+    document.getElementById("page-gratitude").classList.toggle("hidden", pageName !== "gratitude");
+    document.getElementById("page-analytics").classList.toggle("hidden", pageName !== "analytics");
+
+    if (pageName === "analytics") {
+      renderAll();
+    } else if (pageName === "gratitude") {
+      renderGratitudeList();
+    } else {
+      renderLogsTable();
+    }
+  }
+
+  function usernameToAuthEmail(rawUser) {
+    const clean = (rawUser || "").trim().toLowerCase();
+    if (!clean) return "";
+    if (clean.includes("@")) return clean;
+    const safeUser = clean.replace(/[^a-z0-9._-]/g, "");
+    return safeUser ? `${safeUser}@${INTERNAL_DOMAIN}` : "";
+  }
+
+  function extractDisplayUsername(email) {
+    if (!email) return "guest";
+    if (email.endsWith(`@${INTERNAL_DOMAIN}`)) {
+      return email.replace(`@${INTERNAL_DOMAIN}`, "");
+    }
+    return email;
+  }
+
+  function loadUserLocalData() {
+    const catKey = `ts_cats_${currentUserKey}`;
+    const savedCats = localStorage.getItem(catKey);
+    if (savedCats) {
+      try {
+        const parsed = JSON.parse(savedCats);
+        if (Array.isArray(parsed) && parsed.length) {
+          userCategories = parsed;
+        } else {
+          userCategories = [...DEFAULT_CATEGORIES];
+        }
+      } catch {
+        userCategories = [...DEFAULT_CATEGORIES];
+      }
+    } else {
+      userCategories = [...DEFAULT_CATEGORIES];
+    }
+
+    const gratKey = `ts_gratitude_${currentUserKey}`;
+    const savedGrat = localStorage.getItem(gratKey);
+    if (savedGrat) {
+      try {
+        gratitudeEntries = JSON.parse(savedGrat) || [];
+      } catch {
+        gratitudeEntries = [];
+      }
+    } else {
+      gratitudeEntries = [];
+    }
+  }
+
+  function saveUserCategories() {
+    localStorage.setItem(`ts_cats_${currentUserKey}`, JSON.stringify(userCategories));
+  }
+
+  function saveUserGratitudeStorage() {
+    localStorage.setItem(`ts_gratitude_${currentUserKey}`, JSON.stringify(gratitudeEntries));
+  }
+
+  function renderCategorySelect(preserveSelection = true) {
+    const prev = preserveSelection ? catSelect.value : "";
+    catSelect.innerHTML = "";
+    userCategories.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = c.name;
+      catSelect.appendChild(opt);
+    });
+    if (prev && userCategories.some(c => c.name === prev)) {
+      catSelect.value = prev;
+    } else if (userCategories.length) {
+      catSelect.value = userCategories[0].name;
+    }
+  }
+
+  function renderCategoriesManager() {
+    const box = document.getElementById("categories-manager-list");
+    box.innerHTML = userCategories.map((c, idx) => `
+      <div class="cat-chip">
+        <span class="dot" style="background:${c.color};"></span>
+        <span>${escapeHtml(c.name)}</span>
+        <button type="button" class="outline sm" onclick="startEditCategory(${idx})">${t("btnEdit")}</button>
+        <button type="button" class="danger" onclick="deleteCategory(${idx})">${t("btnDel")}</button>
+      </div>
+    `).join("");
+  }
+
+  function startEditCategory(idx) {
+    const cat = userCategories[idx];
+    if (!cat) return;
+    editingCatIndex = idx;
+    document.getElementById("cat-input-name").value = cat.name;
+    document.getElementById("cat-input-color").value = cat.color || "#1d4ed8";
+    document.getElementById("btn-save-cat").textContent = t("btnUpdateCat");
+    document.getElementById("btn-cancel-cat").classList.remove("hidden");
+    document.getElementById("cat-error").textContent = "";
+  }
+
+  function cancelCategoryEdit() {
+    editingCatIndex = null;
+    document.getElementById("cat-input-name").value = "";
+    document.getElementById("cat-input-color").value = "#1d4ed8";
+    document.getElementById("btn-save-cat").textContent = t("btnAddCat");
+    document.getElementById("btn-cancel-cat").classList.add("hidden");
+    document.getElementById("cat-error").textContent = "";
+  }
+
+  async function saveCategory() {
+    const errEl = document.getElementById("cat-error");
+    errEl.textContent = "";
+    const name = document.getElementById("cat-input-name").value.trim();
+    const color = document.getElementById("cat-input-color").value || "#1d4ed8";
+
+    if (!name) {
+      errEl.textContent = t("errCatName");
+      return;
+    }
+
+    const duplicate = userCategories.some((c, i) => i !== editingCatIndex && c.name.toLowerCase() === name.toLowerCase());
+    if (duplicate) {
+      errEl.textContent = t("errCatDup");
+      return;
+    }
+
+    if (editingCatIndex !== null) {
+      const oldCat = userCategories[editingCatIndex];
+      userCategories[editingCatIndex] = { name, color };
+
+      if (oldCat && oldCat.name !== name) {
+        allLogs.forEach(r => {
+          if (r.category === oldCat.name) r.category = name;
+        });
+        await sb.from("time_logs").update({ category: name }).eq("category", oldCat.name);
+        if (catSelect.value === oldCat.name) {
+          renderCategorySelect(false);
+          catSelect.value = name;
+        }
+      }
+      cancelCategoryEdit();
+    } else {
+      userCategories.push({ name, color });
+      document.getElementById("cat-input-name").value = "";
+      catSelect.value = name;
+    }
+
+    saveUserCategories();
+    renderCategorySelect(true);
+    renderCategoriesManager();
+    renderAll();
+  }
+
+  function deleteCategory(idx) {
+    if (userCategories.length <= 1) return;
+    if (!confirm(t("confirmDelCat"))) return;
+    userCategories.splice(idx, 1);
+    if (editingCatIndex === idx) cancelCategoryEdit();
+    saveUserCategories();
+    renderCategorySelect(true);
+    renderCategoriesManager();
+    renderAll();
+  }
+
+  function saveGratitude() {
+    const errEl = document.getElementById("grat-error");
+    const noticeEl = document.getElementById("grat-notice");
+    errEl.textContent = "";
+    noticeEl.textContent = "";
+
+    const text = document.getElementById("grat-text").value.trim();
+    const entryDate = document.getElementById("main-date").value || getLocalDateStr();
+
+    if (!text) {
+      errEl.textContent = t("errEmptyGrat");
+      return;
+    }
+
+    if (editingGratId) {
+      gratitudeEntries = gratitudeEntries.map(item =>
+        item.id === editingGratId ? { ...item, text, log_date: entryDate } : item
+      );
+      editingGratId = null;
+      document.getElementById("btn-save-grat").textContent = t("btnSaveGrat");
+      document.getElementById("btn-cancel-grat").classList.add("hidden");
+    } else {
+      gratitudeEntries.unshift({
+        id: String(Date.now()),
+        log_date: entryDate,
+        text,
+        created_at: new Date().toISOString()
+      });
+    }
+
+    document.getElementById("grat-text").value = "";
+    saveUserGratitudeStorage();
+    renderGratitudeList();
+    noticeEl.textContent = t("noticeSavedGrat");
+  }
+
+  function startEditGratitude(id) {
+    const item = gratitudeEntries.find(g => g.id === id);
+    if (!item) return;
+    editingGratId = id;
+    document.getElementById("main-date").value = item.log_date;
+    document.getElementById("ref-date").value = item.log_date;
+    document.getElementById("grat-text").value = item.text;
+    document.getElementById("btn-save-grat").textContent = t("btnUpdateGrat");
+    document.getElementById("btn-cancel-grat").classList.remove("hidden");
+    document.getElementById("grat-error").textContent = "";
+    document.getElementById("grat-notice").textContent = "";
+  }
+
+  function cancelGratitudeEdit() {
+    editingGratId = null;
+    document.getElementById("grat-text").value = "";
+    document.getElementById("btn-save-grat").textContent = t("btnSaveGrat");
+    document.getElementById("btn-cancel-grat").classList.add("hidden");
+    document.getElementById("grat-error").textContent = "";
+  }
+
+  function deleteGratitude(id) {
+    if (!confirm(t("confirmDelGrat"))) return;
+    gratitudeEntries = gratitudeEntries.filter(g => g.id !== id);
+    if (editingGratId === id) cancelGratitudeEdit();
+    saveUserGratitudeStorage();
+    renderGratitudeList();
+  }
+
+  function renderGratitudeList() {
+    const listEl = document.getElementById("gratitude-list");
+    if (!listEl) return;
+    const mode = document.getElementById("grat-filter-mode").value;
+    const refDate = document.getElementById("main-date").value || getLocalDateStr();
+    const items = mode === "all" ? gratitudeEntries : gratitudeEntries.filter(g => g.log_date === refDate);
+
+    if (!items.length) {
+      listEl.innerHTML = `<p style="color:var(--muted); text-align:center; padding:18px;">${t("noGrat")}</p>`;
+      return;
+    }
+
+    listEl.innerHTML = items.map(g => `
+      <div class="gratitude-item">
+        <div class="gratitude-meta">
+          <span class="num-mono">${escapeHtml(g.log_date)}</span>
+          <div class="no-print" style="display:flex; gap:6px;">
+            <button type="button" class="outline sm" onclick="startEditGratitude('${g.id}')">${t("btnEdit")}</button>
+            <button type="button" class="danger" onclick="deleteGratitude('${g.id}')">${t("btnDel")}</button>
+          </div>
+        </div>
+        <div style="white-space:pre-line; font-size:15.5px;">${escapeHtml(g.text)}</div>
+      </div>
+    `).join("");
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   function getLocalDateStr(dateObj = new Date()) {
     const offset = dateObj.getTimezoneOffset();
@@ -618,6 +1378,7 @@
     return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
   }
 
+  const catSelect = document.getElementById("category");
   const todayStr = getLocalDateStr();
   document.getElementById("main-date").value = todayStr;
   document.getElementById("ref-date").value = todayStr;
@@ -627,12 +1388,14 @@
     document.getElementById("main-date").value = nowLocal;
     document.getElementById("ref-date").value = nowLocal;
     renderAll();
+    renderGratitudeList();
   }
 
   function onMainDateChange() {
     const chosen = document.getElementById("main-date").value || getLocalDateStr();
     document.getElementById("ref-date").value = chosen;
     renderAll();
+    renderGratitudeList();
   }
 
   function onChartDateChange() {
@@ -649,7 +1412,7 @@
       document.getElementById("main-date").value = startStr;
       document.getElementById("ref-date").value = startStr;
       document.getElementById("start-time").value = format24Time(timerStartTime);
-      btn.textContent = "پایان کار";
+      btn.textContent = t("timerStop");
       btn.classList.remove("success");
       btn.classList.add("danger");
       timerInterval = setInterval(() => {
@@ -664,7 +1427,7 @@
       timerInterval = null;
       const now = new Date();
       document.getElementById("end-time").value = format24Time(now);
-      btn.textContent = "شروع کار";
+      btn.textContent = t("timerStart");
       btn.classList.remove("danger");
       btn.classList.add("success");
       document.getElementById("timer-display").textContent = "00:00:00";
@@ -685,15 +1448,21 @@
     const loginView = document.getElementById("login-view");
     const appView = document.getElementById("app-view");
     if (session && session.user) {
+      currentUserKey = extractDisplayUsername(session.user.email);
+      loadUserLocalData();
       loginView.classList.add("hidden");
       appView.classList.remove("hidden");
-      document.getElementById("user-label").textContent = "نام کاربری: " + extractDisplayUsername(session.user.email);
+      document.getElementById("user-label").textContent = t("userPrefix") + currentUserKey;
+      switchPage("daily");
+      applyLanguage();
       fetchLogs();
     } else {
+      currentUserKey = "guest";
       allLogs = [];
       loginView.classList.remove("hidden");
       appView.classList.add("hidden");
       document.getElementById("password").value = "";
+      applyLanguage();
     }
   }
 
@@ -716,20 +1485,20 @@
     const authEmail = usernameToAuthEmail(rawUser);
 
     if (!authEmail || !password) {
-      errorEl.textContent = "لطفاً نام کاربری و رمز عبور را وارد کنید.";
+      errorEl.textContent = t("errEmptyCreds");
       return;
     }
 
     loginBtn.disabled = true;
-    loginBtn.textContent = "در حال ورود...";
+    loginBtn.textContent = t("loggingIn");
 
     const { data, error } = await sb.auth.signInWithPassword({ email: authEmail, password });
 
     loginBtn.disabled = false;
-    loginBtn.textContent = "ورود به صفحه اصلی";
+    loginBtn.textContent = t("loginBtn");
 
     if (error || !data || !data.session) {
-      errorEl.textContent = "نام کاربری یا رمز عبور درست نیست.";
+      errorEl.textContent = t("errBadCreds");
       applyAuthUI(null);
       return;
     }
@@ -766,7 +1535,7 @@
     const activity = document.getElementById("activity").value.trim();
 
     if (!log_date || !rawStart || !rawEnd) {
-      document.getElementById("form-error").textContent = "لطفاً ساعت شروع و ساعت پایان را وارد کنید.";
+      document.getElementById("form-error").textContent = t("errNeedTimes");
       return;
     }
 
@@ -774,7 +1543,7 @@
     const end_time = parseAndFormat24Time(rawEnd);
 
     if (!start_time || !end_time) {
-      document.getElementById("form-error").textContent = "ساعت واردشده درست نیست.";
+      document.getElementById("form-error").textContent = t("errBadTime");
       return;
     }
 
@@ -788,7 +1557,7 @@
     }]);
 
     if (error) {
-      document.getElementById("form-error").textContent = "خطا در ذخیره کردن: " + error.message;
+      document.getElementById("form-error").textContent = t("errSaveLog") + error.message;
     } else {
       document.getElementById("activity").value = "";
       document.getElementById("start-time").value = end_time;
@@ -799,7 +1568,7 @@
   }
 
   async function deleteLog(id) {
-    if (!confirm("این مورد حذف شود؟")) return;
+    if (!confirm(t("confirmDelLog"))) return;
     await sb.from("time_logs").delete().eq("id", id);
     await fetchLogs();
   }
@@ -831,7 +1600,9 @@
 
     const totals = { day: 0, week: 0, month: 0, year: 0 };
     const stats = {};
-    CATEGORY_CONFIG.forEach(c => stats[c.name] = { day: 0, week: 0, month: 0, year: 0, color: c.color });
+    userCategories.forEach(c => {
+      stats[c.name] = { day: 0, week: 0, month: 0, year: 0, color: c.color };
+    });
 
     allLogs.forEach(row => {
       if (!stats[row.category]) {
@@ -849,14 +1620,14 @@
 
   function renderAll() {
     const { totals, stats } = computeStats();
-
     const periodTotal = totals[currentChartPeriod];
     const summaryBody = document.getElementById("summary-body");
+
     summaryBody.innerHTML = Object.entries(stats).map(([cat, s]) => {
       const selPct = periodTotal > 0 ? ((s[currentChartPeriod] / periodTotal) * 100).toFixed(1) : "0.0";
       const yearPct = totals.year > 0 ? ((s.year / totals.year) * 100).toFixed(1) : "0.0";
       return `<tr>
-        <td style="text-align:right;"><span class="badge" style="background:${s.color}18; color:${s.color};"><span class="dot" style="background:${s.color};"></span>${cat}</span></td>
+        <td style="text-align:start;"><span class="badge" style="background:${s.color}18; color:${s.color};"><span class="dot" style="background:${s.color};"></span>${escapeHtml(cat)}</span></td>
         <td class="num-mono">${s.day.toFixed(2)}</td>
         <td class="num-mono">${s.week.toFixed(2)}</td>
         <td class="num-mono">${s.month.toFixed(2)}</td>
@@ -865,7 +1636,7 @@
         <td class="num-mono">${yearPct}%</td>
       </tr>`;
     }).join("") + `<tr style="font-weight:800; background:#f5f5f4;">
-      <td style="text-align:right;">جمع کل (ساعت)</td>
+      <td style="text-align:start;">${t("totalRow")}</td>
       <td class="num-mono">${totals.day.toFixed(2)}</td>
       <td class="num-mono">${totals.week.toFixed(2)}</td>
       <td class="num-mono">${totals.month.toFixed(2)}</td>
@@ -882,10 +1653,11 @@
     const labels = Object.keys(stats);
     const values = labels.map(l => Number(stats[l][currentChartPeriod].toFixed(2)));
     const colors = labels.map(l => stats[l].color);
+    const fontFamily = currentLang === "en" ? "JetBrains Mono, sans-serif" : "Vazirmatn, sans-serif";
 
-    const periodNames = { day: "امروز", week: "هفتگی", month: "ماهانه", year: "سالانه" };
-    document.getElementById("pie-title").textContent = `نمودار دایره‌ای (${periodNames[currentChartPeriod]})`;
-    document.getElementById("bar-title").textContent = `نمودار ستونی (${periodNames[currentChartPeriod]})`;
+    const periodNames = { day: t("pDay"), week: t("pWeek"), month: t("pMonth"), year: t("pYear") };
+    document.getElementById("pie-title").textContent = `${t("pieTitle")} (${periodNames[currentChartPeriod]})`;
+    document.getElementById("bar-title").textContent = `${t("barTitle")} (${periodNames[currentChartPeriod]})`;
 
     if (pieChartInstance) pieChartInstance.destroy();
     if (barChartInstance) barChartInstance.destroy();
@@ -906,13 +1678,13 @@
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: "bottom", labels: { font: { family: "Vazirmatn", size: 12.5, weight: "600" } } },
+          legend: { position: "bottom", labels: { font: { family: fontFamily, size: 12.5, weight: "600" } } },
           tooltip: {
             callbacks: {
               label: (ctx) => {
                 const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
                 const pct = total > 0 ? ((ctx.raw / total) * 100).toFixed(1) : 0;
-                return ` ${ctx.label}: ${ctx.raw} ساعت (${pct}%)`;
+                return ` ${ctx.label}: ${ctx.raw} ${t("hrUnit")} (${pct}%)`;
               }
             }
           }
@@ -926,7 +1698,7 @@
       data: {
         labels,
         datasets: [{
-          label: "ساعت",
+          label: t("hrUnit"),
           data: values,
           backgroundColor: colors,
           borderRadius: 8
@@ -939,7 +1711,7 @@
           legend: { display: false }
         },
         scales: {
-          x: { ticks: { font: { family: "Vazirmatn", size: 12, weight: "600" } } },
+          x: { ticks: { font: { family: fontFamily, size: 12, weight: "600" } } },
           y: { beginAtZero: true, ticks: { font: { family: "JetBrains Mono", size: 12 } } }
         }
       }
@@ -962,36 +1734,38 @@
     const list = getFilteredLogs();
     const logsBody = document.getElementById("logs-body");
     const colorMap = {};
-    CATEGORY_CONFIG.forEach(c => colorMap[c.name] = c.color);
+    userCategories.forEach(c => colorMap[c.name] = c.color);
 
     logsBody.innerHTML = list.length ? list.map(r => {
       const col = colorMap[r.category] || "#57534e";
-      const s24 = parseAndFormat24Time(r.start_time) || r.start_time.slice(0, 5);
-      const e24 = parseAndFormat24Time(r.end_time) || r.end_time.slice(0, 5);
+      const s24 = parseAndFormat24Time(r.start_time) || (r.start_time || "").slice(0, 5);
+      const e24 = parseAndFormat24Time(r.end_time) || (r.end_time || "").slice(0, 5);
       return `<tr>
-        <td class="num-mono">${r.log_date}</td>
-        <td class="num-mono" dir="ltr">${s24}</td>
-        <td class="num-mono" dir="ltr">${e24}</td>
-        <td>${r.duration_minutes} دقیقه (${(r.duration_minutes/60).toFixed(2)} ساعت)</td>
-        <td><span class="badge" style="background:${col}18; color:${col};"><span class="dot" style="background:${col};"></span>${r.category}</span></td>
-        <td>${r.activity || "-"}</td>
-        <td class="no-print"><button class="danger" onclick="deleteLog('${r.id}')">حذف</button></td>
+        <td class="num-mono">${escapeHtml(r.log_date)}</td>
+        <td class="num-mono" dir="ltr">${escapeHtml(s24)}</td>
+        <td class="num-mono" dir="ltr">${escapeHtml(e24)}</td>
+        <td>${r.duration_minutes} ${t("minUnit")} (${(r.duration_minutes / 60).toFixed(2)} ${t("hrUnit")})</td>
+        <td><span class="badge" style="background:${col}18; color:${col};"><span class="dot" style="background:${col};"></span>${escapeHtml(r.category)}</span></td>
+        <td>${escapeHtml(r.activity || "-")}</td>
+        <td class="no-print"><button class="danger" onclick="deleteLog('${r.id}')">${t("btnDel")}</button></td>
       </tr>`;
-    }).join("") : `<tr><td colspan="7" style="color:var(--muted); padding:22px;">در این بازه زمانی کاری ثبت نشده است.</td></tr>`;
+    }).join("") : `<tr><td colspan="7" style="color:var(--muted); padding:22px;">${t("noLogs")}</td></tr>`;
   }
 
   function exportCSV(scope) {
     const rows = scope === "all" ? allLogs : getFilteredLogs();
     if (!rows.length) {
-      alert("اطلاعاتی برای دانلود وجود ندارد.");
+      alert(t("noExportData"));
       return;
     }
-    const headers = ["تاریخ", "ساعت شروع", "ساعت پایان", "مدت (دقیقه)", "مدت (ساعت)", "حوزه", "توضیح"];
+    const headers = currentLang === "en"
+      ? ["Date", "Start Time", "End Time", "Duration (min)", "Duration (hrs)", "Category", "Note"]
+      : ["تاریخ", "ساعت شروع", "ساعت پایان", "مدت (دقیقه)", "مدت (ساعت)", "حوزه", "توضیح"];
     const csvLines = [headers.join(",")];
 
     rows.forEach(r => {
-      const s24 = parseAndFormat24Time(r.start_time) || r.start_time.slice(0, 5);
-      const e24 = parseAndFormat24Time(r.end_time) || r.end_time.slice(0, 5);
+      const s24 = parseAndFormat24Time(r.start_time) || (r.start_time || "").slice(0, 5);
+      const e24 = parseAndFormat24Time(r.end_time) || (r.end_time || "").slice(0, 5);
       const line = [
         r.log_date,
         s24,
@@ -1013,6 +1787,7 @@
     URL.revokeObjectURL(url);
   }
 
+  applyLanguage();
   checkSession();
 </script>
 </body>
