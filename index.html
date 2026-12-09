@@ -510,13 +510,19 @@
     }
 
     @media print {
+      * {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
       body {
-        background: #fff !important;
-        color: #000 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
         padding: 0 !important;
         margin: 0 !important;
         font-size: 12px !important;
-        line-height: 1.45 !important;
+        line-height: 1.5 !important;
         min-height: auto !important;
       }
       .container {
@@ -527,54 +533,88 @@
         display: none !important;
       }
       .card {
-        background: #fff !important;
-        color: #000 !important;
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
         border-radius: 10px !important;
         padding: 12px 14px !important;
-        margin-bottom: 10px !important;
+        margin-bottom: 12px !important;
         backdrop-filter: none !important;
         break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .card > div[style*="background:var(--soft-box)"],
+      .grid-2 > div {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 10px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .page-date-header {
         background: #f1f5f9 !important;
         color: #0f172a !important;
-        border: 1px solid #94a3b8 !important;
+        border: 1px solid #64748b !important;
         border-radius: 8px !important;
         padding: 8px 12px !important;
         margin-bottom: 10px !important;
+        break-inside: avoid;
       }
       .page-date-badge {
         background: #e2e8f0 !important;
         color: #0f172a !important;
-        border: 1px solid #94a3b8 !important;
+        border: 1px solid #64748b !important;
       }
       .gratitude-item {
-        background: #f8fafc !important;
-        color: #000 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
         border-radius: 8px !important;
         padding: 10px 12px !important;
         margin-bottom: 8px !important;
         break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .gratitude-meta {
+        color: #334155 !important;
       }
       .grid-2 {
-        gap: 10px !important;
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
       }
       .chart-box {
-        height: 210px !important;
+        position: relative !important;
+        height: 220px !important;
+        width: 100% !important;
+        overflow: hidden !important;
+      }
+      .chart-box canvas {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 220px !important;
+      }
+      table {
+        color: #0f172a !important;
       }
       th, td {
-        padding: 6px 6px !important;
-        color: #000 !important;
+        padding: 7px 6px !important;
+        color: #0f172a !important;
+        border-bottom: 1px solid #cbd5e1 !important;
       }
       th {
-        background: #f1f5f9 !important;
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
       }
-      h2 { font-size: 17px !important; margin-bottom: 2px !important; }
-      h3 { font-size: 14.5px !important; margin-bottom: 4px !important; }
-      h4 { font-size: 13px !important; margin-bottom: 6px !important; }
+      td.num-mono {
+        color: #0f172a !important;
+      }
+      .badge {
+        border: 1px solid #94a3b8 !important;
+      }
+      h2 { color: #0f172a !important; font-size: 17px !important; margin-bottom: 2px !important; }
+      h3 { color: #0f172a !important; font-size: 15px !important; margin-bottom: 4px !important; }
+      h4 { color: #0f172a !important; font-size: 13.5px !important; margin-bottom: 6px !important; }
       .subtitle { color: #334155 !important; font-size: 11.5px !important; }
     }
   </style>
@@ -2114,6 +2154,34 @@
       }
     });
   }
+
+  function applyPrintChartStyle(isPrinting) {
+    const labelColor = isPrinting ? "#0f172a" : "#e2e8f0";
+    const tickColor = isPrinting ? "#0f172a" : "#cbd5e1";
+    const gridColor = isPrinting ? "rgba(15, 23, 42, 0.18)" : "rgba(148, 163, 184, 0.12)";
+
+    if (pieChartInstance) {
+      pieChartInstance.options.plugins.legend.labels.color = labelColor;
+      pieChartInstance.resize();
+      pieChartInstance.update("none");
+    }
+    if (barChartInstance) {
+      barChartInstance.options.scales.x.ticks.color = tickColor;
+      barChartInstance.options.scales.y.ticks.color = tickColor;
+      barChartInstance.options.scales.x.grid.color = gridColor;
+      barChartInstance.options.scales.y.grid.color = gridColor;
+      barChartInstance.resize();
+      barChartInstance.update("none");
+    }
+  }
+
+  window.addEventListener("beforeprint", () => {
+    applyPrintChartStyle(true);
+  });
+
+  window.addEventListener("afterprint", () => {
+    applyPrintChartStyle(false);
+  });
 
   function exportCSV(scope) {
     const mode = scope === "all" ? "all" : (document.getElementById("log-filter-mode")?.value || "day");
