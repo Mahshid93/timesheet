@@ -12,18 +12,20 @@
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --bg: #f4f2ed;
-      --card: #fffdf9;
-      --soft-box: #f8f6f1;
-      --text: #1c1917;
-      --muted: #57534e;
-      --border: #e7e2d8;
-      --success: #15803d;
-      --success-hover: #166534;
-      --danger: #b91c1c;
-      --danger-hover: #991b1b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --bg: #070d1b;
+      --bg-grad: radial-gradient(circle at top right, #132347 0%, #070d1b 55%, #050914 100%);
+      --card: #0e182e;
+      --soft-box: #13203d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(96, 165, 250, 0.35);
+      --success: #10b981;
+      --success-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
       --font-ui: 'Vazirmatn', Tahoma, sans-serif;
       --font-num: 'JetBrains Mono', 'Vazirmatn', monospace;
     }
@@ -36,9 +38,10 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background: var(--bg-grad);
       color: var(--text);
-      padding: 20px 14px;
+      padding: 24px 14px;
       font-size: 16px;
       line-height: 1.8;
       letter-spacing: -0.01em;
@@ -50,12 +53,13 @@
     }
 
     .card {
-      background: var(--card);
-      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(16, 28, 54, 0.96) 0%, rgba(11, 20, 40, 0.98) 100%);
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.05);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
       margin-bottom: 22px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
     }
 
     h2 {
@@ -114,16 +118,23 @@
       flex: 1 1 200px;
       background: var(--card);
       color: var(--text);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       min-height: 52px;
       font-size: 15px;
       font-weight: 700;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.3);
+    }
+
+    .nav-tab:hover {
+      background: var(--soft-box);
+      border-color: var(--border-strong);
     }
 
     .nav-tab.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
-      border-color: var(--primary);
+      border-color: rgba(147, 197, 253, 0.45);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
     }
 
     .date-strip {
@@ -133,8 +144,8 @@
       flex-wrap: wrap;
       gap: 16px;
       background: var(--soft-box);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 16px 20px;
       margin-bottom: 22px;
     }
@@ -150,7 +161,7 @@
       display: block;
       font-size: 14.5px;
       font-weight: 700;
-      color: #292524;
+      color: #e2e8f0;
       margin-bottom: 6px;
     }
 
@@ -158,12 +169,13 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1.5px solid #d6d3d1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
       font-size: 15.5px;
       font-weight: 500;
-      background: #fff;
+      background: #091224;
       color: var(--text);
       min-height: 48px;
+      color-scheme: dark;
     }
 
     textarea {
@@ -193,13 +205,13 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
     }
 
     button {
-      background: var(--primary);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(147, 197, 253, 0.25);
       border-radius: 12px;
       padding: 12px 18px;
       min-height: 48px;
@@ -213,39 +225,58 @@
       gap: 8px;
     }
 
-    button:hover { background: var(--primary-hover); }
+    button:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      transform: translateY(-1px);
+    }
 
-    button.success { background: var(--success); width: auto; }
-    button.success:hover { background: var(--success-hover); }
+    button.success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: rgba(110, 231, 183, 0.3);
+      width: auto;
+    }
+    button.success:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
 
-    button.secondary { background: #57534e; width: auto; }
-    button.secondary:hover { background: #44403c; }
+    button.secondary {
+      background: #1e293b;
+      border-color: rgba(148, 163, 184, 0.25);
+      width: auto;
+    }
+    button.secondary:hover { background: #334155; }
 
     button.danger {
-      background: var(--danger);
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      border-color: rgba(252, 165, 165, 0.25);
       width: auto;
       min-height: 36px;
       padding: 6px 12px;
       font-size: 13px;
       border-radius: 10px;
     }
-    button.danger:hover { background: var(--danger-hover); }
+    button.danger:hover {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    }
 
     button.outline {
-      background: #fff;
-      color: var(--text);
-      border: 1.5px solid #d6d3d1;
+      background: rgba(19, 32, 61, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
       width: auto;
       min-height: 42px;
       padding: 8px 14px;
       font-size: 14px;
       font-weight: 600;
     }
-    button.outline:hover { background: #f5f5f4; }
+    button.outline:hover {
+      background: #1a2d54;
+      border-color: var(--border-strong);
+    }
     button.outline.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       color: #fff;
-      border-color: var(--primary);
+      border-color: rgba(147, 197, 253, 0.45);
     }
 
     button.sm {
@@ -271,7 +302,7 @@
 
     .helper-bar {
       background: var(--soft-box);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px 16px;
       display: flex;
@@ -288,12 +319,12 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
-      color: var(--primary);
+      color: #60a5fa;
       direction: ltr;
-      background: #fff;
+      background: #081020;
       padding: 6px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
     }
 
     .chart-box {
@@ -310,7 +341,7 @@
     }
 
     th, td {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       padding: 13px 10px;
       text-align: center;
       font-variant-numeric: tabular-nums;
@@ -318,7 +349,7 @@
 
     th {
       background: var(--soft-box);
-      color: #292524;
+      color: #f8fafc;
       font-weight: 800;
     }
 
@@ -326,10 +357,11 @@
       font-family: var(--font-num);
       font-size: 13.5px;
       font-weight: 600;
+      color: #cbd5e1;
     }
 
     tr:hover {
-      background: #faf8f5;
+      background: rgba(59, 130, 246, 0.06);
     }
 
     .badge {
@@ -340,6 +372,7 @@
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .dot {
@@ -353,7 +386,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .cat-chip {
@@ -366,11 +399,12 @@
       border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
+      color: #f1f5f9;
     }
 
     .gratitude-item {
       background: var(--soft-box);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
@@ -387,14 +421,14 @@
     }
 
     .error {
-      color: var(--danger);
+      color: #f87171;
       font-size: 14.5px;
       font-weight: 700;
       margin-top: 10px;
     }
 
     .notice {
-      color: var(--success);
+      color: #34d399;
       font-size: 14px;
       font-weight: 700;
       margin-top: 8px;
@@ -405,9 +439,9 @@
     }
 
     @media print {
-      body { background: #fff; padding: 0; font-size: 13px; }
+      body { background: #fff; color: #000; padding: 0; font-size: 13px; }
       .no-print { display: none !important; }
-      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      .card { background: #fff; color: #000; box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
     }
   </style>
 </head>
@@ -489,6 +523,31 @@
 
     <!-- ==================== صفحه ۱: تاریخ و کارهای روزانه ==================== -->
     <div id="page-daily">
+
+      <!-- مدیریت حوزه‌های کاری کاربر (قبل از ثبت کار جدید) -->
+      <div class="card no-print">
+        <h3 id="cat-mgr-title">مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)</h3>
+        <p class="subtitle" id="cat-mgr-sub">هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود</p>
+
+        <div class="grid-form" style="margin-top:14px;">
+          <div>
+            <label id="lbl-new-cat-name">نام حوزه</label>
+            <input type="text" id="cat-input-name" onkeydown="if(event.key==='Enter') saveCategory()" />
+          </div>
+          <div style="max-width:120px;">
+            <label id="lbl-new-cat-color">رنگ</label>
+            <input type="color" id="cat-input-color" value="#3b82f6" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="success" onclick="saveCategory()" id="btn-save-cat">+ افزودن حوزه</button>
+            <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
+          </div>
+        </div>
+        <div id="cat-error" class="error"></div>
+
+        <div class="cat-chips" id="categories-manager-list"></div>
+      </div>
+
       <!-- ثبت کار جدید -->
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -569,30 +628,6 @@
           </thead>
           <tbody id="logs-body"></tbody>
         </table>
-      </div>
-
-      <!-- مدیریت حوزه‌های کاری کاربر (افزودن، ویرایش، حذف) -->
-      <div class="card no-print">
-        <h3 id="cat-mgr-title">مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)</h3>
-        <p class="subtitle" id="cat-mgr-sub">هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود</p>
-
-        <div class="grid-form" style="margin-top:14px;">
-          <div>
-            <label id="lbl-new-cat-name">نام حوزه</label>
-            <input type="text" id="cat-input-name" onkeydown="if(event.key==='Enter') saveCategory()" />
-          </div>
-          <div style="max-width:120px;">
-            <label id="lbl-new-cat-color">رنگ</label>
-            <input type="color" id="cat-input-color" value="#1d4ed8" />
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="success" onclick="saveCategory()" id="btn-save-cat">+ افزودن حوزه</button>
-            <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
-          </div>
-        </div>
-        <div id="cat-error" class="error"></div>
-
-        <div class="cat-chips" id="categories-manager-list"></div>
       </div>
     </div>
 
@@ -708,17 +743,17 @@
   });
 
   const DEFAULT_CATEGORIES = [
-    { name: "کار", color: "#1d4ed8" },
-    { name: "بهبودی", color: "#15803d" },
-    { name: "چشم انداز", color: "#7e22ce" },
-    { name: "خانواده", color: "#be185d" },
-    { name: "مراقبت", color: "#0e7490" },
-    { name: "لذت و تفریح", color: "#d97706" },
-    { name: "خواب و استراحت", color: "#4338ca" },
-    { name: "غذا و آشپزی", color: "#ea580c" },
-    { name: "رفت‌وآمد", color: "#0369a1" },
-    { name: "امور خانه و روزمره", color: "#57534e" },
-    { name: "از دست دادن زمان", color: "#b91c1c" }
+    { id: "work", fa: "کار", en: "Work", color: "#3b82f6" },
+    { id: "recovery", fa: "بهبودی", en: "Recovery", color: "#10b981" },
+    { id: "vision", fa: "چشم انداز", en: "Vision", color: "#a855f7" },
+    { id: "family", fa: "خانواده", en: "Family", color: "#ec4899" },
+    { id: "care", fa: "مراقبت", en: "Care", color: "#06b6d4" },
+    { id: "leisure", fa: "لذت و تفریح", en: "Leisure & Fun", color: "#f59e0b" },
+    { id: "sleep", fa: "خواب و استراحت", en: "Sleep & Rest", color: "#6366f1" },
+    { id: "food", fa: "غذا و آشپزی", en: "Food & Cooking", color: "#f97316" },
+    { id: "commute", fa: "رفت‌وآمد", en: "Commute", color: "#0ea5e9" },
+    { id: "household", fa: "امور خانه و روزمره", en: "Household & Daily", color: "#94a3b8" },
+    { id: "wasted", fa: "از دست دادن زمان", en: "Wasted Time", color: "#ef4444" }
   ];
 
   const I18N = {
@@ -756,1039 +791,4 @@
       timerStart: "شروع کار",
       timerStop: "پایان کار",
       lblStart: "ساعت شروع (۲۴ ساعته)",
-      lblEnd: "ساعت پایان (۲۴ ساعته)",
-      lblCat: "نوع کار / حوزه",
-      lblAct: "توضیح کوتاه (اختیاری)",
-      phAct: "مثلاً: پیاده‌روی، ناهار، استراحت...",
-      btnAddLog: "✓ ثبت کار",
-      errNeedTimes: "لطفاً ساعت شروع و ساعت پایان را وارد کنید.",
-      errBadTime: "ساعت واردشده درست نیست.",
-      errSaveLog: "خطا در ذخیره کردن: ",
-      logsTitle: "فهرست کارهای ثبت‌شده",
-      logsSub: "کارهایی که تا این لحظه ثبت شده‌اند",
-      lblFilter: "نمایش:",
-      fDay: "فقط تاریخ انتخابی",
-      fWeek: "کل هفته تاریخ انتخابی",
-      fMonth: "کل ماه تاریخ انتخابی",
-      fAll: "همه کارها",
-      thDate: "تاریخ",
-      thStart: "شروع",
-      thEnd: "پایان",
-      thDur: "مدت",
-      thCat: "حوزه",
-      thAct: "توضیح",
-      thDel: "حذف",
-      btnDel: "حذف",
-      btnEdit: "ویرایش",
-      confirmDelLog: "این مورد حذف شود؟",
-      noLogs: "در این بازه زمانی کاری ثبت نشده است.",
-      minUnit: "دقیقه",
-      hrUnit: "ساعت",
-      catMgrTitle: "مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)",
-      catMgrSub: "هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود",
-      lblCatName: "نام حوزه",
-      phCatName: "مثلاً: مطالعه یا ورزش",
-      lblCatColor: "رنگ",
-      btnAddCat: "+ افزودن حوزه",
-      btnUpdateCat: "✓ ذخیره ویرایش حوزه",
-      btnCancel: "انصراف",
-      errCatName: "لطفاً نام حوزه را وارد کنید.",
-      errCatDup: "این نام حوزه قبلاً ثبت شده است.",
-      confirmDelCat: "این حوزه حذف شود؟",
-      gratTitle: "دفترچه شکرگزاری",
-      gratSub: "موارد شکرگزاری و یادداشت‌های روزانه خود را بنویسید",
-      lblGrat: "متن شکرگزاری",
-      phGrat: "امروز بابت چه چیزهایی سپاسگزار هستید؟",
-      btnSaveGrat: "✓ ذخیره شکرگزاری",
-      btnUpdateGrat: "✓ ذخیره ویرایش یادداشت",
-      errEmptyGrat: "لطفاً متن شکرگزاری را بنویسید.",
-      noticeSavedGrat: "شکرگزاری با موفقیت ذخیره شد.",
-      gratListTitle: "یادداشت‌های شکرگزاری",
-      gratListSub: "نمایش یادداشت‌های تاریخ انتخابی یا همه روزها",
-      gDay: "فقط تاریخ انتخابی",
-      gAll: "همه یادداشت‌ها",
-      noGrat: "یادداشت شکرگزاری ثبت نشده است.",
-      confirmDelGrat: "این یادداشت حذف شود؟",
-      summaryTitle: "جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)",
-      summarySub: "مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی",
-      thSumCat: "حوزه",
-      thSumDay: "امروز",
-      thSumWeek: "این هفته",
-      thSumMonth: "این ماه",
-      thSumYear: "امسال",
-      thSumSelPct: "درصد بازه انتخابی",
-      thSumYearPct: "درصد کل سال",
-      totalRow: "جمع کل (ساعت)",
-      chartsTitle: "نمودارهای گزارش",
-      chartsSub: "بازه زمانی (روز، هفته، ماه، سال) و تاریخ مورد نظر را انتخاب کنید",
-      pDay: "روز",
-      pWeek: "هفته",
-      pMonth: "ماه",
-      pYear: "سال",
-      pieTitle: "نمودار دایره‌ای",
-      barTitle: "نمودار ستونی",
-      noExportData: "اطلاعاتی برای دانلود وجود ندارد."
-    },
-    en: {
-      langBtn: "🌐 فارسی",
-      pageTitle: "Time Log & Analytics",
-      loginTitle: "Sign In to Time Log",
-      loginSub: "Enter your username and password",
-      lblUsername: "Username",
-      phUsername: "Username",
-      lblPassword: "Password",
-      loginBtn: "Sign In",
-      loggingIn: "Signing in...",
-      errEmptyCreds: "Please enter both username and password.",
-      errBadCreds: "Invalid username or password.",
-      appTitle: "Time Log & Analytics",
-      userPrefix: "User: ",
-      exportFiltered: "📥 Export CSV",
-      exportAll: "📊 Export All Data",
-      printBtn: "🖨️ Print Report",
-      logoutBtn: "Sign Out",
-      navDaily: "🗓️ 1. Date & Daily Tasks",
-      navGratitude: "🙏 2. Gratitude",
-      navAnalytics: "📈 3. Tables & Charts",
-      lblDate: "Date",
-      btnToday: "Today",
-      dateStripTitle: "Select Report Date & Log Tasks",
-      dateStripSub: "Pick a date to synchronize daily tasks, gratitude notes, summary table, and charts",
-      entryTitle: "Log New Activity",
-      entrySub: "Enter 24-hour start/end times and choose a category",
-      q30: "Last 30 mins to now",
-      q60: "Last 1 hour to now",
-      timerLabel: "⏱️ Quick Timer:",
-      timerHint: "Tap Start when beginning a task and Stop when finished.",
-      timerStart: "Start",
-      timerStop: "Stop",
-      lblStart: "Start Time (24h)",
-      lblEnd: "End Time (24h)",
-      lblCat: "Category / Domain",
-      lblAct: "Short Note (Optional)",
-      phAct: "e.g., Walking, Lunch, Rest...",
-      btnAddLog: "✓ Save Activity",
-      errNeedTimes: "Please enter both start and end times.",
-      errBadTime: "Invalid time format.",
-      errSaveLog: "Error saving entry: ",
-      logsTitle: "Logged Activities",
-      logsSub: "Activities recorded so far",
-      lblFilter: "Show:",
-      fDay: "Selected date only",
-      fWeek: "Selected week",
-      fMonth: "Selected month",
-      fAll: "All entries",
-      thDate: "Date",
-      thStart: "Start",
-      thEnd: "End",
-      thDur: "Duration",
-      thCat: "Category",
-      thAct: "Note",
-      thDel: "Delete",
-      btnDel: "Delete",
-      btnEdit: "Edit",
-      confirmDelLog: "Delete this entry?",
-      noLogs: "No activities logged for this period.",
-      minUnit: "min",
-      hrUnit: "hrs",
-      catMgrTitle: "Manage Categories (Add, Edit & Delete)",
-      catMgrSub: "Changes apply immediately to the activity form, summary table, and charts",
-      lblCatName: "Category Name",
-      phCatName: "e.g., Study or Exercise",
-      lblCatColor: "Color",
-      btnAddCat: "+ Add Category",
-      btnUpdateCat: "✓ Save Category Edit",
-      btnCancel: "Cancel",
-      errCatName: "Please enter a category name.",
-      errCatDup: "This category name already exists.",
-      confirmDelCat: "Delete this category?",
-      gratTitle: "Gratitude Journal",
-      gratSub: "Write your daily gratitude notes and reflections",
-      lblGrat: "Gratitude Note",
-      phGrat: "What are you grateful for today?",
-      btnSaveGrat: "✓ Save Gratitude",
-      btnUpdateGrat: "✓ Save Note Edit",
-      errEmptyGrat: "Please write a gratitude note first.",
-      noticeSavedGrat: "Gratitude note saved.",
-      gratListTitle: "Gratitude Entries",
-      gratListSub: "Showing entries for selected date or all dates",
-      gDay: "Selected date only",
-      gAll: "All entries",
-      noGrat: "No gratitude notes found.",
-      confirmDelGrat: "Delete this note?",
-      summaryTitle: "Category Summary Table (Hours & Share)",
-      summarySub: "Time breakdown by category for selected day, week, month, and year",
-      thSumCat: "Category",
-      thSumDay: "Day",
-      thSumWeek: "Week",
-      thSumMonth: "Month",
-      thSumYear: "Year",
-      thSumSelPct: "Selected Period %",
-      thSumYearPct: "Year %",
-      totalRow: "Total (Hours)",
-      chartsTitle: "Analytics Charts",
-      chartsSub: "Choose period (Day, Week, Month, Year) and reference date",
-      pDay: "Day",
-      pWeek: "Week",
-      pMonth: "Month",
-      pYear: "Year",
-      pieTitle: "Doughnut Chart",
-      barTitle: "Bar Chart",
-      noExportData: "No data available to export."
-    }
-  };
-
-  let currentLang = localStorage.getItem("ts_lang") || "fa";
-  let currentUserKey = "guest";
-  let currentPage = "daily";
-  let allLogs = [];
-  let userCategories = [...DEFAULT_CATEGORIES];
-  let editingCatIndex = null;
-  let gratitudeEntries = [];
-  let editingGratId = null;
-  let currentChartPeriod = "day";
-  let pieChartInstance = null;
-  let barChartInstance = null;
-
-  let timerInterval = null;
-  let timerStartTime = null;
-
-  function t(key) {
-    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
-  }
-
-  function applyLanguage() {
-    const isEn = currentLang === "en";
-    document.documentElement.lang = isEn ? "en" : "fa";
-    document.documentElement.dir = isEn ? "ltr" : "rtl";
-    document.title = t("pageTitle");
-
-    document.getElementById("lang-btn-login").textContent = t("langBtn");
-    document.getElementById("lang-btn-app").textContent = t("langBtn");
-    document.getElementById("login-title").textContent = t("loginTitle");
-    document.getElementById("login-subtitle").textContent = t("loginSub");
-    document.getElementById("lbl-username").textContent = t("lblUsername");
-    document.getElementById("username").placeholder = t("phUsername");
-    document.getElementById("lbl-password").textContent = t("lblPassword");
-    document.getElementById("login-btn").textContent = t("loginBtn");
-
-    document.getElementById("app-title").textContent = t("appTitle");
-    if (currentUserKey && currentUserKey !== "guest") {
-      document.getElementById("user-label").textContent = t("userPrefix") + currentUserKey;
-    }
-    document.getElementById("btn-export-filtered").textContent = t("exportFiltered");
-    document.getElementById("btn-export-all").textContent = t("exportAll");
-    document.getElementById("btn-print").textContent = t("printBtn");
-    document.getElementById("btn-logout").textContent = t("logoutBtn");
-
-    document.getElementById("nav-daily").textContent = t("navDaily");
-    document.getElementById("nav-gratitude").textContent = t("navGratitude");
-    document.getElementById("nav-analytics").textContent = t("navAnalytics");
-
-    document.getElementById("lbl-main-date").textContent = t("lblDate");
-    document.getElementById("btn-today").textContent = t("btnToday");
-    document.getElementById("date-strip-title").textContent = t("dateStripTitle");
-    document.getElementById("date-strip-sub").textContent = t("dateStripSub");
-
-    document.getElementById("entry-title").textContent = t("entryTitle");
-    document.getElementById("entry-sub").textContent = t("entrySub");
-    document.getElementById("btn-q30").textContent = t("q30");
-    document.getElementById("btn-q60").textContent = t("q60");
-    document.getElementById("timer-label").textContent = t("timerLabel");
-    document.getElementById("timer-hint").textContent = t("timerHint");
-    document.getElementById("timer-btn").textContent = timerInterval ? t("timerStop") : t("timerStart");
-
-    document.getElementById("lbl-start").textContent = t("lblStart");
-    document.getElementById("lbl-end").textContent = t("lblEnd");
-    document.getElementById("lbl-cat").textContent = t("lblCat");
-    document.getElementById("lbl-activity").textContent = t("lblAct");
-    document.getElementById("activity").placeholder = t("phAct");
-    document.getElementById("btn-add-log").textContent = t("btnAddLog");
-
-    document.getElementById("logs-title").textContent = t("logsTitle");
-    document.getElementById("logs-sub").textContent = t("logsSub");
-    document.getElementById("lbl-filter").textContent = t("lblFilter");
-    document.getElementById("opt-f-day").textContent = t("fDay");
-    document.getElementById("opt-f-week").textContent = t("fWeek");
-    document.getElementById("opt-f-month").textContent = t("fMonth");
-    document.getElementById("opt-f-all").textContent = t("fAll");
-    document.getElementById("th-date").textContent = t("thDate");
-    document.getElementById("th-start").textContent = t("thStart");
-    document.getElementById("th-end").textContent = t("thEnd");
-    document.getElementById("th-dur").textContent = t("thDur");
-    document.getElementById("th-cat").textContent = t("thCat");
-    document.getElementById("th-act").textContent = t("thAct");
-    document.getElementById("th-del").textContent = t("thDel");
-
-    document.getElementById("cat-mgr-title").textContent = t("catMgrTitle");
-    document.getElementById("cat-mgr-sub").textContent = t("catMgrSub");
-    document.getElementById("lbl-new-cat-name").textContent = t("lblCatName");
-    document.getElementById("cat-input-name").placeholder = t("phCatName");
-    document.getElementById("lbl-new-cat-color").textContent = t("lblCatColor");
-    document.getElementById("btn-save-cat").textContent = editingCatIndex !== null ? t("btnUpdateCat") : t("btnAddCat");
-    document.getElementById("btn-cancel-cat").textContent = t("btnCancel");
-
-    document.getElementById("grat-title").textContent = t("gratTitle");
-    document.getElementById("grat-sub").textContent = t("gratSub");
-    document.getElementById("lbl-grat-text").textContent = t("lblGrat");
-    document.getElementById("grat-text").placeholder = t("phGrat");
-    document.getElementById("btn-save-grat").textContent = editingGratId ? t("btnUpdateGrat") : t("btnSaveGrat");
-    document.getElementById("btn-cancel-grat").textContent = t("btnCancel");
-    document.getElementById("grat-list-title").textContent = t("gratListTitle");
-    document.getElementById("grat-list-sub").textContent = t("gratListSub");
-    document.getElementById("opt-g-day").textContent = t("gDay");
-    document.getElementById("opt-g-all").textContent = t("gAll");
-
-    document.getElementById("summary-title").textContent = t("summaryTitle");
-    document.getElementById("summary-sub").textContent = t("summarySub");
-    document.getElementById("th-sum-cat").textContent = t("thSumCat");
-    document.getElementById("th-sum-day").textContent = t("thSumDay");
-    document.getElementById("th-sum-week").textContent = t("thSumWeek");
-    document.getElementById("th-sum-month").textContent = t("thSumMonth");
-    document.getElementById("th-sum-year").textContent = t("thSumYear");
-    document.getElementById("th-sum-selpct").textContent = t("thSumSelPct");
-    document.getElementById("th-sum-yearpct").textContent = t("thSumYearPct");
-
-    document.getElementById("charts-title").textContent = t("chartsTitle");
-    document.getElementById("charts-sub").textContent = t("chartsSub");
-    document.getElementById("tab-p-day").textContent = t("pDay");
-    document.getElementById("tab-p-week").textContent = t("pWeek");
-    document.getElementById("tab-p-month").textContent = t("pMonth");
-    document.getElementById("tab-p-year").textContent = t("pYear");
-
-    renderCategorySelect();
-    renderCategoriesManager();
-    renderGratitudeList();
-    renderAll();
-  }
-
-  function toggleLanguage() {
-    currentLang = currentLang === "fa" ? "en" : "fa";
-    localStorage.setItem("ts_lang", currentLang);
-    applyLanguage();
-  }
-
-  function switchPage(pageName) {
-    currentPage = pageName;
-    document.querySelectorAll(".nav-tab").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.page === pageName);
-    });
-    document.getElementById("page-daily").classList.toggle("hidden", pageName !== "daily");
-    document.getElementById("page-gratitude").classList.toggle("hidden", pageName !== "gratitude");
-    document.getElementById("page-analytics").classList.toggle("hidden", pageName !== "analytics");
-
-    if (pageName === "analytics") {
-      renderAll();
-    } else if (pageName === "gratitude") {
-      renderGratitudeList();
-    } else {
-      renderLogsTable();
-    }
-  }
-
-  function usernameToAuthEmail(rawUser) {
-    const clean = (rawUser || "").trim().toLowerCase();
-    if (!clean) return "";
-    if (clean.includes("@")) return clean;
-    const safeUser = clean.replace(/[^a-z0-9._-]/g, "");
-    return safeUser ? `${safeUser}@${INTERNAL_DOMAIN}` : "";
-  }
-
-  function extractDisplayUsername(email) {
-    if (!email) return "guest";
-    if (email.endsWith(`@${INTERNAL_DOMAIN}`)) {
-      return email.replace(`@${INTERNAL_DOMAIN}`, "");
-    }
-    return email;
-  }
-
-  function loadUserLocalData() {
-    const catKey = `ts_cats_${currentUserKey}`;
-    const savedCats = localStorage.getItem(catKey);
-    if (savedCats) {
-      try {
-        const parsed = JSON.parse(savedCats);
-        if (Array.isArray(parsed) && parsed.length) {
-          userCategories = parsed;
-        } else {
-          userCategories = [...DEFAULT_CATEGORIES];
-        }
-      } catch {
-        userCategories = [...DEFAULT_CATEGORIES];
-      }
-    } else {
-      userCategories = [...DEFAULT_CATEGORIES];
-    }
-
-    const gratKey = `ts_gratitude_${currentUserKey}`;
-    const savedGrat = localStorage.getItem(gratKey);
-    if (savedGrat) {
-      try {
-        gratitudeEntries = JSON.parse(savedGrat) || [];
-      } catch {
-        gratitudeEntries = [];
-      }
-    } else {
-      gratitudeEntries = [];
-    }
-  }
-
-  function saveUserCategories() {
-    localStorage.setItem(`ts_cats_${currentUserKey}`, JSON.stringify(userCategories));
-  }
-
-  function saveUserGratitudeStorage() {
-    localStorage.setItem(`ts_gratitude_${currentUserKey}`, JSON.stringify(gratitudeEntries));
-  }
-
-  function renderCategorySelect(preserveSelection = true) {
-    const prev = preserveSelection ? catSelect.value : "";
-    catSelect.innerHTML = "";
-    userCategories.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c.name;
-      opt.textContent = c.name;
-      catSelect.appendChild(opt);
-    });
-    if (prev && userCategories.some(c => c.name === prev)) {
-      catSelect.value = prev;
-    } else if (userCategories.length) {
-      catSelect.value = userCategories[0].name;
-    }
-  }
-
-  function renderCategoriesManager() {
-    const box = document.getElementById("categories-manager-list");
-    box.innerHTML = userCategories.map((c, idx) => `
-      <div class="cat-chip">
-        <span class="dot" style="background:${c.color};"></span>
-        <span>${escapeHtml(c.name)}</span>
-        <button type="button" class="outline sm" onclick="startEditCategory(${idx})">${t("btnEdit")}</button>
-        <button type="button" class="danger" onclick="deleteCategory(${idx})">${t("btnDel")}</button>
-      </div>
-    `).join("");
-  }
-
-  function startEditCategory(idx) {
-    const cat = userCategories[idx];
-    if (!cat) return;
-    editingCatIndex = idx;
-    document.getElementById("cat-input-name").value = cat.name;
-    document.getElementById("cat-input-color").value = cat.color || "#1d4ed8";
-    document.getElementById("btn-save-cat").textContent = t("btnUpdateCat");
-    document.getElementById("btn-cancel-cat").classList.remove("hidden");
-    document.getElementById("cat-error").textContent = "";
-  }
-
-  function cancelCategoryEdit() {
-    editingCatIndex = null;
-    document.getElementById("cat-input-name").value = "";
-    document.getElementById("cat-input-color").value = "#1d4ed8";
-    document.getElementById("btn-save-cat").textContent = t("btnAddCat");
-    document.getElementById("btn-cancel-cat").classList.add("hidden");
-    document.getElementById("cat-error").textContent = "";
-  }
-
-  async function saveCategory() {
-    const errEl = document.getElementById("cat-error");
-    errEl.textContent = "";
-    const name = document.getElementById("cat-input-name").value.trim();
-    const color = document.getElementById("cat-input-color").value || "#1d4ed8";
-
-    if (!name) {
-      errEl.textContent = t("errCatName");
-      return;
-    }
-
-    const duplicate = userCategories.some((c, i) => i !== editingCatIndex && c.name.toLowerCase() === name.toLowerCase());
-    if (duplicate) {
-      errEl.textContent = t("errCatDup");
-      return;
-    }
-
-    if (editingCatIndex !== null) {
-      const oldCat = userCategories[editingCatIndex];
-      userCategories[editingCatIndex] = { name, color };
-
-      if (oldCat && oldCat.name !== name) {
-        allLogs.forEach(r => {
-          if (r.category === oldCat.name) r.category = name;
-        });
-        await sb.from("time_logs").update({ category: name }).eq("category", oldCat.name);
-        if (catSelect.value === oldCat.name) {
-          renderCategorySelect(false);
-          catSelect.value = name;
-        }
-      }
-      cancelCategoryEdit();
-    } else {
-      userCategories.push({ name, color });
-      document.getElementById("cat-input-name").value = "";
-      catSelect.value = name;
-    }
-
-    saveUserCategories();
-    renderCategorySelect(true);
-    renderCategoriesManager();
-    renderAll();
-  }
-
-  function deleteCategory(idx) {
-    if (userCategories.length <= 1) return;
-    if (!confirm(t("confirmDelCat"))) return;
-    userCategories.splice(idx, 1);
-    if (editingCatIndex === idx) cancelCategoryEdit();
-    saveUserCategories();
-    renderCategorySelect(true);
-    renderCategoriesManager();
-    renderAll();
-  }
-
-  function saveGratitude() {
-    const errEl = document.getElementById("grat-error");
-    const noticeEl = document.getElementById("grat-notice");
-    errEl.textContent = "";
-    noticeEl.textContent = "";
-
-    const text = document.getElementById("grat-text").value.trim();
-    const entryDate = document.getElementById("main-date").value || getLocalDateStr();
-
-    if (!text) {
-      errEl.textContent = t("errEmptyGrat");
-      return;
-    }
-
-    if (editingGratId) {
-      gratitudeEntries = gratitudeEntries.map(item =>
-        item.id === editingGratId ? { ...item, text, log_date: entryDate } : item
-      );
-      editingGratId = null;
-      document.getElementById("btn-save-grat").textContent = t("btnSaveGrat");
-      document.getElementById("btn-cancel-grat").classList.add("hidden");
-    } else {
-      gratitudeEntries.unshift({
-        id: String(Date.now()),
-        log_date: entryDate,
-        text,
-        created_at: new Date().toISOString()
-      });
-    }
-
-    document.getElementById("grat-text").value = "";
-    saveUserGratitudeStorage();
-    renderGratitudeList();
-    noticeEl.textContent = t("noticeSavedGrat");
-  }
-
-  function startEditGratitude(id) {
-    const item = gratitudeEntries.find(g => g.id === id);
-    if (!item) return;
-    editingGratId = id;
-    document.getElementById("main-date").value = item.log_date;
-    document.getElementById("ref-date").value = item.log_date;
-    document.getElementById("grat-text").value = item.text;
-    document.getElementById("btn-save-grat").textContent = t("btnUpdateGrat");
-    document.getElementById("btn-cancel-grat").classList.remove("hidden");
-    document.getElementById("grat-error").textContent = "";
-    document.getElementById("grat-notice").textContent = "";
-  }
-
-  function cancelGratitudeEdit() {
-    editingGratId = null;
-    document.getElementById("grat-text").value = "";
-    document.getElementById("btn-save-grat").textContent = t("btnSaveGrat");
-    document.getElementById("btn-cancel-grat").classList.add("hidden");
-    document.getElementById("grat-error").textContent = "";
-  }
-
-  function deleteGratitude(id) {
-    if (!confirm(t("confirmDelGrat"))) return;
-    gratitudeEntries = gratitudeEntries.filter(g => g.id !== id);
-    if (editingGratId === id) cancelGratitudeEdit();
-    saveUserGratitudeStorage();
-    renderGratitudeList();
-  }
-
-  function renderGratitudeList() {
-    const listEl = document.getElementById("gratitude-list");
-    if (!listEl) return;
-    const mode = document.getElementById("grat-filter-mode").value;
-    const refDate = document.getElementById("main-date").value || getLocalDateStr();
-    const items = mode === "all" ? gratitudeEntries : gratitudeEntries.filter(g => g.log_date === refDate);
-
-    if (!items.length) {
-      listEl.innerHTML = `<p style="color:var(--muted); text-align:center; padding:18px;">${t("noGrat")}</p>`;
-      return;
-    }
-
-    listEl.innerHTML = items.map(g => `
-      <div class="gratitude-item">
-        <div class="gratitude-meta">
-          <span class="num-mono">${escapeHtml(g.log_date)}</span>
-          <div class="no-print" style="display:flex; gap:6px;">
-            <button type="button" class="outline sm" onclick="startEditGratitude('${g.id}')">${t("btnEdit")}</button>
-            <button type="button" class="danger" onclick="deleteGratitude('${g.id}')">${t("btnDel")}</button>
-          </div>
-        </div>
-        <div style="white-space:pre-line; font-size:15.5px;">${escapeHtml(g.text)}</div>
-      </div>
-    `).join("");
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function getLocalDateStr(dateObj = new Date()) {
-    const offset = dateObj.getTimezoneOffset();
-    const local = new Date(dateObj.getTime() - (offset * 60 * 1000));
-    return local.toISOString().split("T")[0];
-  }
-
-  function format24Time(dateObj) {
-    const hh = String(dateObj.getHours()).padStart(2, "0");
-    const mm = String(dateObj.getMinutes()).padStart(2, "0");
-    return `${hh}:${mm}`;
-  }
-
-  function parseAndFormat24Time(rawVal) {
-    if (!rawVal) return null;
-    const cleaned = rawVal.trim().replace(/[۰-۹]/g, d => "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)]);
-    let hh, mm;
-
-    if (/^\d{3,4}$/.test(cleaned)) {
-      mm = Number(cleaned.slice(-2));
-      hh = Number(cleaned.slice(0, -2));
-    } else if (/^\d{1,2}:\d{1,2}(:\d{1,2})?$/.test(cleaned)) {
-      const parts = cleaned.split(":");
-      hh = Number(parts[0]);
-      mm = Number(parts[1]);
-    } else {
-      return null;
-    }
-
-    if (Number.isNaN(hh) || Number.isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) {
-      return null;
-    }
-
-    return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-  }
-
-  const catSelect = document.getElementById("category");
-  const todayStr = getLocalDateStr();
-  document.getElementById("main-date").value = todayStr;
-  document.getElementById("ref-date").value = todayStr;
-
-  function setTodayDate() {
-    const nowLocal = getLocalDateStr();
-    document.getElementById("main-date").value = nowLocal;
-    document.getElementById("ref-date").value = nowLocal;
-    renderAll();
-    renderGratitudeList();
-  }
-
-  function onMainDateChange() {
-    const chosen = document.getElementById("main-date").value || getLocalDateStr();
-    document.getElementById("ref-date").value = chosen;
-    renderAll();
-    renderGratitudeList();
-  }
-
-  function onChartDateChange() {
-    const chosen = document.getElementById("ref-date").value || getLocalDateStr();
-    document.getElementById("main-date").value = chosen;
-    renderAll();
-  }
-
-  function toggleTimer() {
-    const btn = document.getElementById("timer-btn");
-    if (!timerInterval) {
-      timerStartTime = new Date();
-      const startStr = getLocalDateStr(timerStartTime);
-      document.getElementById("main-date").value = startStr;
-      document.getElementById("ref-date").value = startStr;
-      document.getElementById("start-time").value = format24Time(timerStartTime);
-      btn.textContent = t("timerStop");
-      btn.classList.remove("success");
-      btn.classList.add("danger");
-      timerInterval = setInterval(() => {
-        const diffSec = Math.floor((new Date() - timerStartTime) / 1000);
-        const h = String(Math.floor(diffSec / 3600)).padStart(2, "0");
-        const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
-        const s = String(diffSec % 60).padStart(2, "0");
-        document.getElementById("timer-display").textContent = `${h}:${m}:${s}`;
-      }, 1000);
-    } else {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      const now = new Date();
-      document.getElementById("end-time").value = format24Time(now);
-      btn.textContent = t("timerStart");
-      btn.classList.remove("danger");
-      btn.classList.add("success");
-      document.getElementById("timer-display").textContent = "00:00:00";
-    }
-  }
-
-  function quickFill(mins) {
-    const now = new Date();
-    const start = new Date(now.getTime() - mins * 60000);
-    const nowStr = getLocalDateStr(now);
-    document.getElementById("main-date").value = nowStr;
-    document.getElementById("ref-date").value = nowStr;
-    document.getElementById("start-time").value = format24Time(start);
-    document.getElementById("end-time").value = format24Time(now);
-  }
-
-  function applyAuthUI(session) {
-    const loginView = document.getElementById("login-view");
-    const appView = document.getElementById("app-view");
-    if (session && session.user) {
-      currentUserKey = extractDisplayUsername(session.user.email);
-      loadUserLocalData();
-      loginView.classList.add("hidden");
-      appView.classList.remove("hidden");
-      document.getElementById("user-label").textContent = t("userPrefix") + currentUserKey;
-      switchPage("daily");
-      applyLanguage();
-      fetchLogs();
-    } else {
-      currentUserKey = "guest";
-      allLogs = [];
-      loginView.classList.remove("hidden");
-      appView.classList.add("hidden");
-      document.getElementById("password").value = "";
-      applyLanguage();
-    }
-  }
-
-  async function checkSession() {
-    const { data, error } = await sb.auth.getSession();
-    if (error || !data || !data.session) {
-      applyAuthUI(null);
-      return;
-    }
-    applyAuthUI(data.session);
-  }
-
-  async function login() {
-    const errorEl = document.getElementById("login-error");
-    const loginBtn = document.getElementById("login-btn");
-    errorEl.textContent = "";
-
-    const rawUser = document.getElementById("username").value;
-    const password = document.getElementById("password").value;
-    const authEmail = usernameToAuthEmail(rawUser);
-
-    if (!authEmail || !password) {
-      errorEl.textContent = t("errEmptyCreds");
-      return;
-    }
-
-    loginBtn.disabled = true;
-    loginBtn.textContent = t("loggingIn");
-
-    const { data, error } = await sb.auth.signInWithPassword({ email: authEmail, password });
-
-    loginBtn.disabled = false;
-    loginBtn.textContent = t("loginBtn");
-
-    if (error || !data || !data.session) {
-      errorEl.textContent = t("errBadCreds");
-      applyAuthUI(null);
-      return;
-    }
-
-    applyAuthUI(data.session);
-  }
-
-  async function logout() {
-    await sb.auth.signOut({ scope: "local" });
-    Object.keys(localStorage).forEach(k => {
-      if (k.startsWith("sb-")) localStorage.removeItem(k);
-    });
-    applyAuthUI(null);
-  }
-
-  async function fetchLogs() {
-    const { data, error } = await sb
-      .from("time_logs")
-      .select("*")
-      .order("log_date", { ascending: false })
-      .order("start_time", { ascending: false });
-    if (!error) {
-      allLogs = data || [];
-      renderAll();
-    }
-  }
-
-  async function addLog() {
-    document.getElementById("form-error").textContent = "";
-    const log_date = document.getElementById("main-date").value || getLocalDateStr();
-    const rawStart = document.getElementById("start-time").value;
-    const rawEnd = document.getElementById("end-time").value;
-    const category = document.getElementById("category").value;
-    const activity = document.getElementById("activity").value.trim();
-
-    if (!log_date || !rawStart || !rawEnd) {
-      document.getElementById("form-error").textContent = t("errNeedTimes");
-      return;
-    }
-
-    const start_time = parseAndFormat24Time(rawStart);
-    const end_time = parseAndFormat24Time(rawEnd);
-
-    if (!start_time || !end_time) {
-      document.getElementById("form-error").textContent = t("errBadTime");
-      return;
-    }
-
-    const [sh, sm] = start_time.split(":").map(Number);
-    const [eh, em] = end_time.split(":").map(Number);
-    let diff = (eh * 60 + em) - (sh * 60 + sm);
-    if (diff <= 0) diff += 24 * 60;
-
-    const { error } = await sb.from("time_logs").insert([{
-      log_date, start_time, end_time, duration_minutes: diff, category, activity
-    }]);
-
-    if (error) {
-      document.getElementById("form-error").textContent = t("errSaveLog") + error.message;
-    } else {
-      document.getElementById("activity").value = "";
-      document.getElementById("start-time").value = end_time;
-      document.getElementById("end-time").value = "";
-      document.getElementById("ref-date").value = log_date;
-      await fetchLogs();
-    }
-  }
-
-  async function deleteLog(id) {
-    if (!confirm(t("confirmDelLog"))) return;
-    await sb.from("time_logs").delete().eq("id", id);
-    await fetchLogs();
-  }
-
-  function getWeekRange(dateStr) {
-    const d = new Date(dateStr + "T00:00:00");
-    const day = d.getDay();
-    const diffToSaturday = (day === 6 ? 0 : -(day + 1));
-    const sat = new Date(d);
-    sat.setDate(d.getDate() + diffToSaturday);
-    const fri = new Date(sat);
-    fri.setDate(sat.getDate() + 6);
-    return [getLocalDateStr(sat), getLocalDateStr(fri)];
-  }
-
-  function setChartPeriod(period) {
-    currentChartPeriod = period;
-    document.querySelectorAll("#period-tabs button").forEach(b => {
-      b.classList.toggle("active", b.dataset.period === period);
-    });
-    renderAll();
-  }
-
-  function computeStats() {
-    const ref = document.getElementById("ref-date").value || document.getElementById("main-date").value || getLocalDateStr();
-    const [weekStart, weekEnd] = getWeekRange(ref);
-    const monthPrefix = ref.slice(0, 7);
-    const yearPrefix = ref.slice(0, 4);
-
-    const totals = { day: 0, week: 0, month: 0, year: 0 };
-    const stats = {};
-    userCategories.forEach(c => {
-      stats[c.name] = { day: 0, week: 0, month: 0, year: 0, color: c.color };
-    });
-
-    allLogs.forEach(row => {
-      if (!stats[row.category]) {
-        stats[row.category] = { day: 0, week: 0, month: 0, year: 0, color: "#78716c" };
-      }
-      const hrs = row.duration_minutes / 60;
-      if (row.log_date === ref) { stats[row.category].day += hrs; totals.day += hrs; }
-      if (row.log_date >= weekStart && row.log_date <= weekEnd) { stats[row.category].week += hrs; totals.week += hrs; }
-      if (row.log_date.startsWith(monthPrefix)) { stats[row.category].month += hrs; totals.month += hrs; }
-      if (row.log_date.startsWith(yearPrefix)) { stats[row.category].year += hrs; totals.year += hrs; }
-    });
-
-    return { ref, weekStart, weekEnd, monthPrefix, yearPrefix, totals, stats };
-  }
-
-  function renderAll() {
-    const { totals, stats } = computeStats();
-    const periodTotal = totals[currentChartPeriod];
-    const summaryBody = document.getElementById("summary-body");
-
-    summaryBody.innerHTML = Object.entries(stats).map(([cat, s]) => {
-      const selPct = periodTotal > 0 ? ((s[currentChartPeriod] / periodTotal) * 100).toFixed(1) : "0.0";
-      const yearPct = totals.year > 0 ? ((s.year / totals.year) * 100).toFixed(1) : "0.0";
-      return `<tr>
-        <td style="text-align:start;"><span class="badge" style="background:${s.color}18; color:${s.color};"><span class="dot" style="background:${s.color};"></span>${escapeHtml(cat)}</span></td>
-        <td class="num-mono">${s.day.toFixed(2)}</td>
-        <td class="num-mono">${s.week.toFixed(2)}</td>
-        <td class="num-mono">${s.month.toFixed(2)}</td>
-        <td class="num-mono">${s.year.toFixed(2)}</td>
-        <td class="num-mono"><strong>${selPct}%</strong></td>
-        <td class="num-mono">${yearPct}%</td>
-      </tr>`;
-    }).join("") + `<tr style="font-weight:800; background:#f5f5f4;">
-      <td style="text-align:start;">${t("totalRow")}</td>
-      <td class="num-mono">${totals.day.toFixed(2)}</td>
-      <td class="num-mono">${totals.week.toFixed(2)}</td>
-      <td class="num-mono">${totals.month.toFixed(2)}</td>
-      <td class="num-mono">${totals.year.toFixed(2)}</td>
-      <td class="num-mono">100%</td>
-      <td class="num-mono">100%</td>
-    </tr>`;
-
-    renderCharts(stats);
-    renderLogsTable();
-  }
-
-  function renderCharts(stats) {
-    const labels = Object.keys(stats);
-    const values = labels.map(l => Number(stats[l][currentChartPeriod].toFixed(2)));
-    const colors = labels.map(l => stats[l].color);
-    const fontFamily = currentLang === "en" ? "JetBrains Mono, sans-serif" : "Vazirmatn, sans-serif";
-
-    const periodNames = { day: t("pDay"), week: t("pWeek"), month: t("pMonth"), year: t("pYear") };
-    document.getElementById("pie-title").textContent = `${t("pieTitle")} (${periodNames[currentChartPeriod]})`;
-    document.getElementById("bar-title").textContent = `${t("barTitle")} (${periodNames[currentChartPeriod]})`;
-
-    if (pieChartInstance) pieChartInstance.destroy();
-    if (barChartInstance) barChartInstance.destroy();
-
-    const pieCtx = document.getElementById("pieChart").getContext("2d");
-    pieChartInstance = new Chart(pieCtx, {
-      type: "doughnut",
-      data: {
-        labels,
-        datasets: [{
-          data: values,
-          backgroundColor: colors,
-          borderWidth: 2,
-          borderColor: "#fffdf9"
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: "bottom", labels: { font: { family: fontFamily, size: 12.5, weight: "600" } } },
-          tooltip: {
-            callbacks: {
-              label: (ctx) => {
-                const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
-                const pct = total > 0 ? ((ctx.raw / total) * 100).toFixed(1) : 0;
-                return ` ${ctx.label}: ${ctx.raw} ${t("hrUnit")} (${pct}%)`;
-              }
-            }
-          }
-        }
-      }
-    });
-
-    const barCtx = document.getElementById("barChart").getContext("2d");
-    barChartInstance = new Chart(barCtx, {
-      type: "bar",
-      data: {
-        labels,
-        datasets: [{
-          label: t("hrUnit"),
-          data: values,
-          backgroundColor: colors,
-          borderRadius: 8
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false }
-        },
-        scales: {
-          x: { ticks: { font: { family: fontFamily, size: 12, weight: "600" } } },
-          y: { beginAtZero: true, ticks: { font: { family: "JetBrains Mono", size: 12 } } }
-        }
-      }
-    });
-  }
-
-  function getFilteredLogs() {
-    const mode = document.getElementById("log-filter-mode").value;
-    const ref = document.getElementById("main-date").value || getLocalDateStr();
-    const [weekStart, weekEnd] = getWeekRange(ref);
-    const monthPrefix = ref.slice(0, 7);
-
-    if (mode === "day") return allLogs.filter(r => r.log_date === ref);
-    if (mode === "week") return allLogs.filter(r => r.log_date >= weekStart && r.log_date <= weekEnd);
-    if (mode === "month") return allLogs.filter(r => r.log_date.startsWith(monthPrefix));
-    return allLogs;
-  }
-
-  function renderLogsTable() {
-    const list = getFilteredLogs();
-    const logsBody = document.getElementById("logs-body");
-    const colorMap = {};
-    userCategories.forEach(c => colorMap[c.name] = c.color);
-
-    logsBody.innerHTML = list.length ? list.map(r => {
-      const col = colorMap[r.category] || "#57534e";
-      const s24 = parseAndFormat24Time(r.start_time) || (r.start_time || "").slice(0, 5);
-      const e24 = parseAndFormat24Time(r.end_time) || (r.end_time || "").slice(0, 5);
-      return `<tr>
-        <td class="num-mono">${escapeHtml(r.log_date)}</td>
-        <td class="num-mono" dir="ltr">${escapeHtml(s24)}</td>
-        <td class="num-mono" dir="ltr">${escapeHtml(e24)}</td>
-        <td>${r.duration_minutes} ${t("minUnit")} (${(r.duration_minutes / 60).toFixed(2)} ${t("hrUnit")})</td>
-        <td><span class="badge" style="background:${col}18; color:${col};"><span class="dot" style="background:${col};"></span>${escapeHtml(r.category)}</span></td>
-        <td>${escapeHtml(r.activity || "-")}</td>
-        <td class="no-print"><button class="danger" onclick="deleteLog('${r.id}')">${t("btnDel")}</button></td>
-      </tr>`;
-    }).join("") : `<tr><td colspan="7" style="color:var(--muted); padding:22px;">${t("noLogs")}</td></tr>`;
-  }
-
-  function exportCSV(scope) {
-    const rows = scope === "all" ? allLogs : getFilteredLogs();
-    if (!rows.length) {
-      alert(t("noExportData"));
-      return;
-    }
-    const headers = currentLang === "en"
-      ? ["Date", "Start Time", "End Time", "Duration (min)", "Duration (hrs)", "Category", "Note"]
-      : ["تاریخ", "ساعت شروع", "ساعت پایان", "مدت (دقیقه)", "مدت (ساعت)", "حوزه", "توضیح"];
-    const csvLines = [headers.join(",")];
-
-    rows.forEach(r => {
-      const s24 = parseAndFormat24Time(r.start_time) || (r.start_time || "").slice(0, 5);
-      const e24 = parseAndFormat24Time(r.end_time) || (r.end_time || "").slice(0, 5);
-      const line = [
-        r.log_date,
-        s24,
-        e24,
-        r.duration_minutes,
-        (r.duration_minutes / 60).toFixed(2),
-        `"${(r.category || "").replace(/"/g, '""')}"`,
-        `"${(r.activity || "").replace(/"/g, '""')}"`
-      ];
-      csvLines.push(line.join(","));
-    });
-
-    const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `time-log-${scope}-${getLocalDateStr()}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  applyLanguage();
-  checkSession();
-</script>
-</body>
-</html>
+      lblEnd: "ساعت پایان (
