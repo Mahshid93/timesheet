@@ -14,14 +14,15 @@
     :root {
       --primary: #3b82f6;
       --primary-hover: #2563eb;
+      /* پس‌زمینه اصلی کاملاً سورمه‌ای عمیق */
       --bg: #070d1b;
-      --bg-grad: radial-gradient(circle at top right, #132347 0%, #070d1b 55%, #050914 100%);
+      --bg-grad: radial-gradient(circle at 85% 0%, #162a56 0%, #091226 48%, #050914 100%);
       --card: #0e182e;
       --soft-box: #13203d;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(96, 165, 250, 0.35);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(96, 165, 250, 0.42);
       --success: #10b981;
       --success-hover: #059669;
       --danger: #ef4444;
@@ -41,10 +42,10 @@
       min-height: 100vh;
       background: var(--bg-grad);
       color: var(--text);
-      padding: 16px 14px 28px;
+      padding: 18px 14px 32px;
       font-size: 16px;
-      line-height: 1.8;
-      letter-spacing: -0.01em;
+      line-height: 1.82;
+      letter-spacing: -0.012em;
     }
 
     .container {
@@ -52,7 +53,7 @@
       margin: 0 auto;
     }
 
-    /* هدر باریک، ظریف و متمایز از کارت‌های محتوا */
+    /* هدر باریک، ظریف و جدا از کارت‌های محتوا */
     .app-header {
       position: relative;
       z-index: 10;
@@ -64,10 +65,10 @@
       padding: 11px 16px;
       margin-bottom: 16px;
       border-radius: 16px;
-      background: rgba(8, 15, 31, 0.78);
-      border: 1px solid rgba(96, 165, 250, 0.22);
-      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
-      backdrop-filter: blur(10px);
+      background: linear-gradient(90deg, rgba(11, 21, 44, 0.9) 0%, rgba(18, 35, 72, 0.82) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.42);
+      backdrop-filter: blur(12px);
     }
 
     .header-brand {
@@ -79,10 +80,10 @@
 
     .header-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.015em;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
       line-height: 1.3;
     }
 
@@ -90,18 +91,18 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.25);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       font-size: 12.5px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.4;
     }
 
     .user-chip strong {
-      color: #93c5fd;
+      color: #7dd3fc;
       font-family: var(--font-num);
       font-weight: 700;
     }
@@ -125,36 +126,36 @@
     }
 
     .header-btn-excel {
-      background: rgba(16, 185, 129, 0.16);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(5, 150, 105, 0.2) 100%);
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.42);
     }
 
     .header-btn-excel:hover {
-      background: rgba(16, 185, 129, 0.28);
-      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.34);
+      border-color: rgba(110, 231, 183, 0.65);
     }
 
     .header-btn-ghost {
-      background: rgba(19, 32, 61, 0.72);
+      background: rgba(24, 42, 82, 0.78);
       color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(148, 163, 184, 0.26);
     }
 
     .header-btn-ghost:hover {
-      background: rgba(30, 48, 88, 0.9);
-      border-color: var(--border-strong);
+      background: rgba(37, 63, 120, 0.92);
+      border-color: rgba(147, 197, 253, 0.45);
     }
 
     .header-btn-logout {
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.32);
+      border: 1px solid rgba(248, 113, 113, 0.35);
     }
 
     .header-btn-logout:hover {
-      background: rgba(239, 68, 68, 0.24);
-      border-color: rgba(248, 113, 113, 0.55);
+      background: rgba(239, 68, 68, 0.26);
+      border-color: rgba(248, 113, 113, 0.6);
       color: #fecaca;
     }
 
@@ -164,18 +165,56 @@
       flex-shrink: 0;
     }
 
+    /* کارت‌های اصلی با رنگ‌بندی حرفه‌ای چندلایه و نوار تزئینی ظریف بالا */
     .card {
       position: relative;
       z-index: 1;
-      background: linear-gradient(180deg, rgba(16, 28, 54, 0.98) 0%, rgba(11, 20, 40, 0.99) 100%);
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(24, 43, 84, 0.96) 0%, rgba(15, 27, 54, 0.98) 58%, rgba(11, 20, 41, 0.99) 100%);
       border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+      box-shadow: 0 16px 38px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       margin-bottom: 22px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #38bdf8 0%, #6366f1 50%, #10b981 100%);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .card.accent-emerald {
+      background: linear-gradient(155deg, rgba(16, 56, 68, 0.95) 0%, rgba(13, 33, 56, 0.98) 60%, rgba(10, 20, 40, 0.99) 100%);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+    .card.accent-emerald::before {
+      background: linear-gradient(90deg, #10b981 0%, #38bdf8 100%);
+    }
+
+    .card.accent-violet {
+      background: linear-gradient(155deg, rgba(44, 33, 84, 0.94) 0%, rgba(18, 29, 58, 0.98) 60%, rgba(11, 20, 41, 0.99) 100%);
+      border-color: rgba(167, 139, 250, 0.32);
+    }
+    .card.accent-violet::before {
+      background: linear-gradient(90deg, #a855f7 0%, #3b82f6 100%);
+    }
+
+    .card.accent-amber {
+      background: linear-gradient(155deg, rgba(64, 44, 24, 0.92) 0%, rgba(20, 31, 58, 0.98) 60%, rgba(11, 20, 41, 0.99) 100%);
+      border-color: rgba(251, 191, 36, 0.32);
+    }
+    .card.accent-amber::before {
+      background: linear-gradient(90deg, #f59e0b 0%, #ec4899 100%);
     }
 
     .card.dropdown-active {
+      overflow: visible;
       z-index: 1200;
     }
 
@@ -199,13 +238,13 @@
       margin: 0 0 10px 0;
       font-size: 16.5px;
       font-weight: 700;
-      color: var(--text);
+      color: #f1f5f9;
     }
 
     .subtitle {
       font-size: 14px;
       font-weight: 500;
-      color: var(--muted);
+      color: #cbd5e1;
       margin: 0;
     }
 
@@ -218,25 +257,26 @@
 
     .nav-tab {
       flex: 1 1 185px;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(22, 39, 77, 0.95) 0%, rgba(14, 25, 51, 0.98) 100%);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
       min-height: 50px;
       font-size: 14.5px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.3);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.35);
     }
 
     .nav-tab:hover {
-      background: var(--soft-box);
-      border-color: var(--border-strong);
+      background: linear-gradient(145deg, rgba(31, 55, 108, 0.98) 0%, rgba(19, 34, 68, 0.99) 100%);
+      border-color: rgba(125, 211, 252, 0.45);
+      color: #ffffff;
     }
 
     .nav-tab.active {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
       color: #fff;
-      border-color: rgba(147, 197, 253, 0.45);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+      border-color: rgba(147, 197, 253, 0.55);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.42);
     }
 
     .date-strip {
@@ -245,11 +285,12 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      background: var(--soft-box);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(25, 48, 94, 0.95) 0%, rgba(18, 34, 68, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.34);
       border-radius: 18px;
       padding: 16px 20px;
       margin-bottom: 22px;
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
     }
 
     .date-controls {
@@ -276,7 +317,7 @@
 
     label {
       display: block;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       color: #e2e8f0;
       margin-bottom: 6px;
@@ -286,10 +327,10 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      font-size: 15.5px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 15px;
       font-weight: 500;
-      background: #091224;
+      background: rgba(8, 17, 36, 0.9);
       color: var(--text);
       min-height: 48px;
       color-scheme: dark;
@@ -334,8 +375,8 @@
       height: 48px;
       padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: #091224;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(8, 17, 36, 0.9);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -345,7 +386,7 @@
     }
 
     .icon-combo-btn:hover {
-      background: #0f1d38;
+      background: #13254a;
       border-color: var(--border-strong);
       transform: none;
     }
@@ -358,8 +399,8 @@
       text-align: center;
       font-size: 19px;
       border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background: #060c1a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #060d1b;
       color: var(--text);
     }
 
@@ -377,10 +418,10 @@
       top: calc(100% + 6px);
       inset-inline-start: 0;
       z-index: 9999;
-      background: #0b152b;
-      border: 1px solid rgba(96, 165, 250, 0.55);
+      background: #0c1730;
+      border: 1px solid rgba(96, 165, 250, 0.58);
       border-radius: 16px;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.88);
       padding: 10px;
       width: min(360px, 92vw);
       max-height: 290px;
@@ -463,14 +504,14 @@
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
     }
 
     button {
       background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       color: #fff;
-      border: 1px solid rgba(147, 197, 253, 0.25);
+      border: 1px solid rgba(147, 197, 253, 0.3);
       border-radius: 12px;
       padding: 12px 18px;
       min-height: 48px;
@@ -491,7 +532,7 @@
 
     button.success {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border-color: rgba(110, 231, 183, 0.3);
+      border-color: rgba(110, 231, 183, 0.35);
       width: auto;
     }
     button.success:hover {
@@ -519,9 +560,9 @@
     }
 
     button.outline {
-      background: rgba(19, 32, 61, 0.9);
+      background: rgba(23, 42, 82, 0.88);
       color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.28);
       width: auto;
       min-height: 42px;
       padding: 8px 14px;
@@ -529,13 +570,13 @@
       font-weight: 600;
     }
     button.outline:hover {
-      background: #1a2d54;
-      border-color: var(--border-strong);
+      background: #1e376b;
+      border-color: rgba(125, 211, 252, 0.45);
     }
     button.outline.active {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%);
       color: #fff;
-      border-color: rgba(147, 197, 253, 0.45);
+      border-color: rgba(147, 197, 253, 0.5);
     }
 
     button.sm {
@@ -566,13 +607,15 @@
       gap: 10px;
     }
 
+    /* ردیف‌های کارهای امروز با رنگ زمردی/نیلی شفاف */
     .todo-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--soft-box);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(22, 46, 78, 0.9) 0%, rgba(16, 33, 62, 0.94) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      border-inline-start: 4px solid #10b981;
       border-radius: 14px;
       padding: 12px 14px;
     }
@@ -616,9 +659,10 @@
       gap: 20px;
     }
 
+    /* باکس زمان‌سنج با رنگ فیروزه‌ای/آبی متمایز */
     .helper-bar {
-      background: var(--soft-box);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(19, 46, 86, 0.92) 0%, rgba(16, 35, 68, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 16px;
       padding: 14px 16px;
       display: flex;
@@ -635,12 +679,19 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
-      color: #60a5fa;
+      color: #7dd3fc;
       direction: ltr;
-      background: #081020;
+      background: #071124;
       padding: 6px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .chart-card-box {
+      background: linear-gradient(155deg, rgba(22, 41, 82, 0.9) 0%, rgba(13, 25, 52, 0.95) 100%);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(129, 140, 248, 0.28);
     }
 
     .chart-box {
@@ -661,14 +712,14 @@
     }
 
     th, td {
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       padding: 13px 10px;
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
 
     th {
-      background: var(--soft-box);
+      background: linear-gradient(135deg, rgba(29, 55, 110, 0.95) 0%, rgba(21, 39, 82, 0.98) 100%);
       color: #f8fafc;
       font-weight: 800;
     }
@@ -677,11 +728,11 @@
       font-family: var(--font-num);
       font-size: 13.5px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #e2e8f0;
     }
 
     tr:hover {
-      background: rgba(59, 130, 246, 0.06);
+      background: rgba(56, 189, 248, 0.09);
     }
 
     .badge {
@@ -692,7 +743,7 @@
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .cat-icon {
@@ -720,8 +771,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(9, 18, 36, 0.65);
-      border: 1px solid var(--border);
+      background: rgba(12, 24, 52, 0.85);
+      border: 1px solid rgba(129, 140, 248, 0.25);
       border-radius: 12px;
       padding: 8px 10px;
     }
@@ -742,8 +793,9 @@
     }
 
     .gratitude-item {
-      background: var(--soft-box);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(26, 44, 86, 0.92) 0%, rgba(16, 29, 58, 0.96) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.26);
+      border-inline-start: 4px solid #a855f7;
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
@@ -756,7 +808,7 @@
       gap: 10px;
       margin-bottom: 8px;
       font-size: 13px;
-      color: var(--muted);
+      color: #cbd5e1;
     }
 
     .numbered-list {
@@ -815,6 +867,9 @@
       .no-print {
         display: none !important;
       }
+      .card::before {
+        display: none !important;
+      }
       .card {
         background: #ffffff !important;
         color: #0f172a !important;
@@ -826,7 +881,7 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .card > div[style*="background:var(--soft-box)"],
+      .chart-card-box,
       .grid-2 > div {
         background: #ffffff !important;
         border: 1px solid #cbd5e1 !important;
@@ -1002,7 +1057,7 @@
 
     <!-- ==================== صفحه ۱: کارهای امروز (لیست تیک‌خور) ==================== -->
     <div id="page-todo">
-      <div class="card">
+      <div class="card accent-emerald">
         <h3 id="todo-title">لیست کارهای امروز</h3>
         <p class="subtitle" id="todo-sub">کارهایی که باید انجام دهید را اضافه کنید و پس از انجام تیک بزنید</p>
 
@@ -1079,7 +1134,7 @@
         <div class="helper-bar">
           <div>
             <strong style="font-size:15px;" id="timer-label">⏱️ زمان‌سنج ساده:</strong>
-            <span style="font-size:14px; color:var(--muted);" id="timer-hint">اگر همین الان کاری را شروع می‌کنید، «شروع» و بعد از تمام شدن «پایان» را بزنید.</span>
+            <span style="font-size:14px; color:#cbd5e1;" id="timer-hint">اگر همین الان کاری را شروع می‌کنید، «شروع» و بعد از تمام شدن «پایان» را بزنید.</span>
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span class="timer-display" id="timer-display">00:00:00</span>
@@ -1146,7 +1201,7 @@
 
     <!-- ==================== صفحه ۳: شکرگزاری و افتخارات ==================== -->
     <div id="page-gratitude" class="hidden">
-      <div class="card no-print">
+      <div class="card accent-violet no-print">
         <h3 id="grat-title">دفترچه شکرگزاری (۱۰ مورد)</h3>
         <p class="subtitle" id="grat-sub">تا ۱۰ مورد شکرگزاری خود را به ترتیب ۱ تا ۱۰ برای تاریخ انتخابی بنویسید</p>
         <div class="numbered-slots" id="grat-slots"></div>
@@ -1158,7 +1213,7 @@
         <div id="grat-notice" class="notice"></div>
       </div>
 
-      <div class="card no-print">
+      <div class="card accent-amber no-print">
         <h3 id="wins-title">دفترچه افتخارات (۵ مورد)</h3>
         <p class="subtitle" id="wins-sub">تا ۵ دستاورد و افتخار خود را به ترتیب ۱ تا ۵ برای تاریخ انتخابی بنویسید</p>
         <div class="numbered-slots" id="wins-slots"></div>
@@ -1170,7 +1225,7 @@
         <div id="wins-notice" class="notice"></div>
       </div>
 
-      <div class="card">
+      <div class="card accent-violet">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
             <h3 style="margin:0;" id="grat-list-title">فهرست شکرگزاری‌های ثبت‌شده (۱ تا ۱۰)</h3>
@@ -1186,7 +1241,7 @@
         <div id="gratitude-list"></div>
       </div>
 
-      <div class="card">
+      <div class="card accent-amber">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
             <h3 style="margin:0;" id="wins-list-title">فهرست افتخارات ثبت‌شده (۱ تا ۵)</h3>
@@ -1244,14 +1299,14 @@
         </div>
 
         <div class="grid-2">
-          <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
+          <div class="chart-card-box">
             <h4 style="text-align:center;" id="pie-title">نمودار دایره‌ای</h4>
             <div class="chart-box">
               <canvas id="pieChart"></canvas>
             </div>
           </div>
 
-          <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
+          <div class="chart-card-box">
             <h4 style="text-align:center;" id="bar-title">نمودار ستونی</h4>
             <div class="chart-box">
               <canvas id="barChart"></canvas>
@@ -2988,7 +3043,7 @@
         </tr>
       `;
     }).join("") + `
-      <tr style="font-weight:800; background:var(--soft-box);">
+      <tr style="font-weight:800; background:rgba(37, 63, 120, 0.45);">
         <td>${t("totalRow")}</td>
         <td class="num-mono">${toHrs(totalDay)}</td>
         <td class="num-mono">${toHrs(totalWeek)}</td>
