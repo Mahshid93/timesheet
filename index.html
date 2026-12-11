@@ -152,9 +152,53 @@
 
     .date-controls {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-end;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .jalali-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 235px;
+    }
+
+    .jalali-picker-row select {
+      min-height: 48px;
+      padding: 8px 6px;
+      font-size: 13.5px;
+      font-family: var(--font-num);
+      font-weight: 700;
+    }
+
+    .dual-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .date-chip-jalali {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .date-chip-greg {
+      font-family: var(--font-num);
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
     .page-date-header {
@@ -170,15 +214,28 @@
       margin-bottom: 18px;
     }
 
+    .page-date-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .page-date-badge {
       font-family: var(--font-num);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #93c5fd;
       background: rgba(9, 18, 36, 0.85);
       padding: 4px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
+    }
+
+    .page-date-badge.jalali {
+      font-family: var(--font-ui);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
     label {
@@ -742,7 +799,7 @@
       </div>
     </div>
 
-    <!-- منوی ۴ صفحه پس از ورود (اول از همه: کارهای امروز) -->
+    <!-- منوی ۴ صفحه پس از ورود -->
     <div class="nav-tabs no-print">
       <button type="button" class="nav-tab active" data-page="todo" onclick="switchPage('todo')" id="nav-todo">
         ✓ ۱. کارهای امروز
@@ -758,16 +815,25 @@
       </button>
     </div>
 
-    <!-- نوار مشترک تاریخ -->
+    <!-- نوار مشترک تاریخ (شمسی + میلادی) -->
     <div class="date-strip no-print">
-      <div class="date-controls">
-        <div>
-          <label style="margin-bottom:4px;" id="lbl-main-date">تاریخ</label>
-          <div style="width:190px;">
-            <input type="date" id="main-date" onchange="onMainDateChange()" />
+      <div>
+        <div class="date-controls">
+          <div>
+            <label style="margin-bottom:4px;" id="lbl-main-date">تاریخ</label>
+            <div id="greg-date-wrap" style="width:190px;">
+              <input type="date" id="main-date" onchange="onGregDateChange()" />
+            </div>
+            <div id="jalali-date-wrap" class="jalali-picker-row hidden">
+              <select id="j-year" onchange="onJalaliPickerChange()"></select>
+              <select id="j-month" onchange="onJalaliPickerChange()"></select>
+              <select id="j-day" onchange="onJalaliPickerChange()"></select>
+            </div>
           </div>
+          <button type="button" class="outline" onclick="toggleCalendarSystem()" id="btn-cal-system">📅 شمسی</button>
+          <button type="button" class="outline" onclick="setTodayDate()" id="btn-today">امروز</button>
         </div>
-        <button class="outline" onclick="setTodayDate()" style="margin-top:22px;" id="btn-today">امروز</button>
+        <div class="dual-date-pill" id="dual-date-display"></div>
       </div>
       <div>
         <h3 style="margin:0;" id="date-strip-title">انتخاب تاریخ گزارش و کارها</h3>
@@ -775,7 +841,7 @@
       </div>
     </div>
 
-    <!-- ==================== صفحه ۰/۱: کارهای امروز (لیست تیک‌خور) ==================== -->
+    <!-- ==================== صفحه ۱: کارهای امروز (لیست تیک‌خور) ==================== -->
     <div id="page-todo">
       <div class="page-date-header" id="header-todo-date"></div>
 
@@ -1044,6 +1110,108 @@
     }
   });
 
+  const JALALI_MONTHS_FA = [
+    "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+    "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+  ];
+
+  const JALALI_MONTHS_EN = [
+    "Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar",
+    "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"
+  ];
+
+  const WEEKDAYS_FA = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"];
+  const WEEKDAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  /* --- تبدیل دقیق میلادی <-> جلالی (JDN) --- */
+  function g2d(gy, gm, gd) {
+    let d = Math.floor((gy + Math.floor((gm - 8) / 6) + 100100) * 1461 / 4)
+      + Math.floor((153 * ((gm + 9) % 12) + 2) / 5)
+      + gd - 34840408;
+    d = d - Math.floor(Math.floor((gy + 100100 + Math.floor((gm - 8) / 6)) / 100) * 3 / 4) + 752;
+    return d;
+  }
+
+  function d2j(jdn) {
+    let i, j, k, l, n;
+    i = 4 * jdn + 139444382;
+    j = i + Math.floor(Math.floor(Math.floor(4 * jdn + 183184228) / 146097) * 3 / 4) * 4 - 3908;
+    k = Math.floor((j % 1461) / 4) * 5 + 308;
+    l = Math.floor((k % 153) / 5) + 1;
+    n = Math.floor((k / 153) % 12) + 1;
+    const jy = Math.floor(j / 1461) - 100100 + Math.floor((8 - n) / 6);
+    const jm = ((n + 9) % 12) + 1;
+    const jd = l;
+    return { jy, jm, jd };
+  }
+
+  function j2d(jy, jm, jd) {
+    const mar = jy - Math.floor((12 - jm) / 12);
+    const rem = (((jm + 9) % 12) * 306 + 5) / 10;
+    return 365 * mar + Math.floor(mar / 4) - Math.floor(mar / 100) + Math.floor(mar / 400) + Math.floor(rem) + jd - 699263;
+  }
+
+  function d2g(jdn) {
+    let j = 4 * jdn + 139361631;
+    j = j + Math.floor(Math.floor(Math.floor(4 * jdn + 183184209) / 146097) * 3 / 4) * 4 - 3908;
+    const i = Math.floor((j % 1461) / 4) * 5 + 308;
+    const gd = Math.floor((i % 153) / 5) + 1;
+    const gm = ((Math.floor(i / 153) + 2) % 12) + 1;
+    const gy = Math.floor(j / 1461) - 100100 + Math.floor((8 - gm) / 6);
+    return { gy, gm, gd };
+  }
+
+  function isLeapJalali(jy) {
+    const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+    let jp = breaks[0];
+    let jump = 0;
+    for (let i = 1; i < breaks.length; i++) {
+      const jm = breaks[i];
+      jump = jm - jp;
+      if (jy < jm) break;
+      jp = jm;
+    }
+    let n = jy - jp;
+    if (jump - n < 6) n = n - jump + Math.floor((jump + 4) / 33) * 33;
+    let leap = (((n + 1) % 33) - 1) % 4;
+    if (leap === -1) leap = 4;
+    return leap === 0;
+  }
+
+  function getJalaliMonthDays(jy, jm) {
+    if (jm <= 6) return 31;
+    if (jm <= 11) return 30;
+    return isLeapJalali(jy) ? 30 : 29;
+  }
+
+  function gregorianToJalali(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const [gy, gm, gd] = dateStr.split("-").map(Number);
+    return d2j(g2d(gy, gm, gd));
+  }
+
+  function jalaliToGregorian(jy, jm, jd) {
+    const maxD = getJalaliMonthDays(jy, jm);
+    const safeD = Math.min(Math.max(1, jd), maxD);
+    const { gy, gm, gd } = d2g(j2d(jy, jm, safeD));
+    return `${String(gy).padStart(4, "0")}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
+  }
+
+  function formatJalaliFull(dateStr) {
+    const j = gregorianToJalali(dateStr);
+    if (!j) return "";
+    const dt = new Date(dateStr + "T12:00:00");
+    const wdName = currentLang === "en" ? WEEKDAYS_EN[dt.getDay()] : WEEKDAYS_FA[dt.getDay()];
+    const mName = currentLang === "en" ? JALALI_MONTHS_EN[j.jm - 1] : JALALI_MONTHS_FA[j.jm - 1];
+    return `${j.jy}/${String(j.jm).padStart(2, "0")}/${String(j.jd).padStart(2, "0")} (${j.jd} ${mName} ${j.jy} — ${wdName})`;
+  }
+
+  function formatJalaliShort(dateStr) {
+    const j = gregorianToJalali(dateStr);
+    if (!j) return "";
+    return `${j.jy}/${String(j.jm).padStart(2, "0")}/${String(j.jd).padStart(2, "0")}`;
+  }
+
   const DEFAULT_CATEGORIES = [
     { name: "کار", fa: "کار", en: "Work", color: "#3b82f6" },
     { name: "بهبودی", fa: "بهبودی", en: "Recovery", color: "#10b981" },
@@ -1089,9 +1257,11 @@
       navGratitude: "🙏 ۳. شکرگزاری و افتخارات",
       navAnalytics: "📈 ۴. جداول و نمودارها",
       lblDate: "تاریخ",
+      calToJalali: "📅 تغییر به شمسی",
+      calToGreg: "📅 تغییر به میلادی",
       btnToday: "امروز",
       dateStripTitle: "انتخاب تاریخ گزارش و کارها",
-      dateStripSub: "تاریخ را انتخاب کنید تا کارهای امروز، ثبت زمان، شکرگزاری و افتخارات، جدول و نمودارها بر اساس آن نمایش داده شوند",
+      dateStripSub: "تاریخ را به صورت شمسی یا میلادی انتخاب کنید تا همه بخش‌ها بر اساس آن نمایش داده شوند",
       reportForDate: "گزارش و اطلاعات مربوط به تاریخ:",
       pageNameTodo: "کارهای امروز",
       pageNameDaily: "ثبت زمان روزانه",
@@ -1127,7 +1297,7 @@
       fWeek: "کل هفته تاریخ انتخابی",
       fMonth: "کل ماه تاریخ انتخابی",
       fAll: "همه کارها",
-      thDate: "تاریخ",
+      thDate: "تاریخ (میلادی / شمسی)",
       thStart: "شروع",
       thEnd: "پایان",
       thDur: "مدت",
@@ -1216,9 +1386,11 @@
       navGratitude: "🙏 3. Gratitude & Wins",
       navAnalytics: "📈 4. Tables & Charts",
       lblDate: "Date",
+      calToJalali: "📅 Switch to Jalali",
+      calToGreg: "📅 Switch to Gregorian",
       btnToday: "Today",
       dateStripTitle: "Select Report Date & Tasks",
-      dateStripSub: "Pick a date to synchronize today's checklist, time log, gratitude & wins, summary table, and charts",
+      dateStripSub: "Pick a date in Jalali or Gregorian to synchronize all sections",
       reportForDate: "Report & Entries for Date:",
       pageNameTodo: "Today's Tasks",
       pageNameDaily: "Time Log",
@@ -1254,7 +1426,7 @@
       fWeek: "Selected week",
       fMonth: "Selected month",
       fAll: "All entries",
-      thDate: "Date",
+      thDate: "Date (Greg / Jalali)",
       thStart: "Start",
       thEnd: "End",
       thDur: "Duration",
@@ -1323,6 +1495,7 @@
   };
 
   let currentLang = localStorage.getItem("ts_lang") || "fa";
+  let calendarSystem = localStorage.getItem("ts_cal_sys") || "gregorian";
   let currentUserKey = "guest";
   let currentUserId = null;
   let currentPage = "todo";
@@ -1340,6 +1513,96 @@
 
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
+  }
+
+  function populateJalaliPickerOptions(selectedJ) {
+    const ySel = document.getElementById("j-year");
+    const mSel = document.getElementById("j-month");
+    const dSel = document.getElementById("j-day");
+    if (!ySel || !mSel || !dSel) return;
+
+    const currentJ = selectedJ || gregorianToJalali(document.getElementById("main-date")?.value || getTodayStr()) || { jy: 1405, jm: 9, jd: 20 };
+
+    const years = [];
+    for (let y = currentJ.jy - 10; y <= currentJ.jy + 10; y++) years.push(y);
+    ySel.innerHTML = years.map(y => `<option value="${y}" ${y === currentJ.jy ? "selected" : ""}>${y}</option>`).join("");
+
+    const monthNames = currentLang === "en" ? JALALI_MONTHS_EN : JALALI_MONTHS_FA;
+    mSel.innerHTML = monthNames.map((name, idx) => {
+      const mNum = idx + 1;
+      return `<option value="${mNum}" ${mNum === currentJ.jm ? "selected" : ""}>${mNum} - ${name}</option>`;
+    }).join("");
+
+    const maxDays = getJalaliMonthDays(currentJ.jy, currentJ.jm);
+    const safeDay = Math.min(currentJ.jd, maxDays);
+    dSel.innerHTML = Array.from({ length: maxDays }, (_, idx) => {
+      const dayNum = idx + 1;
+      return `<option value="${dayNum}" ${dayNum === safeDay ? "selected" : ""}>${dayNum}</option>`;
+    }).join("");
+  }
+
+  function syncCalendarUI(dateStr) {
+    const cleanDate = dateStr || getTodayStr();
+    const gregWrap = document.getElementById("greg-date-wrap");
+    const jalaliWrap = document.getElementById("jalali-date-wrap");
+    const calBtn = document.getElementById("btn-cal-system");
+    const dualEl = document.getElementById("dual-date-display");
+
+    if (calendarSystem === "jalali") {
+      gregWrap?.classList.add("hidden");
+      jalaliWrap?.classList.remove("hidden");
+      if (calBtn) calBtn.textContent = t("calToGreg");
+      populateJalaliPickerOptions(gregorianToJalali(cleanDate));
+    } else {
+      gregWrap?.classList.remove("hidden");
+      jalaliWrap?.classList.add("hidden");
+      if (calBtn) calBtn.textContent = t("calToJalali");
+    }
+
+    if (dualEl) {
+      dualEl.innerHTML = `
+        <span class="date-chip-jalali">شمسی: ${escapeHtml(formatJalaliFull(cleanDate))}</span>
+        <span class="date-chip-greg">میلادی: ${escapeHtml(cleanDate)}</span>
+      `;
+    }
+  }
+
+  function toggleCalendarSystem() {
+    calendarSystem = calendarSystem === "jalali" ? "gregorian" : "jalali";
+    localStorage.setItem("ts_cal_sys", calendarSystem);
+    const currentDate = document.getElementById("main-date")?.value || getTodayStr();
+    syncCalendarUI(currentDate);
+  }
+
+  function onJalaliPickerChange() {
+    const ySel = document.getElementById("j-year");
+    const mSel = document.getElementById("j-month");
+    const dSel = document.getElementById("j-day");
+    if (!ySel || !mSel || !dSel) return;
+
+    const jy = Number(ySel.value);
+    const jm = Number(mSel.value);
+    const prevDay = Number(dSel.value);
+    const maxDays = getJalaliMonthDays(jy, jm);
+    const safeDay = Math.min(Math.max(1, prevDay), maxDays);
+
+    dSel.innerHTML = Array.from({ length: maxDays }, (_, idx) => {
+      const dayNum = idx + 1;
+      return `<option value="${dayNum}" ${dayNum === safeDay ? "selected" : ""}>${dayNum}</option>`;
+    }).join("");
+
+    const gregStr = jalaliToGregorian(jy, jm, safeDay);
+    document.getElementById("main-date").value = gregStr;
+    document.getElementById("ref-date").value = gregStr;
+    syncCalendarUI(gregStr);
+    applyDateChangeSideEffects();
+  }
+
+  function onGregDateChange() {
+    const gregStr = document.getElementById("main-date").value || getTodayStr();
+    document.getElementById("ref-date").value = gregStr;
+    syncCalendarUI(gregStr);
+    applyDateChangeSideEffects();
   }
 
   function normalizeCategory(cat) {
@@ -1380,6 +1643,7 @@
 
   function renderPageDateHeaders() {
     const dateStr = document.getElementById("main-date")?.value || getTodayStr();
+    const jalaliStr = formatJalaliFull(dateStr);
     const map = [
       { id: "header-todo-date", pageLabel: t("pageNameTodo") },
       { id: "header-daily-date", pageLabel: t("pageNameDaily") },
@@ -1394,7 +1658,10 @@
           <strong style="font-size:15px;">${escapeHtml(item.pageLabel)}</strong>
           <span class="subtitle" style="margin-inline-start:8px;">— ${escapeHtml(t("reportForDate"))}</span>
         </div>
-        <span class="page-date-badge">${escapeHtml(dateStr)}</span>
+        <div class="page-date-badges">
+          <span class="page-date-badge jalali">${escapeHtml(jalaliStr)}</span>
+          <span class="page-date-badge">${escapeHtml(dateStr)}</span>
+        </div>
       `;
     });
   }
@@ -1511,6 +1778,8 @@
 
     buildNumberedSlots("grat-slots", 10, "phGratSlot");
     buildNumberedSlots("wins-slots", 5, "phWinSlot");
+    const activeDate = document.getElementById("main-date")?.value || getTodayStr();
+    syncCalendarUI(activeDate);
     renderPageDateHeaders();
 
     if (!document.getElementById("app-view").classList.contains("hidden")) {
@@ -1901,9 +2170,7 @@
     }
   }
 
-  function onMainDateChange() {
-    const d = document.getElementById("main-date").value || getTodayStr();
-    document.getElementById("ref-date").value = d;
+  function applyDateChangeSideEffects() {
     renderPageDateHeaders();
     syncSlotsWithSelectedDate();
     renderTodoList();
@@ -1917,7 +2184,8 @@
     const today = getTodayStr();
     document.getElementById("main-date").value = today;
     document.getElementById("ref-date").value = today;
-    onMainDateChange();
+    syncCalendarUI(today);
+    applyDateChangeSideEffects();
   }
 
   function onChartDateChange() {
@@ -2185,9 +2453,10 @@
     tbody.innerHTML = filtered.map(l => {
       const color = getCategoryColor(l.category);
       const catLabel = getCategoryLabel(l.category);
+      const jShort = formatJalaliShort(l.log_date);
       return `
         <tr>
-          <td class="num-mono">${escapeHtml(l.log_date)}</td>
+          <td class="num-mono">${escapeHtml(l.log_date)}<br><span style="color:#6ee7b7; font-size:12.5px;">${escapeHtml(jShort)}</span></td>
           <td class="num-mono">${escapeHtml((l.start_time || "").slice(0, 5))}</td>
           <td class="num-mono">${escapeHtml((l.end_time || "").slice(0, 5))}</td>
           <td>${formatDuration(l.duration_minutes)}</td>
@@ -2261,7 +2530,7 @@
     return `
       <div class="gratitude-item">
         <div class="gratitude-meta">
-          <span class="num-mono">${escapeHtml(entry.date)}</span>
+          <span class="num-mono">${escapeHtml(entry.date)} — ${escapeHtml(formatJalaliShort(entry.date))}</span>
           <div class="no-print" style="display:flex; gap:6px;">
             <button type="button" class="outline sm" onclick="${isGratitude ? "loadGratitudeToForm" : "loadWinsToForm"}('${escapeHtml(entry.date)}')">${t("btnEdit")}</button>
             <button type="button" class="danger" onclick="${onDeleteFnName}('${escapeHtml(entry.date)}')">${t("btnDel")}</button>
@@ -2274,13 +2543,17 @@
 
   function loadGratitudeToForm(dateStr) {
     document.getElementById("main-date").value = dateStr;
-    onMainDateChange();
+    document.getElementById("ref-date").value = dateStr;
+    syncCalendarUI(dateStr);
+    applyDateChangeSideEffects();
     document.getElementById("grat-slots-input-1")?.focus();
   }
 
   function loadWinsToForm(dateStr) {
     document.getElementById("main-date").value = dateStr;
-    onMainDateChange();
+    document.getElementById("ref-date").value = dateStr;
+    syncCalendarUI(dateStr);
+    applyDateChangeSideEffects();
     document.getElementById("wins-slots-input-1")?.focus();
   }
 
@@ -2537,11 +2810,12 @@
       return;
     }
 
-    const headers = ["Date", "Start", "End", "Duration_Minutes", "Category", "Activity"];
+    const headers = ["Date_Gregorian", "Date_Jalali", "Start", "End", "Duration_Minutes", "Category", "Activity"];
     const csvLines = [
       headers.join(","),
       ...rows.map(r => [
         r.log_date,
+        formatJalaliShort(r.log_date),
         (r.start_time || "").slice(0, 5),
         (r.end_time || "").slice(0, 5),
         r.duration_minutes,
