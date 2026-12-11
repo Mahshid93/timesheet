@@ -41,7 +41,7 @@
       min-height: 100vh;
       background: var(--bg-grad);
       color: var(--text);
-      padding: 24px 14px;
+      padding: 16px 14px 28px;
       font-size: 16px;
       line-height: 1.8;
       letter-spacing: -0.01em;
@@ -50,6 +50,118 @@
     .container {
       max-width: 1140px;
       margin: 0 auto;
+    }
+
+    /* هدر باریک، ظریف و متمایز از کارت‌های محتوا */
+    .app-header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: rgba(8, 15, 31, 0.78);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .user-chip strong {
+      color: #93c5fd;
+      font-family: var(--font-num);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .header-btn {
+      min-height: 36px;
+      height: 36px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 10px;
+      gap: 6px;
+      width: auto;
+    }
+
+    .header-btn-excel {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .header-btn-excel:hover {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .header-btn-ghost {
+      background: rgba(19, 32, 61, 0.72);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .header-btn-ghost:hover {
+      background: rgba(30, 48, 88, 0.9);
+      border-color: var(--border-strong);
+    }
+
+    .header-btn-logout {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.32);
+    }
+
+    .header-btn-logout:hover {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+
+    .icon-svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .card {
@@ -97,26 +209,11 @@
       margin: 0;
     }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
     .nav-tabs {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .nav-tab {
@@ -124,7 +221,7 @@
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      min-height: 52px;
+      min-height: 50px;
       font-size: 14.5px;
       font-weight: 700;
       box-shadow: 0 8px 20px rgba(2, 6, 23, 0.3);
@@ -204,7 +301,6 @@
       line-height: 1.8;
     }
 
-    /* چیدمان جمع‌وجور و چسبیده آیکون و رنگ */
     .cat-builder-bar {
       display: flex;
       align-items: flex-end;
@@ -381,7 +477,7 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.18s ease;
+      transition: 0.16s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -839,20 +935,31 @@
   <!-- صفحه اصلی پس از ورود -->
   <div id="app-view" class="hidden">
 
-    <!-- نوار بالا -->
-    <div class="card topbar">
-      <div>
-        <h2 id="app-title">دفترچه ثبت و تحلیل زمان</h2>
-        <p class="subtitle" id="user-label"></p>
+    <!-- هدر باریک، ظریف و جدا از کارت‌های محتوا -->
+    <header class="app-header">
+      <div class="header-brand">
+        <h1 class="header-title" id="app-title">دفترچه ثبت و تحلیل زمان</h1>
+        <span class="user-chip">
+          <span id="user-label-prefix">نام کاربری:</span>
+          <strong id="user-name-value"></strong>
+        </span>
       </div>
-      <div class="actions-row no-print">
-        <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
-        <button class="success" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 دانلود فایل اکسل</button>
-        <button class="outline" onclick="exportCSV('all')" id="btn-export-all">📊 دانلود همه داده‌ها</button>
-        <button class="outline" onclick="printReportSafe()" id="btn-print">🖨️ چاپ گزارش</button>
-        <button class="secondary" onclick="logout()" id="btn-logout">خروج</button>
+
+      <div class="header-actions no-print">
+        <button type="button" class="header-btn header-btn-ghost" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
+        <button type="button" class="header-btn header-btn-excel" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 دانلود فایل اکسل</button>
+        <button type="button" class="header-btn header-btn-ghost" onclick="exportCSV('all')" id="btn-export-all">📊 دانلود همه داده‌ها</button>
+        <button type="button" class="header-btn header-btn-ghost" onclick="printReportSafe()" id="btn-print">🖨️ چاپ گزارش</button>
+        <button type="button" class="header-btn header-btn-logout" onclick="logout()" id="btn-logout">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span id="logout-text">خروج</span>
+        </button>
       </div>
-    </div>
+    </header>
 
     <!-- منوی ۴ صفحه پس از ورود -->
     <div class="nav-tabs no-print">
@@ -911,7 +1018,6 @@
 
     <!-- ==================== صفحه ۲: تاریخ و کارهای روزانه (ثبت زمان) ==================== -->
     <div id="page-daily" class="hidden">
-      <!-- مدیریت جمع‌وجور حوزه‌ها داخل فیلد نام حوزه + آیکون و رنگ کنار هم -->
       <div class="card no-print" id="cat-builder-card">
         <div class="cat-builder-bar">
           <div class="cat-name-field" id="cat-name-dropdown-anchor">
@@ -958,7 +1064,6 @@
         <div id="cat-error" class="error"></div>
       </div>
 
-      <!-- ثبت کار جدید -->
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
@@ -971,7 +1076,6 @@
           </div>
         </div>
 
-        <!-- زمان‌سنج ساده -->
         <div class="helper-bar">
           <div>
             <strong style="font-size:15px;" id="timer-label">⏱️ زمان‌سنج ساده:</strong>
@@ -1007,7 +1111,6 @@
         <div id="form-error" class="error"></div>
       </div>
 
-      <!-- فهرست کارهای ثبت‌شده -->
       <div class="card" style="overflow-x:auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
           <div>
@@ -1043,7 +1146,6 @@
 
     <!-- ==================== صفحه ۳: شکرگزاری و افتخارات ==================== -->
     <div id="page-gratitude" class="hidden">
-      <!-- فرم ۱۰ مورد شکرگزاری -->
       <div class="card no-print">
         <h3 id="grat-title">دفترچه شکرگزاری (۱۰ مورد)</h3>
         <p class="subtitle" id="grat-sub">تا ۱۰ مورد شکرگزاری خود را به ترتیب ۱ تا ۱۰ برای تاریخ انتخابی بنویسید</p>
@@ -1056,7 +1158,6 @@
         <div id="grat-notice" class="notice"></div>
       </div>
 
-      <!-- فرم ۵ مورد افتخارات -->
       <div class="card no-print">
         <h3 id="wins-title">دفترچه افتخارات (۵ مورد)</h3>
         <p class="subtitle" id="wins-sub">تا ۵ دستاورد و افتخار خود را به ترتیب ۱ تا ۵ برای تاریخ انتخابی بنویسید</p>
@@ -1069,7 +1170,6 @@
         <div id="wins-notice" class="notice"></div>
       </div>
 
-      <!-- نمایش شکرگزاری‌های ذخیره‌شده -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
@@ -1086,7 +1186,6 @@
         <div id="gratitude-list"></div>
       </div>
 
-      <!-- نمایش افتخارات ذخیره‌شده -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
@@ -1364,7 +1463,7 @@
       errEmptyCreds: "لطفاً نام کاربری و رمز عبور را وارد کنید.",
       errBadCreds: "نام کاربری یا رمز عبور درست نیست.",
       appTitle: "دفترچه ثبت و تحلیل زمان",
-      userPrefix: "نام کاربری: ",
+      userPrefix: "نام کاربری:",
       exportFiltered: "📥 دانلود فایل اکسل",
       exportAll: "📊 دانلود همه داده‌ها",
       printBtn: "🖨️ چاپ گزارش",
@@ -1489,7 +1588,7 @@
       errEmptyCreds: "Please enter both username and password.",
       errBadCreds: "Invalid username or password.",
       appTitle: "Time Log & Analytics",
-      userPrefix: "User: ",
+      userPrefix: "User:",
       exportFiltered: "📥 Export CSV",
       exportAll: "📊 Export All Data",
       printBtn: "🖨️ Print Report",
@@ -1631,7 +1730,6 @@
     card?.classList.toggle("dropdown-active", Boolean(catOpen || iconOpen));
   }
 
-  /* --- منوی کشویی آیکون‌ها --- */
   function buildIconDropdownContent() {
     const panel = document.getElementById("icon-dropdown-panel");
     if (!panel) return;
@@ -1674,7 +1772,6 @@
     });
   }
 
-  /* --- منوی کشویی حوزه‌های قبلی در فیلد نام حوزه --- */
   function openCategoryDropdown() {
     document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
     renderCategoryDropdown();
@@ -1886,10 +1983,11 @@
     setText("lbl-password", "lblPassword");
     setText("login-btn", "loginBtn");
     setText("app-title", "appTitle");
+    setText("user-label-prefix", "userPrefix");
     setText("btn-export-filtered", "exportFiltered");
     setText("btn-export-all", "exportAll");
     setText("btn-print", "printBtn");
-    setText("btn-logout", "logoutBtn");
+    setText("logout-text", "logoutBtn");
     setText("nav-todo", "navTodo");
     setText("nav-daily", "navDaily");
     setText("nav-gratitude", "navGratitude");
@@ -1978,7 +2076,8 @@
     syncCalendarUI(activeDate);
 
     if (!document.getElementById("app-view").classList.contains("hidden")) {
-      document.getElementById("user-label").textContent = t("userPrefix") + currentUserKey;
+      const userValEl = document.getElementById("user-name-value");
+      if (userValEl) userValEl.textContent = currentUserKey;
       syncSlotsWithSelectedDate();
       renderTodoList();
       renderCategorySelect();
@@ -2063,7 +2162,8 @@
     currentUserKey = (user.email || "").replace(`@${INTERNAL_DOMAIN}`, "") || user.id;
     document.getElementById("login-view").classList.add("hidden");
     document.getElementById("app-view").classList.remove("hidden");
-    document.getElementById("user-label").textContent = t("userPrefix") + currentUserKey;
+    const userValEl = document.getElementById("user-name-value");
+    if (userValEl) userValEl.textContent = currentUserKey;
 
     const today = getTodayStr();
     if (!document.getElementById("main-date").value) {
