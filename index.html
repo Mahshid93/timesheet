@@ -12,27 +12,27 @@
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --primary: #14b8a6;
-      --primary-hover: #0d9488;
-      --bg: #050f17;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --bg: #f4f7f9;
       --bg-grad:
-        radial-gradient(circle at 88% 8%, rgba(20, 184, 166, 0.2) 0%, transparent 42%),
-        radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.13) 0%, transparent 45%),
-        linear-gradient(160deg, #091b26 0%, #050f17 58%, #03080d 100%);
-      --card: #0b1c28;
-      --soft-box: #102636;
-      --mid-box: #173549;
-      --mid-box-soft: #132d3f;
-      --mid-box-border: rgba(45, 212, 191, 0.25);
-      --mid-input-bg: #0c202e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.15);
-      --border-strong: rgba(45, 212, 191, 0.44);
-      --success: #10b981;
-      --success-hover: #059669;
-      --danger: #ef4444;
-      --danger-hover: #dc2626;
+        radial-gradient(circle at 90% 8%, rgba(15, 118, 110, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(37, 99, 235, 0.06) 0%, transparent 42%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+      --card: #ffffff;
+      --soft-box: #f1f5f9;
+      --mid-box: #e8eef5;
+      --mid-box-soft: #eef3f8;
+      --mid-box-border: #cbd5e1;
+      --mid-input-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: rgba(15, 118, 110, 0.35);
+      --success: #059669;
+      --success-hover: #047857;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
       --font-ui: 'Vazirmatn', Tahoma, sans-serif;
       --font-num: 'JetBrains Mono', 'Vazirmatn', monospace;
     }
@@ -48,7 +48,7 @@
       min-height: 100vh;
       background: var(--bg-grad);
       color: var(--text);
-      padding: 16px 14px 30px;
+      padding: 16px 14px 32px;
       font-size: 16px;
       line-height: 1.8;
       letter-spacing: -0.01em;
@@ -61,19 +61,19 @@
 
     .app-header {
       position: relative;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 11px 16px;
+      padding: 12px 16px;
       margin-bottom: 16px;
-      border-radius: 18px;
-      background: rgba(8, 21, 31, 0.85);
-      border: 1px solid rgba(45, 212, 191, 0.25);
-      box-shadow: 0 10px 26px rgba(2, 8, 14, 0.45);
-      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      backdrop-filter: blur(10px);
     }
 
     .header-brand {
@@ -87,7 +87,7 @@
       margin: 0;
       font-size: 17px;
       font-weight: 800;
-      color: var(--text);
+      color: #0f172a;
       letter-spacing: -0.015em;
       line-height: 1.3;
     }
@@ -98,16 +98,16 @@
       gap: 6px;
       padding: 3px 11px;
       border-radius: 999px;
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.28);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
       font-size: 12.5px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #334155;
       line-height: 1.4;
     }
 
     .user-chip strong {
-      color: #5eead4;
+      color: #0f766e;
       font-family: var(--font-num);
       font-weight: 700;
     }
@@ -115,53 +115,97 @@
     .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       align-items: center;
     }
 
     .header-btn {
       min-height: 36px;
       height: 36px;
-      padding: 0 11px;
+      padding: 0 12px;
       font-size: 12.5px;
       font-weight: 700;
-      border-radius: 11px;
+      border-radius: 10px;
       gap: 6px;
       width: auto;
     }
 
-    .header-btn-excel {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    .download-menu-wrap {
+      position: relative;
+      display: inline-flex;
     }
 
-    .header-btn-excel:hover {
-      background: rgba(16, 185, 129, 0.28);
-      border-color: rgba(52, 211, 153, 0.55);
+    .header-btn-download {
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+    }
+
+    .header-btn-download:hover {
+      background: #ccfbf1;
+      border-color: #5eead4;
+      transform: none;
+    }
+
+    .download-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      inset-inline-end: 0;
+      min-width: 215px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .download-menu-item {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      justify-content: flex-start;
+      text-align: start;
+    }
+
+    .download-menu-item:hover {
+      background: #f0fdfa;
+      color: #0f766e;
+      transform: none;
     }
 
     .header-btn-ghost {
-      background: rgba(16, 38, 54, 0.8);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
     }
 
     .header-btn-ghost:hover {
-      background: rgba(23, 53, 73, 0.95);
-      border-color: var(--border-strong);
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      transform: none;
     }
 
     .header-btn-logout {
-      background: rgba(239, 68, 68, 0.12);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.3);
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
     }
 
     .header-btn-logout:hover {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: rgba(248, 113, 113, 0.5);
-      color: #fecaca;
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+      transform: none;
     }
 
     .icon-svg {
@@ -173,11 +217,11 @@
     .card {
       position: relative;
       z-index: 1;
-      background: linear-gradient(175deg, rgba(13, 31, 44, 0.98) 0%, rgba(8, 19, 28, 0.99) 100%);
-      border-radius: 24px;
+      background: var(--card);
+      border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 16px 38px rgba(2, 8, 14, 0.5);
-      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 20px;
       border: 1px solid var(--border);
     }
 
@@ -189,7 +233,7 @@
       margin: 0 0 6px 0;
       font-size: 23px;
       font-weight: 800;
-      color: var(--text);
+      color: #0f172a;
       letter-spacing: -0.02em;
     }
 
@@ -197,7 +241,7 @@
       margin: 0 0 8px 0;
       font-size: 19px;
       font-weight: 800;
-      color: var(--text);
+      color: #0f172a;
       letter-spacing: -0.015em;
     }
 
@@ -205,7 +249,7 @@
       margin: 0 0 10px 0;
       font-size: 16.5px;
       font-weight: 700;
-      color: var(--text);
+      color: #0f172a;
     }
 
     .subtitle {
@@ -225,26 +269,26 @@
     .nav-tab {
       position: relative;
       flex: 1 1 185px;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
       min-height: 50px;
-      border-radius: 14px;
       font-size: 14.5px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(2, 8, 14, 0.35);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     .nav-tab:hover {
-      background: var(--soft-box);
-      border-color: var(--border-strong);
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
     }
 
     .nav-tab.active {
-      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-      color: #fff;
-      border-color: rgba(94, 234, 212, 0.55);
-      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.36);
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
     }
 
     .date-strip {
@@ -253,11 +297,12 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      background: var(--soft-box);
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 16px 20px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
     .date-controls {
@@ -286,7 +331,7 @@
       display: block;
       font-size: 14.5px;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #334155;
       margin-bottom: 6px;
     }
 
@@ -294,13 +339,12 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      border: 1px solid #cbd5e1;
       font-size: 15.5px;
       font-weight: 500;
-      background: #06121b;
-      color: var(--text);
+      background: #ffffff;
+      color: #0f172a;
       min-height: 48px;
-      color-scheme: dark;
     }
 
     .mid-note-box {
@@ -309,25 +353,24 @@
       border: 1px solid var(--mid-box-border);
       border-radius: 16px;
       padding: 14px 16px;
-      box-shadow: 0 4px 14px rgba(2, 8, 14, 0.22);
     }
 
     .mid-note-box input[type="text"],
     .mid-note-box textarea {
       background: var(--mid-input-bg);
-      color: #f1f5f9;
-      border: 1px solid rgba(45, 212, 191, 0.28);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
     }
 
     .mid-note-box input[type="text"]::placeholder,
     .mid-note-box textarea::placeholder {
-      color: #9fb7c7;
+      color: #94a3b8;
     }
 
     .mid-note-box input[type="text"]:focus,
     .mid-note-box textarea:focus {
-      border-color: #2dd4bf;
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
     textarea {
@@ -369,9 +412,9 @@
       height: 48px;
       padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: #06121b;
-      color: var(--text);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -380,8 +423,8 @@
     }
 
     .icon-combo-btn:hover {
-      background: #0c202e;
-      border-color: var(--border-strong);
+      background: #f8fafc;
+      border-color: var(--primary);
       transform: none;
     }
 
@@ -393,9 +436,9 @@
       text-align: center;
       font-size: 19px;
       border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background: #040c12;
-      color: var(--text);
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
     }
 
     input[type="color"].compact-color {
@@ -412,10 +455,10 @@
       top: calc(100% + 6px);
       inset-inline-start: 0;
       z-index: 9999;
-      background: #081722;
-      border: 1px solid rgba(45, 212, 191, 0.5);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: 16px;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
       padding: 10px;
       width: min(360px, 92vw);
       max-height: 290px;
@@ -440,20 +483,21 @@
       padding: 0;
       font-size: 19px;
       border-radius: 9px;
-      background: var(--soft-box);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
     }
 
     .icon-grid-btn:hover {
-      background: #173549;
-      border-color: var(--border-strong);
+      background: #f0fdfa;
+      border-color: #5eead4;
       transform: none;
     }
 
     .icon-grid-btn.selected {
-      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-      border-color: rgba(94, 234, 212, 0.7);
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
     }
 
     .existing-cat-row {
@@ -469,8 +513,8 @@
     }
 
     .existing-cat-row:hover {
-      background: var(--soft-box);
-      border-color: var(--border);
+      background: #f8fafc;
+      border-color: #e2e8f0;
     }
 
     .existing-cat-main {
@@ -480,7 +524,7 @@
       flex: 1;
       font-size: 14px;
       font-weight: 700;
-      color: var(--text);
+      color: #1e293b;
     }
 
     input[type="date"],
@@ -499,13 +543,13 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
     }
 
     button {
-      background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
-      color: #fff;
-      border: 1px solid rgba(94, 234, 212, 0.28);
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      border: 1px solid #0f766e;
       border-radius: 12px;
       padding: 12px 18px;
       min-height: 48px;
@@ -520,60 +564,68 @@
     }
 
     button:hover {
-      background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
       transform: translateY(-1px);
     }
 
     button.success {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border-color: rgba(110, 231, 183, 0.3);
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      border-color: #059669;
       width: auto;
     }
+
     button.success:hover {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      background: linear-gradient(135deg, #047857 0%, #059669 100%);
     }
 
     button.secondary {
-      background: #1e293b;
-      border-color: rgba(148, 163, 184, 0.25);
+      background: #475569;
+      border-color: #475569;
       width: auto;
     }
-    button.secondary:hover { background: #334155; }
+
+    button.secondary:hover {
+      background: #334155;
+    }
 
     button.danger {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.3);
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
       width: auto;
       min-height: 34px;
       padding: 5px 10px;
       font-size: 12.5px;
       border-radius: 9px;
     }
+
     button.danger:hover {
-      background: rgba(239, 68, 68, 0.24);
-      border-color: rgba(248, 113, 113, 0.5);
-      color: #fecaca;
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
     }
 
     button.outline {
-      background: rgba(16, 38, 54, 0.9);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
       width: auto;
       min-height: 42px;
       padding: 8px 14px;
       font-size: 14px;
       font-weight: 600;
     }
+
     button.outline:hover {
-      background: #173549;
-      border-color: var(--border-strong);
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: #0f172a;
     }
+
     button.outline.active {
-      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-      color: #fff;
-      border-color: rgba(94, 234, 212, 0.45);
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      border-color: #0f766e;
     }
 
     button.sm {
@@ -609,12 +661,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--mid-box);
-      color: var(--text);
-      border: 1px solid var(--mid-box-border);
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
       border-radius: 14px;
       padding: 12px 14px;
-      box-shadow: 0 4px 12px rgba(2, 8, 14, 0.22);
     }
 
     .todo-check-label {
@@ -626,7 +677,7 @@
       flex: 1;
       font-size: 15.5px;
       font-weight: 600;
-      color: #f8fafc;
+      color: #1e293b;
     }
 
     .todo-check-label input[type="checkbox"] {
@@ -638,17 +689,16 @@
       min-width: 24px;
       min-height: 24px;
       border-radius: 7px;
-      border: 2px solid #2dd4bf;
-      background: rgba(20, 184, 166, 0.16);
+      border: 2px solid #0f766e;
+      background: #ffffff;
       cursor: pointer;
       flex-shrink: 0;
       transition: 0.14s ease;
     }
 
     .todo-check-label input[type="checkbox"]:checked {
-      background: #2dd4bf;
-      border-color: #99f6e4;
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+      background: #0f766e;
+      border-color: #0f766e;
     }
 
     .todo-check-label input[type="checkbox"]:checked::after {
@@ -658,7 +708,7 @@
       top: 3px;
       width: 6px;
       height: 12px;
-      border: solid #042f2e;
+      border: solid #ffffff;
       border-width: 0 2.8px 2.8px 0;
       transform: rotate(42deg);
     }
@@ -683,8 +733,8 @@
     }
 
     .helper-bar {
-      background: var(--soft-box);
-      border: 1px solid var(--border);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 14px 16px;
       display: flex;
@@ -701,12 +751,12 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
-      color: #5eead4;
+      color: #0f766e;
       direction: ltr;
-      background: #050f17;
+      background: #ffffff;
       padding: 6px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid #99f6e4;
     }
 
     .chart-box {
@@ -727,15 +777,15 @@
     }
 
     th, td {
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid #e2e8f0;
       padding: 13px 10px;
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
 
     th {
-      background: var(--soft-box);
-      color: #f8fafc;
+      background: #f1f5f9;
+      color: #0f172a;
       font-weight: 800;
     }
 
@@ -743,11 +793,11 @@
       font-family: var(--font-num);
       font-size: 13.5px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #334155;
     }
 
     tr:hover {
-      background: rgba(20, 184, 166, 0.07);
+      background: #f8fafc;
     }
 
     .badge {
@@ -758,7 +808,7 @@
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(15, 23, 42, 0.08);
     }
 
     .cat-icon {
@@ -786,8 +836,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--mid-box-soft);
-      border: 1px solid var(--mid-box-border);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 8px 10px;
     }
@@ -796,7 +846,7 @@
       font-family: var(--font-num);
       font-weight: 800;
       font-size: 14px;
-      color: #5eead4;
+      color: #0f766e;
       min-width: 26px;
       text-align: center;
     }
@@ -805,28 +855,27 @@
       min-height: 40px;
       padding: 8px 12px;
       font-size: 14.5px;
-      background: var(--mid-input-bg);
-      color: #f1f5f9;
-      border: 1px solid rgba(45, 212, 191, 0.25);
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
     }
 
     .slot-row input::placeholder {
-      color: #9fb7c7;
+      color: #94a3b8;
     }
 
     .slot-row input:focus {
-      border-color: #2dd4bf;
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
     .gratitude-item {
-      background: var(--mid-box);
+      background: #f8fafc;
       color: var(--text);
-      border: 1px solid var(--mid-box-border);
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(2, 8, 14, 0.22);
     }
 
     .gratitude-meta {
@@ -836,16 +885,16 @@
       gap: 10px;
       margin-bottom: 8px;
       padding-bottom: 8px;
-      border-bottom: 1px solid rgba(45, 212, 191, 0.2);
+      border-bottom: 1px solid #e2e8f0;
       font-size: 13px;
       font-weight: 700;
-      color: #cbd5e1;
+      color: #475569;
     }
 
     .numbered-list {
       margin: 8px 0 0 0;
       padding-inline-start: 22px;
-      color: #f8fafc;
+      color: #1e293b;
       font-weight: 500;
     }
 
@@ -855,14 +904,14 @@
     }
 
     .error {
-      color: #fca5a5;
+      color: #dc2626;
       font-size: 14.5px;
       font-weight: 700;
       margin-top: 10px;
     }
 
     .notice {
-      color: #34d399;
+      color: #059669;
       font-size: 14px;
       font-weight: 700;
       margin-top: 8px;
@@ -1021,9 +1070,18 @@
       </div>
       <div class="header-actions no-print">
         <button type="button" class="header-btn header-btn-ghost" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
-        <button type="button" class="header-btn header-btn-excel" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 دانلود فایل اکسل</button>
-        <button type="button" class="header-btn header-btn-ghost" onclick="exportCSV('all')" id="btn-export-all">📊 دانلود همه داده‌ها</button>
-        <button type="button" class="header-btn header-btn-ghost" onclick="printReportSafe()" id="btn-print">🖨️ چاپ گزارش</button>
+        <div class="download-menu-wrap" id="download-menu-anchor">
+          <button type="button" class="header-btn header-btn-download" onclick="toggleDownloadMenu(event)" id="btn-download">
+            <span>⬇️</span>
+            <span id="download-btn-label">دانلود</span>
+            <span>▾</span>
+          </button>
+          <div id="download-menu" class="download-menu hidden" onclick="event.stopPropagation()">
+            <button type="button" class="download-menu-item" onclick="exportCSV('filtered'); closeDownloadMenu();" id="btn-export-filtered">📊 اکسل (بازه انتخابی)</button>
+            <button type="button" class="download-menu-item" onclick="exportCSV('all'); closeDownloadMenu();" id="btn-export-all">📁 اکسل (همه داده‌ها)</button>
+            <button type="button" class="download-menu-item" onclick="closeDownloadMenu(); printReportSafe();" id="btn-print">📄 دانلود PDF / چاپ</button>
+          </div>
+        </div>
         <button type="button" class="header-btn header-btn-logout" onclick="logout()" id="btn-logout">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -1116,7 +1174,7 @@
             </div>
             <div>
               <label id="lbl-new-cat-color">رنگ</label>
-              <input type="color" id="cat-input-color" class="compact-color" value="#14b8a6" />
+              <input type="color" id="cat-input-color" class="compact-color" value="#0f766e" />
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1460,17 +1518,17 @@
     return `${j.jy}/${String(j.jm).padStart(2, "0")}/${String(j.jd).padStart(2, "0")}`;
   }
   const DEFAULT_CATEGORIES = [
-    { name: "کار", fa: "کار", en: "Work", icon: "💼", color: "#14b8a6" },
-    { name: "بهبودی", fa: "بهبودی", en: "Recovery", icon: "🌱", color: "#10b981" },
-    { name: "چشم انداز", fa: "چشم انداز", en: "Vision", icon: "🎯", color: "#a855f7" },
-    { name: "خانواده", fa: "خانواده", en: "Family", icon: "👨‍👩‍👧‍👦", color: "#ec4899" },
-    { name: "مراقبت", fa: "مراقبت", en: "Care", icon: "🧘", color: "#06b6d4" },
-    { name: "لذت و تفریح", fa: "لذت و تفریح", en: "Leisure & Fun", icon: "🎮", color: "#f59e0b" },
-    { name: "خواب و استراحت", fa: "خواب و استراحت", en: "Sleep & Rest", icon: "😴", color: "#6366f1" },
-    { name: "غذا و آشپزی", fa: "غذا و آشپزی", en: "Food & Cooking", icon: "🍳", color: "#f97316" },
-    { name: "رفت‌وآمد", fa: "رفت‌وآمد", en: "Commute", icon: "🚗", color: "#0ea5e9" },
-    { name: "امور خانه و روزمره", fa: "امور خانه و روزمره", en: "Household & Daily", icon: "🏠", color: "#94a3b8" },
-    { name: "از دست دادن زمان", fa: "از دست دادن زمان", en: "Wasted Time", icon: "⏳", color: "#ef4444" }
+    { name: "کار", fa: "کار", en: "Work", icon: "💼", color: "#0284c7" },
+    { name: "بهبودی", fa: "بهبودی", en: "Recovery", icon: "🌱", color: "#059669" },
+    { name: "چشم انداز", fa: "چشم انداز", en: "Vision", icon: "🎯", color: "#7c3aed" },
+    { name: "خانواده", fa: "خانواده", en: "Family", icon: "👨‍👩‍👧‍👦", color: "#db2777" },
+    { name: "مراقبت", fa: "مراقبت", en: "Care", icon: "🧘", color: "#0f766e" },
+    { name: "لذت و تفریح", fa: "لذت و تفریح", en: "Leisure & Fun", icon: "🎮", color: "#d97706" },
+    { name: "خواب و استراحت", fa: "خواب و استراحت", en: "Sleep & Rest", icon: "😴", color: "#4f46e5" },
+    { name: "غذا و آشپزی", fa: "غذا و آشپزی", en: "Food & Cooking", icon: "🍳", color: "#ea580c" },
+    { name: "رفت‌وآمد", fa: "رفت‌وآمد", en: "Commute", icon: "🚗", color: "#2563eb" },
+    { name: "امور خانه و روزمره", fa: "امور خانه و روزمره", en: "Household & Daily", icon: "🏠", color: "#475569" },
+    { name: "از دست دادن زمان", fa: "از دست دادن زمان", en: "Wasted Time", icon: "⏳", color: "#dc2626" }
   ];
   const DEFAULT_CATEGORY_TRANSLATIONS = DEFAULT_CATEGORIES.reduce((acc, item) => {
     acc[item.name] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
@@ -1493,9 +1551,10 @@
       errBadCreds: "نام کاربری یا رمز عبور درست نیست.",
       appTitle: "دفترچه ثبت و تحلیل زمان",
       userPrefix: "نام کاربری:",
-      exportFiltered: "📥 دانلود فایل اکسل",
-      exportAll: "📊 دانلود همه داده‌ها",
-      printBtn: "🖨️ چاپ گزارش",
+      downloadBtn: "دانلود",
+      exportFiltered: "📊 اکسل (بازه انتخابی)",
+      exportAll: "📁 اکسل (همه داده‌ها)",
+      printBtn: "📄 دانلود PDF / چاپ",
       logoutBtn: "خروج",
       navTodo: "✓ ۱. کارهای امروز",
       navDaily: "🗓️ ۲. تاریخ و ثبت زمان",
@@ -1618,9 +1677,10 @@
       errBadCreds: "Invalid username or password.",
       appTitle: "Time Log & Analytics",
       userPrefix: "User:",
-      exportFiltered: "📥 Export CSV",
-      exportAll: "📊 Export All Data",
-      printBtn: "🖨️ Print Report",
+      downloadBtn: "Download",
+      exportFiltered: "📊 Excel (Selected Period)",
+      exportAll: "📁 Excel (All Data)",
+      printBtn: "📄 Save PDF / Print",
       logoutBtn: "Sign Out",
       navTodo: "✓ 1. Today's Tasks",
       navDaily: "🗓️ 2. Date & Time Log",
@@ -1756,6 +1816,14 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
+  function toggleDownloadMenu(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById("download-menu");
+    if (menu) menu.classList.toggle("hidden");
+  }
+  function closeDownloadMenu() {
+    document.getElementById("download-menu")?.classList.add("hidden");
+  }
   function refreshBuilderCardLayer() {
     const card = document.getElementById("cat-builder-card");
     const catOpen = !document.getElementById("cat-dropdown-panel")?.classList.contains("hidden");
@@ -1843,6 +1911,10 @@
     refreshBuilderCardLayer();
   }
   document.addEventListener("click", e => {
+    const downloadAnchor = document.getElementById("download-menu-anchor");
+    if (downloadAnchor && !downloadAnchor.contains(e.target)) {
+      closeDownloadMenu();
+    }
     const iconAnchor = document.getElementById("icon-dropdown-anchor");
     if (iconAnchor && !iconAnchor.contains(e.target)) {
       document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
@@ -1930,7 +2002,7 @@
       fa: matchedDef?.fa || cat.fa || baseName,
       en: matchedDef?.en || cat.en || baseName,
       icon: (cat.icon || matchedDef?.icon || "✨").trim(),
-      color: cat.color || matchedDef?.color || "#14b8a6"
+      color: cat.color || matchedDef?.color || "#0f766e"
     };
   }
   function findCategoryObj(categoryName) {
@@ -1985,6 +2057,7 @@
     setText("login-btn", "loginBtn");
     setText("app-title", "appTitle");
     setText("user-label-prefix", "userPrefix");
+    setText("download-btn-label", "downloadBtn");
     setText("btn-export-filtered", "exportFiltered");
     setText("btn-export-all", "exportAll");
     setText("btn-print", "printBtn");
@@ -2449,7 +2522,7 @@
   }
   function getCategoryColor(name) {
     const found = findCategoryObj(name);
-    return found ? found.color : "#64748b";
+    return found ? found.color : "#475569";
   }
   function renderCategorySelect() {
     const sel = document.getElementById("category");
@@ -2469,7 +2542,7 @@
     errEl.textContent = "";
     const name = nameInput.value.trim();
     const icon = (iconInput?.value || "").trim() || "✨";
-    const color = colorInput.value || "#14b8a6";
+    const color = colorInput.value || "#0f766e";
     if (!name) {
       errEl.textContent = t("errCatName");
       return;
@@ -2515,7 +2588,7 @@
     editingCatIndex = null;
     document.getElementById("cat-input-name").value = "";
     document.getElementById("cat-input-icon").value = "✨";
-    document.getElementById("cat-input-color").value = "#14b8a6";
+    document.getElementById("cat-input-color").value = "#0f766e";
     document.getElementById("btn-save-cat").textContent = t("btnAddCat");
     document.getElementById("btn-cancel-cat").classList.add("hidden");
     document.getElementById("cat-error").textContent = "";
@@ -2687,11 +2760,11 @@
       const jShort = formatJalaliShort(l.log_date);
       return `
         <tr>
-          <td class="num-mono">${escapeHtml(l.log_date)}<br><span style="color:#5eead4; font-size:12.5px;">${escapeHtml(jShort)}</span></td>
+          <td class="num-mono">${escapeHtml(l.log_date)}<br><span style="color:#0f766e; font-size:12.5px;">${escapeHtml(jShort)}</span></td>
           <td class="num-mono">${escapeHtml((l.start_time || "").slice(0, 5))}</td>
           <td class="num-mono">${escapeHtml((l.end_time || "").slice(0, 5))}</td>
           <td>${formatDuration(l.duration_minutes)}</td>
-          <td><span class="badge" style="background:${color}22; color:${color};"><span class="cat-icon">${escapeHtml(icon)}</span><span class="dot" style="background:${color};"></span>${escapeHtml(catLabel)}</span></td>
+          <td><span class="badge" style="background:${color}18; color:${color};"><span class="cat-icon">${escapeHtml(icon)}</span><span class="dot" style="background:${color};"></span>${escapeHtml(catLabel)}</span></td>
           <td>${escapeHtml(l.activity || "-")}</td>
           <td class="no-print"><button type="button" class="danger" onclick="deleteLog('${l.id}')">${t("btnDel")}</button></td>
         </tr>
@@ -2878,7 +2951,7 @@
       const catLabel = getCategoryLabel(c.name);
       return `
         <tr>
-          <td><span class="badge" style="background:${c.color}22; color:${c.color};"><span class="cat-icon">${escapeHtml(c.icon)}</span><span class="dot" style="background:${c.color};"></span>${escapeHtml(catLabel)}</span></td>
+          <td><span class="badge" style="background:${c.color}18; color:${c.color};"><span class="cat-icon">${escapeHtml(c.icon)}</span><span class="dot" style="background:${c.color};"></span>${escapeHtml(catLabel)}</span></td>
           <td class="num-mono">${toHrs(d)}</td>
           <td class="num-mono">${toHrs(w)}</td>
           <td class="num-mono">${toHrs(m)}</td>
@@ -2916,7 +2989,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: "#e2e8f0" } } }
+        plugins: { legend: { labels: { color: "#334155" } } }
       }
     });
     barChartInstance = new Chart(barCanvas.getContext("2d"), {
@@ -2930,16 +3003,16 @@
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.12)" } },
-          y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.12)" } }
+          x: { ticks: { color: "#334155" }, grid: { color: "rgba(148,163,184,0.18)" } },
+          y: { ticks: { color: "#334155" }, grid: { color: "rgba(148,163,184,0.18)" } }
         }
       }
     });
   }
   function applyPrintChartStyle(isPrinting) {
-    const labelColor = isPrinting ? "#0f172a" : "#e2e8f0";
-    const tickColor = isPrinting ? "#0f172a" : "#cbd5e1";
-    const gridColor = isPrinting ? "rgba(15, 23, 42, 0.18)" : "rgba(148, 163, 184, 0.12)";
+    const labelColor = isPrinting ? "#0f172a" : "#334155";
+    const tickColor = isPrinting ? "#0f172a" : "#334155";
+    const gridColor = isPrinting ? "rgba(15, 23, 42, 0.18)" : "rgba(148, 163, 184, 0.18)";
     if (pieChartInstance) {
       pieChartInstance.options.plugins.legend.labels.color = labelColor;
       pieChartInstance.resize();
