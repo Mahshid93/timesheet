@@ -1169,6 +1169,7 @@
   const SUPABASE_URL = "https://uweqwfrvbwwqbjzbdwds.supabase.co";
   const SUPABASE_KEY = "sb_publishable_iIZDBtUg3YLVX8Cu-vNyMA_boO794or";
   const INTERNAL_DOMAIN = "timesheet.local";
+  const MAX_DAY_MINUTES = 24 * 60;
 
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: {
@@ -1400,6 +1401,8 @@
       btnAddLog: "✓ ثبت کار",
       errNeedTimes: "لطفاً ساعت شروع و ساعت پایان را وارد کنید.",
       errBadTime: "ساعت واردشده درست نیست.",
+      errEndBeforeStart: "اخطار: ساعت پایان نمی‌تواند از ساعت شروع کمتر باشد (ثبت بیش از ۲۴ ساعت مجاز نیست).",
+      errExceed24h: "اخطار: جمع کل زمان ثبت‌شده در این تاریخ از ۲۴ ساعت بیشتر می‌شود و ثبت نشد. زمان باقی‌مانده این روز: {rem} دقیقه.",
       errSaveLog: "خطا در ذخیره کردن: ",
       logsTitle: "فهرست کارهای ثبت‌شده",
       logsSub: "کارهایی که تا این لحظه ثبت شده‌اند",
@@ -1523,6 +1526,8 @@
       btnAddLog: "✓ Save Activity",
       errNeedTimes: "Please enter both start and end times.",
       errBadTime: "Invalid time format.",
+      errEndBeforeStart: "Alert: End time cannot be earlier than start time (more than 24h is not allowed).",
+      errExceed24h: "Alert: Total logged time for this date would exceed 24 hours and was not saved. Remaining today: {rem} mins.",
       errSaveLog: "Error saving entry: ",
       logsTitle: "Logged Activities",
       logsSub: "Activities recorded so far",
@@ -2561,8 +2566,21 @@
       return;
     }
 
-    let duration = eMin - sMin;
-    if (duration <= 0) duration += 24 * 60;
+    const duration = eMin - sMin;
+    if (duration <= 0) {
+      errEl.textContent = t("errEndBeforeStart");
+      return;
+    }
+
+    const existingDayMinutes = allLogs
+      .filter(l => l.log_date === logDate)
+      .reduce((acc, l) => acc + Number(l.duration_minutes || 0), 0);
+
+    if (existingDayMinutes + duration > MAX_DAY_MINUTES) {
+      const remaining = Math.max(0, MAX_DAY_MINUTES - existingDayMinutes);
+      errEl.textContent = t("errExceed24h").replace("{rem}", String(remaining));
+      return;
+    }
 
     const { data: userRes } = await sb.auth.getUser();
     const payload = {
