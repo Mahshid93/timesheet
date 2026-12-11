@@ -199,49 +199,148 @@
       line-height: 1.8;
     }
 
-    input[type="color"] {
-      padding: 4px 6px;
+    /* چیدمان جمع‌وجور و چسبیده آیکون و رنگ */
+    .cat-builder-bar {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+    }
+
+    .cat-name-field {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 220px;
+    }
+
+    .icon-color-pair {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .icon-picker-box {
+      position: relative;
+    }
+
+    .icon-combo-btn {
+      min-height: 48px;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #091224;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .icon-combo-btn:hover {
+      background: #0f1d38;
+      border-color: var(--border-strong);
+      transform: none;
+    }
+
+    .icon-mini-input {
+      width: 44px;
+      min-height: 36px;
+      height: 36px;
+      padding: 4px;
+      text-align: center;
+      font-size: 19px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #060c1a;
+      color: var(--text);
+    }
+
+    input[type="color"].compact-color {
+      width: 52px;
+      height: 48px;
+      min-height: 48px;
+      padding: 3px;
+      border-radius: 12px;
       cursor: pointer;
     }
 
-    .icon-input {
-      text-align: center;
-      font-size: 22px;
-      padding: 8px;
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% + 6px);
+      inset-inline-start: 0;
+      z-index: 60;
+      background: #0b152b;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.75);
+      padding: 10px;
+      width: min(360px, 92vw);
+      max-height: 290px;
+      overflow-y: auto;
     }
 
-    .icon-palette {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-      padding: 10px 12px;
-      background: rgba(9, 18, 36, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .cat-dropdown-panel {
+      width: 100%;
+      max-height: 270px;
     }
 
-    .icon-preset-btn {
-      min-width: 38px;
+    .icon-grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 5px;
+    }
+
+    .icon-grid-btn {
+      width: 38px;
       height: 38px;
       min-height: 38px;
-      padding: 0 8px;
-      font-size: 18px;
-      border-radius: 10px;
+      padding: 0;
+      font-size: 19px;
+      border-radius: 9px;
       background: var(--soft-box);
       border: 1px solid var(--border);
       color: var(--text);
     }
 
-    .icon-preset-btn:hover {
+    .icon-grid-btn:hover {
       background: #1d315c;
       border-color: var(--border-strong);
-      transform: translateY(-1px);
+      transform: none;
     }
 
-    .icon-preset-btn.selected {
+    .icon-grid-btn.selected {
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      border-color: rgba(147, 197, 253, 0.65);
+      border-color: rgba(147, 197, 253, 0.7);
+    }
+
+    .existing-cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+
+    .existing-cat-row:hover {
+      background: var(--soft-box);
+      border-color: var(--border);
+    }
+
+    .existing-cat-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
     }
 
     input[type="date"],
@@ -305,10 +404,10 @@
       background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
       border-color: rgba(252, 165, 165, 0.25);
       width: auto;
-      min-height: 36px;
-      padding: 6px 12px;
-      font-size: 13px;
-      border-radius: 10px;
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-radius: 9px;
     }
     button.danger:hover {
       background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
@@ -335,10 +434,10 @@
     }
 
     button.sm {
-      min-height: 36px;
-      padding: 6px 12px;
-      font-size: 13px;
-      border-radius: 10px;
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-radius: 9px;
       width: auto;
     }
 
@@ -503,26 +602,6 @@
       height: 10px;
       border-radius: 50%;
       display: inline-block;
-    }
-
-    .cat-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .cat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--soft-box);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #f1f5f9;
     }
 
     .numbered-slots {
@@ -823,34 +902,51 @@
 
     <!-- ==================== صفحه ۲: تاریخ و کارهای روزانه (ثبت زمان) ==================== -->
     <div id="page-daily" class="hidden">
-      <!-- مدیریت حوزه‌های کاری کاربر -->
+      <!-- مدیریت جمع‌وجور حوزه‌ها داخل فیلد نام حوزه + آیکون و رنگ کنار هم -->
       <div class="card no-print">
-        <h3 id="cat-mgr-title">مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)</h3>
-        <p class="subtitle" id="cat-mgr-sub">هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود</p>
-
-        <div class="grid-form" style="margin-top:14px;">
-          <div>
+        <div class="cat-builder-bar">
+          <div class="cat-name-field" id="cat-name-dropdown-anchor">
             <label id="lbl-new-cat-name">نام حوزه</label>
-            <input type="text" id="cat-input-name" onkeydown="if(event.key==='Enter') saveCategory()" />
+            <input
+              type="text"
+              id="cat-input-name"
+              onfocus="openCategoryDropdown()"
+              oninput="renderCategoryDropdown()"
+              onkeydown="if(event.key==='Enter') saveCategory()"
+            />
+            <div id="cat-dropdown-panel" class="dropdown-panel cat-dropdown-panel hidden"></div>
           </div>
-          <div style="max-width:110px;">
-            <label id="lbl-new-cat-icon">آیکون</label>
-            <input type="text" id="cat-input-icon" class="icon-input" maxlength="4" value="✨" oninput="syncIconPaletteSelection()" />
+
+          <div class="icon-color-pair">
+            <div class="icon-picker-box" id="icon-dropdown-anchor">
+              <label id="lbl-new-cat-icon">آیکون</label>
+              <button type="button" class="icon-combo-btn" onclick="toggleIconDropdown(event)" id="btn-open-icon-menu">
+                <input
+                  type="text"
+                  id="cat-input-icon"
+                  class="icon-mini-input"
+                  maxlength="4"
+                  value="✨"
+                  onclick="event.stopPropagation()"
+                  oninput="syncIconGridSelection()"
+                />
+                <span id="icon-caret">▾</span>
+              </button>
+              <div id="icon-dropdown-panel" class="dropdown-panel hidden" onclick="event.stopPropagation()"></div>
+            </div>
+
+            <div>
+              <label id="lbl-new-cat-color">رنگ</label>
+              <input type="color" id="cat-input-color" class="compact-color" value="#3b82f6" />
+            </div>
           </div>
-          <div style="max-width:110px;">
-            <label id="lbl-new-cat-color">رنگ</label>
-            <input type="color" id="cat-input-color" value="#3b82f6" />
-          </div>
+
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="success" onclick="saveCategory()" id="btn-save-cat">+ افزودن حوزه</button>
             <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
           </div>
         </div>
-
-        <div class="icon-palette" id="icon-palette"></div>
         <div id="cat-error" class="error"></div>
-
-        <div class="cat-chips" id="categories-manager-list"></div>
       </div>
 
       <!-- ثبت کار جدید -->
@@ -1075,7 +1171,16 @@
   const ICON_PRESETS = [
     "💼", "🌱", "🎯", "👨‍👩‍👧‍👦", "🧘", "🎮", "😴", "🍳",
     "🚗", "🏠", "⏳", "📚", "💪", "💡", "🎨", "❤️",
-    "🔥", "✨", "🎵", "🧠"
+    "🔥", "✨", "🎵", "🧠", "💻", "📱", "✍️", "📖",
+    "🎓", "🔬", "📊", "📈", "💰", "🛒", "☕", "🥗",
+    "🍎", "🍕", "🏃", "🚴", "🏊", "🏋️", "⚽", "🏀",
+    "🎾", "⛰️", "🏖️", "✈️", "🚆", "🛵", "🛠️", "🧹",
+    "🧺", "🪴", "🐶", "🐱", "🌿", "☀️", "🌙", "⭐",
+    "⚡", "🌈", "🎉", "🎁", "🙏", "😊", "😌", "🚀",
+    "🏆", "🥇", "📌", "🗓️", "⏰", "🔔", "🎧", "🎬",
+    "📷", "🎭", "🧩", "♟️", "🎸", "🎹", "📝", "🗂️",
+    "📮", "🔑", "🛡️", "🩺", "💧", "🍵", "🥐", "🍣",
+    "🥑", "🍇", "🌺", "🍁", "❄️", "🌍", "🧭", "🛸"
   ];
 
   const JALALI_MONTHS_FA = [
@@ -1307,14 +1412,12 @@
       noLogs: "در این بازه زمانی کاری ثبت نشده است.",
       minUnit: "دقیقه",
       hrUnit: "ساعت",
-      catMgrTitle: "مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)",
-      catMgrSub: "هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود",
-      lblCatName: "نام حوزه",
-      phCatName: "مثلاً: مطالعه یا ورزش",
+      lblCatName: "نام حوزه (کلیک برای لیست حوزه‌ها یا نام جدید)",
+      phCatName: "نام حوزه جدید یا کلیک برای انتخاب/حذف...",
       lblCatIcon: "آیکون",
       lblCatColor: "رنگ",
       btnAddCat: "+ افزودن حوزه",
-      btnUpdateCat: "✓ ذخیره ویرایش حوزه",
+      btnUpdateCat: "✓ ذخیره ویرایش",
       btnCancel: "انصراف",
       errCatName: "لطفاً نام حوزه را وارد کنید.",
       errCatDup: "این نام حوزه قبلاً ثبت شده است.",
@@ -1432,14 +1535,12 @@
       noLogs: "No activities logged for this period.",
       minUnit: "min",
       hrUnit: "hrs",
-      catMgrTitle: "Manage Categories (Add, Edit & Delete)",
-      catMgrSub: "Changes apply immediately to the activity form, summary table, and charts",
-      lblCatName: "Category Name",
-      phCatName: "e.g., Study or Exercise",
+      lblCatName: "Category Name (Click for list/delete or type new)",
+      phCatName: "New category name or click for list...",
       lblCatIcon: "Icon",
       lblCatColor: "Color",
       btnAddCat: "+ Add Category",
-      btnUpdateCat: "✓ Save Category Edit",
+      btnUpdateCat: "✓ Save Edit",
       btnCancel: "Cancel",
       errCatName: "Please enter a category name.",
       errCatDup: "This category name already exists.",
@@ -1509,27 +1610,104 @@
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
   }
 
-  function renderIconPalette() {
-    const palette = document.getElementById("icon-palette");
-    if (!palette) return;
+  /* --- منوی کشویی آیکون‌ها --- */
+  function buildIconDropdownContent() {
+    const panel = document.getElementById("icon-dropdown-panel");
+    if (!panel) return;
     const activeIcon = (document.getElementById("cat-input-icon")?.value || "").trim();
-    palette.innerHTML = ICON_PRESETS.map(ic => `
-      <button type="button" class="icon-preset-btn ${ic === activeIcon ? "selected" : ""}" onclick="selectPresetIcon('${escapeHtml(ic)}')" title="${escapeHtml(ic)}">${escapeHtml(ic)}</button>
-    `).join("");
+    panel.innerHTML = `<div class="icon-grid-list">${
+      ICON_PRESETS.map(ic => `
+        <button type="button" class="icon-grid-btn ${ic === activeIcon ? "selected" : ""}" onclick="selectIconFromDropdown('${escapeHtml(ic)}')">${escapeHtml(ic)}</button>
+      `).join("")
+    }</div>`;
   }
 
-  function selectPresetIcon(ic) {
+  function toggleIconDropdown(e) {
+    if (e) e.stopPropagation();
+    const panel = document.getElementById("icon-dropdown-panel");
+    const catPanel = document.getElementById("cat-dropdown-panel");
+    if (!panel) return;
+    catPanel?.classList.add("hidden");
+    const willOpen = panel.classList.contains("hidden");
+    if (willOpen) {
+      buildIconDropdownContent();
+      panel.classList.remove("hidden");
+    } else {
+      panel.classList.add("hidden");
+    }
+  }
+
+  function selectIconFromDropdown(ic) {
     const inp = document.getElementById("cat-input-icon");
     if (inp) inp.value = ic;
-    syncIconPaletteSelection();
+    syncIconGridSelection();
+    document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
   }
 
-  function syncIconPaletteSelection() {
+  function syncIconGridSelection() {
     const activeIcon = (document.getElementById("cat-input-icon")?.value || "").trim();
-    document.querySelectorAll("#icon-palette .icon-preset-btn").forEach(btn => {
+    document.querySelectorAll("#icon-dropdown-panel .icon-grid-btn").forEach(btn => {
       btn.classList.toggle("selected", btn.textContent.trim() === activeIcon);
     });
   }
+
+  /* --- منوی کشویی حوزه‌های قبلی در فیلد نام حوزه --- */
+  function openCategoryDropdown() {
+    document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
+    renderCategoryDropdown();
+    document.getElementById("cat-dropdown-panel")?.classList.remove("hidden");
+  }
+
+  function renderCategoryDropdown() {
+    const panel = document.getElementById("cat-dropdown-panel");
+    if (!panel) return;
+    const query = (document.getElementById("cat-input-name")?.value || "").trim().toLowerCase();
+
+    const matches = userCategories
+      .map((cat, idx) => ({ cat, idx, label: getCategoryLabel(cat.name) }))
+      .filter(({ label, cat }) =>
+        !query ||
+        label.toLowerCase().includes(query) ||
+        String(cat.name || "").toLowerCase().includes(query)
+      );
+
+    if (!matches.length) {
+      panel.innerHTML = `<div class="subtitle" style="padding:6px 8px;">${
+        currentLang === "en" ? "No matching category — press Enter or Add to create new." : "حوزه مشابهی نیست — با افزودن یا Enter بسازید."
+      }</div>`;
+      return;
+    }
+
+    panel.innerHTML = matches.map(({ cat, idx, label }) => `
+      <div class="existing-cat-row" onclick="selectCategoryFromDropdown(${idx})">
+        <div class="existing-cat-main">
+          <span class="cat-icon">${escapeHtml(cat.icon)}</span>
+          <span class="dot" style="background:${cat.color};"></span>
+          <span>${escapeHtml(label)}</span>
+        </div>
+        <div style="display:flex; gap:5px;" onclick="event.stopPropagation()">
+          <button type="button" class="outline sm" onclick="selectCategoryFromDropdown(${idx})">${t("btnEdit")}</button>
+          <button type="button" class="danger" onclick="deleteCategory(${idx})">${t("btnDel")}</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function selectCategoryFromDropdown(idx) {
+    startEditCategory(idx);
+    document.getElementById("cat-dropdown-panel")?.classList.add("hidden");
+  }
+
+  document.addEventListener("click", e => {
+    const iconAnchor = document.getElementById("icon-dropdown-anchor");
+    if (iconAnchor && !iconAnchor.contains(e.target)) {
+      document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
+    }
+    const catAnchor = document.getElementById("cat-name-dropdown-anchor");
+    if (catAnchor && !catAnchor.contains(e.target)) {
+      document.getElementById("cat-dropdown-panel")?.classList.add("hidden");
+    }
+  });
 
   function populateJalaliPickerOptions(selectedJ) {
     const ySel = document.getElementById("j-year");
@@ -1725,8 +1903,6 @@
     setText("th-cat", "thCat");
     setText("th-act", "thAct");
     setText("th-del", "thDel");
-    setText("cat-mgr-title", "catMgrTitle");
-    setText("cat-mgr-sub", "catMgrSub");
     setText("lbl-new-cat-name", "lblCatName");
     setPh("cat-input-name", "phCatName");
     setText("lbl-new-cat-icon", "lblCatIcon");
@@ -1772,7 +1948,6 @@
 
     buildNumberedSlots("grat-slots", 10, "phGratSlot");
     buildNumberedSlots("wins-slots", 5, "phWinSlot");
-    renderIconPalette();
     const activeDate = document.getElementById("main-date")?.value || getTodayStr();
     syncCalendarUI(activeDate);
 
@@ -1781,7 +1956,7 @@
       syncSlotsWithSelectedDate();
       renderTodoList();
       renderCategorySelect();
-      renderCategoriesManager();
+      renderCategoryDropdown();
       renderLogsTable();
       renderGratitudeList();
       renderWinsList();
@@ -2208,19 +2383,6 @@
     }
   }
 
-  function renderCategoriesManager() {
-    const box = document.getElementById("categories-manager-list");
-    box.innerHTML = userCategories.map((c, idx) => `
-      <div class="cat-chip">
-        <span class="cat-icon">${escapeHtml(c.icon)}</span>
-        <span class="dot" style="background:${c.color};"></span>
-        <span>${escapeHtml(getCategoryLabel(c.name))}</span>
-        <button type="button" class="outline sm" onclick="startEditCategory(${idx})">${t("btnEdit")}</button>
-        <button type="button" class="danger" onclick="deleteCategory(${idx})">${t("btnDel")}</button>
-      </div>
-    `).join("");
-  }
-
   function saveCategory() {
     const nameInput = document.getElementById("cat-input-name");
     const iconInput = document.getElementById("cat-input-icon");
@@ -2262,7 +2424,7 @@
     saveCategoriesLocal();
     cancelCategoryEdit();
     renderCategorySelect();
-    renderCategoriesManager();
+    renderCategoryDropdown();
     renderLogsTable();
     renderSummaryAndCharts();
   }
@@ -2275,7 +2437,7 @@
     document.getElementById("cat-input-color").value = cat.color;
     document.getElementById("btn-save-cat").textContent = t("btnUpdateCat");
     document.getElementById("btn-cancel-cat").classList.remove("hidden");
-    syncIconPaletteSelection();
+    syncIconGridSelection();
   }
 
   function cancelCategoryEdit() {
@@ -2286,7 +2448,7 @@
     document.getElementById("btn-save-cat").textContent = t("btnAddCat");
     document.getElementById("btn-cancel-cat").classList.add("hidden");
     document.getElementById("cat-error").textContent = "";
-    syncIconPaletteSelection();
+    syncIconGridSelection();
   }
 
   function deleteCategory(idx) {
@@ -2295,7 +2457,7 @@
     if (editingCatIndex === idx) cancelCategoryEdit();
     saveCategoriesLocal();
     renderCategorySelect();
-    renderCategoriesManager();
+    renderCategoryDropdown();
     renderSummaryAndCharts();
   }
 
