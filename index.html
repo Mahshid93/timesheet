@@ -14,29 +14,21 @@
     :root {
       --primary: #6366f1;
       --primary-hover: #4f46e5;
-      --accent-purple: #a855f7;
-      --accent-fuchsia: #e879f9;
       --emerald: #34d399;
-      --emerald-bg: rgba(16, 185, 129, 0.14);
       --bg: #0a051e;
       --bg-grad:
         radial-gradient(circle at 85% 5%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 12% 20%, rgba(168, 85, 247, 0.16) 0%, transparent 42%),
         linear-gradient(180deg, #0d0726 0%, #0a051e 55%, #060314 100%);
-      --card: rgba(18, 12, 42, 0.82);
       --soft-box: rgba(27, 19, 61, 0.78);
       --mid-box: rgba(42, 32, 88, 0.86);
       --mid-box-soft: rgba(51, 40, 104, 0.85);
       --mid-box-input: rgba(62, 50, 122, 0.92);
       --mid-box-border: rgba(167, 139, 250, 0.28);
       --text: #f8fafc;
-      --muted: #a5b4fc;
+      --muted: #cbd5e1;
       --border: rgba(255, 255, 255, 0.11);
       --border-strong: rgba(129, 140, 248, 0.45);
-      --success: #10b981;
-      --success-hover: #059669;
-      --danger: #ef4444;
-      --danger-hover: #dc2626;
       --font-ui: 'Vazirmatn', Tahoma, sans-serif;
       --font-num: 'JetBrains Mono', 'Vazirmatn', monospace;
     }
@@ -52,10 +44,9 @@
       min-height: 100vh;
       background: var(--bg-grad);
       color: var(--text);
-      padding: 18px 14px 36px;
+      padding: 18px 14px 40px;
       font-size: 16px;
       line-height: 1.8;
-      letter-spacing: -0.01em;
       overflow-x: hidden;
     }
 
@@ -64,7 +55,6 @@
       margin: 0 auto;
     }
 
-    /* بنر تیتر گرادیانی الهام‌گرفته از تم جدید */
     .hero-banner {
       text-align: center;
       margin-bottom: 18px;
@@ -100,7 +90,6 @@
       backdrop-filter: blur(10px);
     }
 
-    /* هدر شیشه‌ای حرفه‌ای */
     .app-header {
       position: relative;
       z-index: 10;
@@ -130,7 +119,6 @@
       font-size: 17px;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.3;
     }
 
     .user-chip {
@@ -149,7 +137,6 @@
     .user-chip strong {
       color: #c4b5fd;
       font-family: var(--font-num);
-      font-weight: 700;
     }
 
     .header-actions {
@@ -166,7 +153,6 @@
       font-size: 12.5px;
       font-weight: 700;
       border-radius: 12px;
-      gap: 6px;
       width: auto;
     }
 
@@ -176,36 +162,16 @@
       border: 1px solid rgba(52, 211, 153, 0.35);
     }
 
-    .header-btn-excel:hover {
-      background: rgba(16, 185, 129, 0.28);
-    }
-
     .header-btn-ghost {
       background: rgba(255, 255, 255, 0.05);
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .header-btn-ghost:hover {
-      background: rgba(99, 102, 241, 0.2);
-      border-color: var(--border-strong);
-    }
-
     .header-btn-logout {
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
       border: 1px solid rgba(248, 113, 113, 0.32);
-    }
-
-    .header-btn-logout:hover {
-      background: rgba(239, 68, 68, 0.26);
-      color: #fecaca;
-    }
-
-    .icon-svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
     }
 
     .card {
@@ -220,36 +186,13 @@
       backdrop-filter: blur(16px);
     }
 
-    .card.dropdown-active {
-      z-index: 1200;
-    }
-
-    h2 {
-      margin: 0 0 6px 0;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    h3 {
-      margin: 0 0 8px 0;
-      font-size: 18.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    h4 {
-      margin: 0 0 10px 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
+    h2 { margin: 0 0 6px 0; font-size: 22px; font-weight: 800; }
+    h3 { margin: 0 0 8px 0; font-size: 18px; font-weight: 800; }
+    h4 { margin: 0 0 10px 0; font-size: 16px; font-weight: 700; }
 
     .subtitle {
       font-size: 13.5px;
-      font-weight: 500;
-      color: #cbd5e1;
+      color: var(--muted);
       opacity: 0.85;
       margin: 0;
     }
@@ -262,7 +205,6 @@
     }
 
     .nav-tab {
-      position: relative;
       flex: 1 1 185px;
       background: rgba(255, 255, 255, 0.04);
       color: #e2e8f0;
@@ -271,12 +213,6 @@
       border-radius: 18px;
       font-size: 14px;
       font-weight: 800;
-      backdrop-filter: blur(12px);
-    }
-
-    .nav-tab:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: var(--border-strong);
     }
 
     .nav-tab.active {
@@ -297,14 +233,9 @@
       border-radius: 20px;
       background: rgba(20, 14, 48, 0.85);
       border: 1px solid rgba(167, 139, 250, 0.25);
-      backdrop-filter: blur(14px);
     }
 
-    .indicator-current {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .indicator-current { display: flex; align-items: center; gap: 12px; }
 
     .indicator-badge {
       display: inline-flex;
@@ -315,32 +246,16 @@
       padding: 0 10px;
       border-radius: 12px;
       background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-      color: #ffffff;
+      color: #fff;
       font-family: var(--font-num);
       font-size: 13px;
       font-weight: 800;
     }
 
-    .indicator-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
+    .indicator-title { margin: 0; font-size: 15px; font-weight: 800; }
+    .indicator-desc { margin: 2px 0 0 0; font-size: 12.5px; color: var(--muted); opacity: 0.8; }
 
-    .indicator-desc {
-      margin: 2px 0 0 0;
-      font-size: 12.5px;
-      color: #cbd5e1;
-      opacity: 0.8;
-    }
-
-    .stepper-track {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .stepper-track { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .step-pill {
       display: inline-flex;
@@ -351,7 +266,7 @@
       font-size: 12.5px;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
+      color: var(--muted);
       border: 1px solid rgba(255, 255, 255, 0.1);
       cursor: pointer;
     }
@@ -362,12 +277,7 @@
       border-color: rgba(52, 211, 153, 0.5);
     }
 
-    .step-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .step-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
     .date-strip {
       display: flex;
@@ -382,35 +292,10 @@
       margin-bottom: 22px;
     }
 
-    .date-controls {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .date-controls { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+    .jalali-picker-row { display: flex; align-items: center; gap: 6px; width: 250px; }
 
-    .jalali-picker-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 245px;
-    }
-
-    .jalali-picker-row select {
-      min-height: 48px;
-      padding: 8px 6px;
-      font-size: 13.5px;
-      font-family: var(--font-num);
-      font-weight: 700;
-    }
-
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 14px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
 
     input, select, textarea {
       width: 100%;
@@ -421,8 +306,16 @@
       font-weight: 500;
       background: rgba(9, 5, 26, 0.85);
       color: var(--text);
-      min-height: 48px;
+      min-height: 46px;
       color-scheme: dark;
+    }
+
+    textarea { min-height: 95px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
     }
 
     button {
@@ -430,8 +323,8 @@
       color: #fff;
       border: 1px solid rgba(196, 181, 253, 0.28);
       border-radius: 14px;
-      padding: 12px 18px;
-      min-height: 48px;
+      padding: 11px 18px;
+      min-height: 46px;
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
@@ -464,66 +357,213 @@
       font-weight: 700;
     }
 
-    button.outline:hover {
-      background: rgba(99, 102, 241, 0.2);
-      border-color: var(--border-strong);
+    button.outline.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      color: #fff;
     }
+
+    button.danger {
+      background: rgba(220, 38, 38, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      width: auto;
+      min-height: 34px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .todo-add-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .todo-add-row input { flex: 1 1 240px; }
+
+    .todo-list { list-style: none; padding: 0; margin: 16px 0 0 0; display: flex; flex-direction: column; gap: 10px; }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--mid-box);
+      border: 1px solid var(--mid-box-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .todo-check-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      cursor: pointer;
+      flex: 1;
+      font-weight: 600;
+    }
+
+    .todo-tick-box {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      min-height: 22px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    .todo-done-text { text-decoration: line-through; opacity: 0.65; }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .helper-bar {
+      background: var(--soft-box);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .timer-display {
+      font-family: var(--font-num);
+      font-size: 20px;
+      font-weight: 800;
+      color: #a5b4fc;
+      direction: ltr;
+      background: rgba(9, 5, 26, 0.9);
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .chart-box { position: relative; height: 300px; width: 100%; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 11px 8px; text-align: center; }
+    th { background: var(--soft-box); font-weight: 800; }
+    td.num-mono { font-family: var(--font-num); font-size: 13px; color: #c4b5fd; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .numbered-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 14px;
+      margin-top: 12px;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--mid-box-soft);
+      border: 1px solid var(--mid-box-border);
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+
+    .slot-num { font-family: var(--font-num); font-weight: 800; color: #c4b5fd; min-width: 24px; text-align: center; }
+    .slot-row input { min-height: 40px; padding: 8px 12px; background: var(--mid-box-input); }
+
+    .gratitude-item {
+      background: var(--mid-box);
+      border: 1px solid var(--mid-box-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .gratitude-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .numbered-list { margin: 6px 0 0 0; padding-inline-start: 20px; }
+    .numbered-list li { margin-bottom: 4px; }
 
     .hidden { display: none !important; }
     .error { color: #f87171; font-size: 14px; font-weight: 700; margin-top: 10px; }
     .notice { color: #34d399; font-size: 14px; font-weight: 700; margin-top: 8px; }
+
+    @media print {
+      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .card, .todo-item, .gratitude-item { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+      th, td { color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+    }
   </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- تیتر گرادیانی الهام‌گرفته از طراحی جدید -->
   <div class="hero-banner no-print">
     <h1 class="hero-title">دفترچه <span class="hero-gradient-word">فراوانی و زمان</span></h1>
-    <div class="hero-pill">روز پربرکتی داشته باشی همسفر</div>
+    <div class="hero-pill" id="hero-pill-text">روز پربرکتی داشته باشی همسفر</div>
   </div>
 
   <!-- صفحه ورود -->
-  <div id="login-view" class="card" style="max-width: 440px; margin: 36px auto;">
+  <div id="login-view" class="card" style="max-width: 440px; margin: 24px auto;">
     <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-      <button type="button" class="outline" onclick="toggleLanguage()" id="lang-btn-login" style="min-height:34px; padding:5px 10px; font-size:12.5px;">🌐 English</button>
+      <button type="button" class="outline" onclick="toggleLanguage()" id="lang-btn-login">🌐 English</button>
     </div>
-
-    <div style="text-align:center; margin-bottom:22px;">
+    <div style="text-align:center; margin-bottom:20px;">
       <h2 id="login-title">ورود به دفترچه زمان</h2>
-      <p class="subtitle" id="login-subtitle">نام کاربری و رمز عبور خود را وارد کنید</p>
+      <p class="subtitle" id="login-subtitle">نام کاربری و رمز عبور خود را وارد کنید (پیش‌فرض: demo / 1234)</p>
     </div>
-
     <div style="margin-bottom:14px;">
       <label id="lbl-username">نام کاربری</label>
-      <input type="text" id="username" dir="ltr" autocomplete="off" />
+      <input type="text" id="username" value="demo" dir="ltr" />
     </div>
-
     <div style="margin-bottom:20px;">
       <label id="lbl-password">رمز عبور</label>
-      <input type="password" id="password" placeholder="••••••••" dir="ltr" autocomplete="new-password" onkeydown="if(event.key==='Enter') login()" />
+      <input type="password" id="password" value="1234" dir="ltr" onkeydown="if(event.key==='Enter') login()" />
     </div>
-
     <button id="login-btn" onclick="login()" style="width:100%;">ورود به صفحه اصلی</button>
     <div id="login-error" class="error"></div>
   </div>
 
-  <!-- صفحه اصلی پس از ورود -->
+  <!-- صفحه اصلی -->
   <div id="app-view" class="hidden">
     <header class="app-header">
       <div class="header-brand">
         <span class="header-title" id="app-title">دفترچه ثبت و تحلیل زمان</span>
         <span class="user-chip">
-          <span id="user-label-prefix">نام کاربری:</span>
+          <span id="user-label-prefix">کاربر:</span>
           <strong id="user-name-value"></strong>
         </span>
       </div>
-
       <div class="header-actions no-print">
         <button type="button" class="header-btn header-btn-ghost" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
-        <button type="button" class="header-btn header-btn-excel" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 دانلود فایل اکسل</button>
-        <button type="button" class="header-btn header-btn-ghost" onclick="exportCSV('all')" id="btn-export-all">📊 دانلود همه داده‌ها</button>
-        <button type="button" class="header-btn header-btn-ghost" onclick="printReportSafe()" id="btn-print">🖨️ چاپ گزارش</button>
+        <button type="button" class="header-btn header-btn-excel" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 خروجی CSV</button>
+        <button type="button" class="header-btn header-btn-ghost" onclick="window.print()" id="btn-print">🖨️ چاپ</button>
         <button type="button" class="header-btn header-btn-logout" onclick="logout()" id="btn-logout">خروج</button>
       </div>
     </header>
@@ -535,36 +575,28 @@
       <button type="button" class="nav-tab" data-page="analytics" onclick="switchPage('analytics')" id="nav-analytics">📈 ۴. جداول و نمودارها</button>
     </div>
 
-    <div class="page-indicator no-print" id="page-indicator">
+    <div class="page-indicator no-print">
       <div class="indicator-current">
         <span class="indicator-badge" id="indicator-step-badge">1 / 4</span>
         <div>
           <p class="indicator-title" id="indicator-title">صفحه ۱: کارهای امروز</p>
-          <p class="indicator-desc" id="indicator-desc">ثبت و تیک زدن کارهای روزانه در لیست انجام‌دادنی‌ها</p>
+          <p class="indicator-desc" id="indicator-desc">ثبت و تیک زدن کارهای روزانه</p>
         </div>
       </div>
-
-      <div class="stepper-track" id="stepper-track">
-        <button type="button" class="step-pill active" data-step="todo" onclick="switchPage('todo')" id="step-pill-todo">
-          <span class="step-dot"></span><span>۱. کارهای امروز</span>
-        </button>
-        <button type="button" class="step-pill" data-step="daily" onclick="switchPage('daily')" id="step-pill-daily">
-          <span class="step-dot"></span><span>۲. ثبت زمان</span>
-        </button>
-        <button type="button" class="step-pill" data-step="gratitude" onclick="switchPage('gratitude')" id="step-pill-gratitude">
-          <span class="step-dot"></span><span>۳. شکرگزاری و افتخارات</span>
-        </button>
-        <button type="button" class="step-pill" data-step="analytics" onclick="switchPage('analytics')" id="step-pill-analytics">
-          <span class="step-dot"></span><span>۴. جداول و نمودارها</span>
-        </button>
+      <div class="stepper-track">
+        <button type="button" class="step-pill active" data-step="todo" onclick="switchPage('todo')"><span class="step-dot"></span><span>۱</span></button>
+        <button type="button" class="step-pill" data-step="daily" onclick="switchPage('daily')"><span class="step-dot"></span><span>۲</span></button>
+        <button type="button" class="step-pill" data-step="gratitude" onclick="switchPage('gratitude')"><span class="step-dot"></span><span>۳</span></button>
+        <button type="button" class="step-pill" data-step="analytics" onclick="switchPage('analytics')"><span class="step-dot"></span><span>۴</span></button>
       </div>
     </div>
 
+    <!-- نوار تاریخ -->
     <div class="date-strip no-print">
       <div class="date-controls">
         <div>
           <label style="margin-bottom:4px;" id="lbl-main-date">تاریخ</label>
-          <div id="greg-date-wrap" style="width:190px;">
+          <div id="greg-date-wrap" style="width:185px;">
             <input type="date" id="main-date" onchange="onGregDateChange()" />
           </div>
           <div id="jalali-date-wrap" class="jalali-picker-row hidden">
@@ -577,13 +609,682 @@
         <button type="button" class="outline" onclick="setTodayDate()" id="btn-today">امروز</button>
       </div>
       <div>
-        <h3 style="margin:0;" id="date-strip-title">انتخاب تاریخ گزارش و کارها</h3>
-        <p class="subtitle" id="date-strip-sub">تاریخ را به صورت شمسی یا میلادی انتخاب کنید تا همه بخش‌ها بر اساس آن نمایش داده شوند</p>
+        <h3 style="margin:0;" id="date-display-label">تاریخ فعال</h3>
+        <p class="subtitle">همه بخش‌ها با این تاریخ همگام می‌شوند</p>
       </div>
     </div>
 
-    <!-- ادامه صفحات و اسکریپت در صورت ارسال بقیه کد یا درخواست تکمیل JS اضافه می‌شود -->
+    <!-- صفحه ۱: کارهای امروز -->
+    <section id="page-todo" class="card">
+      <h2>کارهای امروز</h2>
+      <p class="subtitle">کارهای مهم روز را اضافه کنید و پس از انجام تیک بزنید</p>
+      <div class="todo-add-row no-print">
+        <input type="text" id="todo-input" placeholder="عنوان کار جدید..." onkeydown="if(event.key==='Enter') addTodo()" />
+        <button type="button" class="success" onclick="addTodo()">+ افزودن کار</button>
+      </div>
+      <ul id="todo-list" class="todo-list"></ul>
+    </section>
+
+    <!-- صفحه ۲: ثبت زمان -->
+    <section id="page-daily" class="card hidden">
+      <h2>ثبت زمان و دسته‌بندی</h2>
+      <p class="subtitle">فعالیت‌ها را با زمان شروع و پایان یا تایمر زنده ثبت کنید</p>
+
+      <div class="helper-bar no-print">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="timer-display" id="timer-display">00:00:00</span>
+          <button type="button" class="success" onclick="startTimer()">شروع</button>
+          <button type="button" class="outline" onclick="pauseTimer()">مکث</button>
+          <button type="button" class="outline" onclick="resetTimer()">صفر کردن</button>
+        </div>
+        <button type="button" class="outline" onclick="applyTimerToForm()">انتقال به فرم ثبت</button>
+      </div>
+
+      <div class="grid-form">
+        <div>
+          <label>دسته‌بندی</label>
+          <select id="entry-category"></select>
+        </div>
+        <div>
+          <label>عنوان فعالیت</label>
+          <input type="text" id="entry-title" placeholder="مثلاً مطالعه یا کدنویسی" />
+        </div>
+        <div>
+          <label>شروع</label>
+          <input type="time" id="entry-start" value="09:00" />
+        </div>
+        <div>
+          <label>پایان</label>
+          <input type="time" id="entry-end" value="10:30" />
+        </div>
+        <div>
+          <button type="button" style="width:100%;" onclick="addTimeEntry()">ثبت زمان</button>
+        </div>
+      </div>
+      <div id="entry-msg" class="notice"></div>
+
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);" class="no-print">
+        <h4>افزودن دسته‌بندی جدید</h4>
+        <div class="grid-form">
+          <div>
+            <label>نام دسته</label>
+            <input type="text" id="new-cat-name" placeholder="مثلاً ورزش" />
+          </div>
+          <div>
+            <label>آیکون</label>
+            <input type="text" id="new-cat-icon" value="⚡" maxlength="4" />
+          </div>
+          <div>
+            <label>رنگ</label>
+            <input type="color" id="new-cat-color" value="#818cf8" style="padding:4px;" />
+          </div>
+          <div>
+            <button type="button" class="outline" style="width:100%;" onclick="addCategory()">+ افزودن دسته</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <h4>فعالیت‌های ثبت‌شده در این تاریخ</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>دسته</th>
+              <th>عنوان</th>
+              <th>بازه زمانی</th>
+              <th>مدت (دقیقه)</th>
+              <th class="no-print">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="entries-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- صفحه ۳: شکرگزاری و افتخارات -->
+    <section id="page-gratitude" class="card hidden">
+      <h2>شکرگزاری و افتخارات روزانه</h2>
+      <p class="subtitle">نکات قدردانی و موفقیت‌های امروز را بنویسید</p>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card" style="margin-bottom:0;">
+          <h3>شکرگزاری امروز</h3>
+          <div class="numbered-slots" id="gratitude-slots"></div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3>افتخارات و دستاوردها</h3>
+          <div class="numbered-slots" id="wins-slots"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;" class="no-print">
+        <button type="button" class="success" onclick="saveGratitudeAndWins()">ذخیره یادداشت‌های امروز</button>
+        <span id="gratitude-msg" class="notice" style="margin-inline-start:12px;"></span>
+      </div>
+
+      <div style="margin-top:24px;">
+        <h4>سوابق ذخیره‌شده</h4>
+        <div id="gratitude-history"></div>
+      </div>
+    </section>
+
+    <!-- صفحه ۴: جداول و نمودارها -->
+    <section id="page-analytics" class="card hidden">
+      <h2>جداول و نمودارها</h2>
+      <p class="subtitle">تحلیل توزیع زمان بر اساس دسته‌بندی‌ها در تاریخ انتخاب‌شده</p>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card" style="margin-bottom:0;">
+          <h4>نمودار زمانی (دقیقه)</h4>
+          <div class="chart-box">
+            <canvas id="timeChart"></canvas>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h4>خلاصه دسته‌بندی‌ها</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>دسته‌بندی</th>
+                <th>تعداد</th>
+                <th>مجموع دقیقه</th>
+                <th>ساعت</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
   </div>
 </div>
+
+<script>
+  // در صورت نیاز به اتصال Supabase، آدرس و کلید را اینجا قرار دهید:
+  const SUPABASE_URL = "";
+  const SUPABASE_ANON_KEY = "";
+  const sb = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase)
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
+  let currentUser = null;
+  let currentPage = "todo";
+  let isJalali = false;
+  let lang = "fa";
+
+  let timerSec = 0;
+  let timerInterval = null;
+  let chartInstance = null;
+
+  const defaultCategories = [
+    { name: "کار و پروژه", icon: "💼", color: "#6366f1" },
+    { name: "مطالعه و یادگیری", icon: "📚", color: "#a855f7" },
+    { name: "ورزش و سلامت", icon: "🏃", color: "#10b981" },
+    { name: "استراحت و خانواده", icon: "🌿", color: "#ec4899" }
+  ];
+
+  function storageKey(part) {
+    return `time_journal_${currentUser || "guest"}_${part}`;
+  }
+
+  function loadData(part, fallback) {
+    try {
+      const raw = localStorage.getItem(storageKey(part));
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveData(part, val) {
+    localStorage.setItem(storageKey(part), JSON.stringify(val));
+  }
+
+  function todayISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function getActiveDate() {
+    return document.getElementById("main-date").value || todayISO();
+  }
+
+  // تبدیل ساده میلادی به شمسی و برعکس
+  function gregorianToJalali(gy, gm, gd) {
+    const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    let jy = (gy > 1600) ? 979 : 0;
+    gy -= (gy > 1600) ? 1600 : 621;
+    const gy2 = (gm > 2) ? (gy + 1) : gy;
+    let days = (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+    jy += 33 * Math.floor(days / 12053);
+    days %= 12053;
+    jy += 4 * Math.floor(days / 1461);
+    days %= 1461;
+    if (days > 365) {
+      jy += Math.floor((days - 1) / 365);
+      days = (days - 1) % 365;
+    }
+    const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+    const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+    return [jy, jm, jd];
+  }
+
+  function jalaliToGregorian(jy, jm, jd) {
+    jy += 1595;
+    let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+    let gy = 400 * Math.floor(days / 146097);
+    days %= 146097;
+    if (days > 36524) {
+      days--;
+      gy += 100 * Math.floor(days / 36524);
+      days %= 36524;
+      if (days >= 365) days++;
+    }
+    gy += 4 * Math.floor(days / 1461);
+    days %= 1461;
+    if (days > 365) {
+      gy += Math.floor((days - 1) / 365);
+      days = (days - 1) % 365;
+    }
+    let gd = days + 1;
+    const sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let gm = 0;
+    for (gm = 1; gm <= 12 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
+    return [gy, gm, gd];
+  }
+
+  function initJalaliPickers() {
+    const ySel = document.getElementById("j-year");
+    const mSel = document.getElementById("j-month");
+    const dSel = document.getElementById("j-day");
+    ySel.innerHTML = "";
+    mSel.innerHTML = "";
+    dSel.innerHTML = "";
+    for (let y = 1400; y <= 1410; y++) ySel.add(new Option(y, y));
+    for (let m = 1; m <= 12; m++) mSel.add(new Option(m, m));
+    for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
+    syncJalaliFromGreg();
+  }
+
+  function syncJalaliFromGreg() {
+    const [gy, gm, gd] = getActiveDate().split("-").map(Number);
+    const [jy, jm, jd] = gregorianToJalali(gy, gm, gd);
+    document.getElementById("j-year").value = jy;
+    document.getElementById("j-month").value = jm;
+    document.getElementById("j-day").value = jd;
+    document.getElementById("date-display-label").textContent = isJalali
+      ? `تاریخ شمسی: ${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`
+      : `تاریخ میلادی: ${getActiveDate()}`;
+  }
+
+  function onGregDateChange() {
+    syncJalaliFromGreg();
+    refreshCurrentPage();
+  }
+
+  function onJalaliPickerChange() {
+    const jy = Number(document.getElementById("j-year").value);
+    const jm = Number(document.getElementById("j-month").value);
+    const jd = Number(document.getElementById("j-day").value);
+    const [gy, gm, gd] = jalaliToGregorian(jy, jm, jd);
+    document.getElementById("main-date").value = `${gy}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
+    syncJalaliFromGreg();
+    refreshCurrentPage();
+  }
+
+  function toggleCalendarSystem() {
+    isJalali = !isJalali;
+    document.getElementById("greg-date-wrap").classList.toggle("hidden", isJalali);
+    document.getElementById("jalali-date-wrap").classList.toggle("hidden", !isJalali);
+    document.getElementById("btn-cal-system").textContent = isJalali ? "📅 میلادی" : "📅 شمسی";
+    syncJalaliFromGreg();
+  }
+
+  function setTodayDate() {
+    document.getElementById("main-date").value = todayISO();
+    syncJalaliFromGreg();
+    refreshCurrentPage();
+  }
+
+  function toggleLanguage() {
+    lang = (lang === "fa") ? "en" : "fa";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "fa") ? "rtl" : "ltr";
+    const label = (lang === "fa") ? "🌐 English" : "🌐 فارسی";
+    document.getElementById("lang-btn-login").textContent = label;
+    document.getElementById("lang-btn-app").textContent = label;
+  }
+
+  function login() {
+    const u = document.getElementById("username").value.trim();
+    const p = document.getElementById("password").value.trim();
+    if (!u || !p) {
+      document.getElementById("login-error").textContent = "لطفاً نام کاربری و رمز عبور را وارد کنید.";
+      return;
+    }
+    currentUser = u;
+    document.getElementById("login-error").textContent = "";
+    document.getElementById("login-view").classList.add("hidden");
+    document.getElementById("app-view").classList.remove("hidden");
+    document.getElementById("user-name-value").textContent = currentUser;
+    if (!document.getElementById("main-date").value) {
+      document.getElementById("main-date").value = todayISO();
+    }
+    initJalaliPickers();
+    initSlots();
+    refreshCurrentPage();
+  }
+
+  function logout() {
+    currentUser = null;
+    document.getElementById("app-view").classList.add("hidden");
+    document.getElementById("login-view").classList.remove("hidden");
+  }
+
+  const pageMeta = {
+    todo: { badge: "1 / 4", title: "صفحه ۱: کارهای امروز", desc: "ثبت و تیک زدن کارهای روزانه" },
+    daily: { badge: "2 / 4", title: "صفحه ۲: تاریخ و ثبت زمان", desc: "ثبت بازه زمانی فعالیت‌ها و تایمر" },
+    gratitude: { badge: "3 / 4", title: "صفحه ۳: شکرگزاری و افتخارات", desc: "یادداشت نکات قدردانی و موفقیت‌ها" },
+    analytics: { badge: "4 / 4", title: "صفحه ۴: جداول و نمودارها", desc: "بررسی آماری و نمودار زمان" }
+  };
+
+  function switchPage(page) {
+    currentPage = page;
+    ["todo", "daily", "gratitude", "analytics"].forEach(p => {
+      document.getElementById(`page-${p}`).classList.toggle("hidden", p !== page);
+      document.getElementById(`nav-${p}`).classList.toggle("active", p === page);
+    });
+    document.querySelectorAll(".step-pill").forEach(el => {
+      el.classList.toggle("active", el.dataset.step === page);
+    });
+    const m = pageMeta[page];
+    document.getElementById("indicator-step-badge").textContent = m.badge;
+    document.getElementById("indicator-title").textContent = m.title;
+    document.getElementById("indicator-desc").textContent = m.desc;
+    refreshCurrentPage();
+  }
+
+  function refreshCurrentPage() {
+    if (!currentUser) return;
+    if (currentPage === "todo") renderTodos();
+    if (currentPage === "daily") { renderCategories(); renderEntries(); }
+    if (currentPage === "gratitude") { loadGratitudeFormForDate(); renderGratitudeHistory(); }
+    if (currentPage === "analytics") renderAnalytics();
+  }
+
+  // --- کارهای امروز ---
+  function renderTodos() {
+    const date = getActiveDate();
+    const allTodos = loadData("todos", {});
+    const list = allTodos[date] || [];
+    const ul = document.getElementById("todo-list");
+    ul.innerHTML = "";
+    list.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.className = "todo-item";
+      li.innerHTML = `
+        <label class="todo-check-label">
+          <input type="checkbox" class="todo-tick-box" ${item.done ? "checked" : ""} onchange="toggleTodo(${idx})" />
+          <span class="${item.done ? "todo-done-text" : ""}">${escapeHtml(item.text)}</span>
+        </label>
+        <button type="button" class="danger" onclick="deleteTodo(${idx})">حذف</button>
+      `;
+      ul.appendChild(li);
+    });
+  }
+
+  function addTodo() {
+    const inp = document.getElementById("todo-input");
+    const text = inp.value.trim();
+    if (!text) return;
+    const date = getActiveDate();
+    const allTodos = loadData("todos", {});
+    allTodos[date] = allTodos[date] || [];
+    allTodos[date].push({ text, done: false });
+    saveData("todos", allTodos);
+    inp.value = "";
+    renderTodos();
+  }
+
+  function toggleTodo(idx) {
+    const date = getActiveDate();
+    const allTodos = loadData("todos", {});
+    if (allTodos[date] && allTodos[date][idx]) {
+      allTodos[date][idx].done = !allTodos[date][idx].done;
+      saveData("todos", allTodos);
+      renderTodos();
+    }
+  }
+
+  function deleteTodo(idx) {
+    const date = getActiveDate();
+    const allTodos = loadData("todos", {});
+    if (allTodos[date]) {
+      allTodos[date].splice(idx, 1);
+      saveData("todos", allTodos);
+      renderTodos();
+    }
+  }
+
+  // --- تایمر و ثبت زمان ---
+  function formatSec(sec) {
+    const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${h}:${m}:${s}`;
+  }
+
+  function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      timerSec++;
+      document.getElementById("timer-display").textContent = formatSec(timerSec);
+    }, 1000);
+  }
+
+  function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  function resetTimer() {
+    pauseTimer();
+    timerSec = 0;
+    document.getElementById("timer-display").textContent = "00:00:00";
+  }
+
+  function applyTimerToForm() {
+    const mins = Math.max(1, Math.round(timerSec / 60));
+    const startVal = document.getElementById("entry-start").value || "09:00";
+    const [sh, sm] = startVal.split(":").map(Number);
+    const totalEnd = sh * 60 + sm + mins;
+    const eh = String(Math.floor(totalEnd / 60) % 24).padStart(2, "0");
+    const em = String(totalEnd % 60).padStart(2, "0");
+    document.getElementById("entry-end").value = `${eh}:${em}`;
+  }
+
+  function getCategories() {
+    return loadData("categories", defaultCategories);
+  }
+
+  function renderCategories() {
+    const cats = getCategories();
+    const sel = document.getElementById("entry-category");
+    sel.innerHTML = "";
+    cats.forEach(c => {
+      sel.add(new Option(`${c.icon} ${c.name}`, c.name));
+    });
+  }
+
+  function addCategory() {
+    const name = document.getElementById("new-cat-name").value.trim();
+    const icon = document.getElementById("new-cat-icon").value.trim() || "✨";
+    const color = document.getElementById("new-cat-color").value || "#818cf8";
+    if (!name) return;
+    const cats = getCategories();
+    if (!cats.some(c => c.name === name)) {
+      cats.push({ name, icon, color });
+      saveData("categories", cats);
+    }
+    document.getElementById("new-cat-name").value = "";
+    renderCategories();
+  }
+
+  function calcMinutes(start, end) {
+    const [sh, sm] = start.split(":").map(Number);
+    const [eh, em] = end.split(":").map(Number);
+    let diff = (eh * 60 + em) - (sh * 60 + sm);
+    if (diff <= 0) diff += 24 * 60;
+    return diff;
+  }
+
+  function addTimeEntry() {
+    const category = document.getElementById("entry-category").value;
+    const title = document.getElementById("entry-title").value.trim() || category;
+    const start = document.getElementById("entry-start").value;
+    const end = document.getElementById("entry-end").value;
+    if (!start || !end) return;
+
+    const minutes = calcMinutes(start, end);
+    const date = getActiveDate();
+    const entries = loadData("entries", {});
+    entries[date] = entries[date] || [];
+    entries[date].push({ id: Date.now(), category, title, start, end, minutes });
+    saveData("entries", entries);
+
+    document.getElementById("entry-title").value = "";
+    document.getElementById("entry-msg").textContent = `ثبت شد (${minutes} دقیقه).`;
+    renderEntries();
+  }
+
+  function deleteEntry(id) {
+    const date = getActiveDate();
+    const entries = loadData("entries", {});
+    entries[date] = (entries[date] || []).filter(e => e.id !== id);
+    saveData("entries", entries);
+    renderEntries();
+  }
+
+  function renderEntries() {
+    const date = getActiveDate();
+    const entries = (loadData("entries", {})[date]) || [];
+    const cats = getCategories();
+    const tbody = document.getElementById("entries-tbody");
+    tbody.innerHTML = "";
+    entries.forEach(e => {
+      const catObj = cats.find(c => c.name === e.category) || { icon: "📌", color: "#818cf8" };
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="badge" style="background:${catObj.color}22; color:${catObj.color};">${catObj.icon} ${escapeHtml(e.category)}</span></td>
+        <td>${escapeHtml(e.title)}</td>
+        <td class="num-mono">${e.start} - ${e.end}</td>
+        <td class="num-mono">${e.minutes}</td>
+        <td class="no-print"><button type="button" class="danger" onclick="deleteEntry(${e.id})">حذف</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // --- شکرگزاری و افتخارات ---
+  function initSlots() {
+    const gWrap = document.getElementById("gratitude-slots");
+    const wWrap = document.getElementById("wins-slots");
+    gWrap.innerHTML = "";
+    wWrap.innerHTML = "";
+    for (let i = 1; i <= 5; i++) {
+      gWrap.innerHTML += `
+        <div class="slot-row">
+          <span class="slot-num">${i}</span>
+          <input type="text" id="g-slot-${i}" placeholder="مورد شکرگزاری ${i}..." />
+        </div>`;
+      wWrap.innerHTML += `
+        <div class="slot-row">
+          <span class="slot-num">${i}</span>
+          <input type="text" id="w-slot-${i}" placeholder="موفقیت یا افتخار ${i}..." />
+        </div>`;
+    }
+  }
+
+  function loadGratitudeFormForDate() {
+    const date = getActiveDate();
+    const data = (loadData("gratitude", {})[date]) || { gratitude: [], wins: [] };
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById(`g-slot-${i}`).value = data.gratitude[i - 1] || "";
+      document.getElementById(`w-slot-${i}`).value = data.wins[i - 1] || "";
+    }
+  }
+
+  function saveGratitudeAndWins() {
+    const date = getActiveDate();
+    const gratitude = [];
+    const wins = [];
+    for (let i = 1; i <= 5; i++) {
+      const gv = document.getElementById(`g-slot-${i}`).value.trim();
+      const wv = document.getElementById(`w-slot-${i}`).value.trim();
+      if (gv) gratitude.push(gv);
+      if (wv) wins.push(wv);
+    }
+    const all = loadData("gratitude", {});
+    all[date] = { gratitude, wins };
+    saveData("gratitude", all);
+    document.getElementById("gratitude-msg").textContent = "ذخیره شد.";
+    renderGratitudeHistory();
+  }
+
+  function renderGratitudeHistory() {
+    const all = loadData("gratitude", {});
+    const wrap = document.getElementById("gratitude-history");
+    const dates = Object.keys(all).sort().reverse();
+    wrap.innerHTML = "";
+    dates.forEach(d => {
+      const item = all[d];
+      if (!item.gratitude.length && !item.wins.length) return;
+      const div = document.createElement("div");
+      div.className = "gratitude-item";
+      div.innerHTML = `
+        <div class="gratitude-meta"><strong>${d}</strong></div>
+        ${item.gratitude.length ? `<div><strong>شکرگزاری:</strong><ol class="numbered-list">${item.gratitude.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol></div>` : ""}
+        ${item.wins.length ? `<div style="margin-top:8px;"><strong>افتخارات:</strong><ol class="numbered-list">${item.wins.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol></div>` : ""}
+      `;
+      wrap.appendChild(div);
+    });
+  }
+
+  // --- جداول و نمودارها ---
+  function renderAnalytics() {
+    const date = getActiveDate();
+    const entries = (loadData("entries", {})[date]) || [];
+    const cats = getCategories();
+
+    const summary = {};
+    entries.forEach(e => {
+      if (!summary[e.category]) summary[e.category] = { count: 0, mins: 0 };
+      summary[e.category].count++;
+      summary[e.category].mins += e.minutes;
+    });
+
+    const tbody = document.getElementById("analytics-tbody");
+    tbody.innerHTML = "";
+    const labels = [];
+    const values = [];
+    const colors = [];
+
+    Object.entries(summary).forEach(([catName, info]) => {
+      const catObj = cats.find(c => c.name === catName) || { icon: "📌", color: "#818cf8" };
+      labels.push(catName);
+      values.push(info.mins);
+      colors.push(catObj.color);
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${catObj.icon} ${escapeHtml(catName)}</td>
+        <td class="num-mono">${info.count}</td>
+        <td class="num-mono">${info.mins}</td>
+        <td class="num-mono">${(info.mins / 60).toFixed(1)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const ctx = document.getElementById("timeChart").getContext("2d");
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(ctx, {
+      type: "doughnut",
+      data: {
+        labels,
+        datasets: [{ data: values, backgroundColor: colors, borderWidth: 1 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: "#f8fafc" } } }
+      }
+    });
+  }
+
+  function exportCSV() {
+    const date = getActiveDate();
+    const entries = (loadData("entries", {})[date]) || [];
+    let csv = "\uFEFFDate,Category,Title,Start,End,Minutes\n";
+    entries.forEach(e => {
+      csv += `${date},"${e.category}","${e.title}",${e.start},${e.end},${e.minutes}\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `time-journal-${date}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+</script>
 </body>
 </html>
