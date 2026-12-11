@@ -115,12 +115,12 @@
     }
 
     .nav-tab {
-      flex: 1 1 200px;
+      flex: 1 1 185px;
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       min-height: 52px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       box-shadow: 0 8px 20px rgba(2, 6, 23, 0.3);
     }
@@ -309,6 +309,63 @@
       font-size: 13px;
       border-radius: 10px;
       width: auto;
+    }
+
+    .todo-add-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .todo-add-row input {
+      flex: 1 1 240px;
+    }
+
+    .todo-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--soft-box);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .todo-check-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      cursor: pointer;
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .todo-check-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      accent-color: #10b981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .todo-done-text {
+      text-decoration: line-through;
+      color: var(--muted);
     }
 
     .grid-form {
@@ -569,7 +626,8 @@
         color: #0f172a !important;
         border: 1px solid #64748b !important;
       }
-      .gratitude-item {
+      .gratitude-item,
+      .todo-item {
         background: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
@@ -578,6 +636,9 @@
         margin-bottom: 8px !important;
         break-inside: avoid;
         page-break-inside: avoid;
+      }
+      .todo-check-label {
+        color: #0f172a !important;
       }
       .gratitude-meta {
         color: #334155 !important;
@@ -681,16 +742,19 @@
       </div>
     </div>
 
-    <!-- منوی ۳ صفحه پس از ورود -->
+    <!-- منوی ۴ صفحه پس از ورود (اول از همه: کارهای امروز) -->
     <div class="nav-tabs no-print">
-      <button type="button" class="nav-tab active" data-page="daily" onclick="switchPage('daily')" id="nav-daily">
-        🗓️ ۱. تاریخ و کارهای روزانه
+      <button type="button" class="nav-tab active" data-page="todo" onclick="switchPage('todo')" id="nav-todo">
+        ✓ ۱. کارهای امروز
+      </button>
+      <button type="button" class="nav-tab" data-page="daily" onclick="switchPage('daily')" id="nav-daily">
+        🗓️ ۲. تاریخ و ثبت زمان
       </button>
       <button type="button" class="nav-tab" data-page="gratitude" onclick="switchPage('gratitude')" id="nav-gratitude">
-        🙏 ۲. شکرگزاری و افتخارات
+        🙏 ۳. شکرگزاری و افتخارات
       </button>
       <button type="button" class="nav-tab" data-page="analytics" onclick="switchPage('analytics')" id="nav-analytics">
-        📈 ۳. جداول و نمودارها
+        📈 ۴. جداول و نمودارها
       </button>
     </div>
 
@@ -706,16 +770,34 @@
         <button class="outline" onclick="setTodayDate()" style="margin-top:22px;" id="btn-today">امروز</button>
       </div>
       <div>
-        <h3 style="margin:0;" id="date-strip-title">انتخاب تاریخ گزارش و ثبت کار</h3>
-        <p class="subtitle" id="date-strip-sub">تاریخ را انتخاب کنید تا کارها، شکرگزاری و افتخارات، جدول و نمودارها بر اساس آن نمایش داده شوند</p>
+        <h3 style="margin:0;" id="date-strip-title">انتخاب تاریخ گزارش و کارها</h3>
+        <p class="subtitle" id="date-strip-sub">تاریخ را انتخاب کنید تا کارهای امروز، ثبت زمان، شکرگزاری و افتخارات، جدول و نمودارها بر اساس آن نمایش داده شوند</p>
       </div>
     </div>
 
-    <!-- ==================== صفحه ۱: تاریخ و کارهای روزانه ==================== -->
-    <div id="page-daily">
+    <!-- ==================== صفحه ۰/۱: کارهای امروز (لیست تیک‌خور) ==================== -->
+    <div id="page-todo">
+      <div class="page-date-header" id="header-todo-date"></div>
+
+      <div class="card">
+        <h3 id="todo-title">لیست کارهای امروز</h3>
+        <p class="subtitle" id="todo-sub">کارهایی که باید انجام دهید را اضافه کنید و پس از انجام تیک بزنید</p>
+
+        <div class="todo-add-row no-print">
+          <input type="text" id="todo-input" onkeydown="if(event.key==='Enter') addTodoItem()" />
+          <button type="button" class="success" onclick="addTodoItem()" id="btn-add-todo">+ افزودن به لیست</button>
+        </div>
+        <div id="todo-error" class="error"></div>
+
+        <ul class="todo-list" id="todo-list"></ul>
+      </div>
+    </div>
+
+    <!-- ==================== صفحه ۲: تاریخ و کارهای روزانه (ثبت زمان) ==================== -->
+    <div id="page-daily" class="hidden">
       <div class="page-date-header" id="header-daily-date"></div>
 
-      <!-- مدیریت حوزه‌های کاری کاربر (قبل از ثبت کار جدید) -->
+      <!-- مدیریت حوزه‌های کاری کاربر -->
       <div class="card no-print">
         <h3 id="cat-mgr-title">مدیریت حوزه‌های کاری (افزودن، ویرایش و حذف)</h3>
         <p class="subtitle" id="cat-mgr-sub">هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود</p>
@@ -822,7 +904,7 @@
       </div>
     </div>
 
-    <!-- ==================== صفحه ۲: شکرگزاری و افتخارات ==================== -->
+    <!-- ==================== صفحه ۳: شکرگزاری و افتخارات ==================== -->
     <div id="page-gratitude" class="hidden">
       <div class="page-date-header" id="header-gratitude-date"></div>
 
@@ -887,7 +969,7 @@
       </div>
     </div>
 
-    <!-- ==================== صفحه ۳: جداول و نمودارها ==================== -->
+    <!-- ==================== صفحه ۴: جداول و نمودارها ==================== -->
     <div id="page-analytics" class="hidden">
       <div class="page-date-header" id="header-analytics-date"></div>
 
@@ -1002,17 +1084,25 @@
       exportAll: "📊 دانلود همه داده‌ها",
       printBtn: "🖨️ چاپ گزارش",
       logoutBtn: "خروج",
-      navDaily: "🗓️ ۱. تاریخ و کارهای روزانه",
-      navGratitude: "🙏 ۲. شکرگزاری و افتخارات",
-      navAnalytics: "📈 ۳. جداول و نمودارها",
+      navTodo: "✓ ۱. کارهای امروز",
+      navDaily: "🗓️ ۲. تاریخ و ثبت زمان",
+      navGratitude: "🙏 ۳. شکرگزاری و افتخارات",
+      navAnalytics: "📈 ۴. جداول و نمودارها",
       lblDate: "تاریخ",
       btnToday: "امروز",
-      dateStripTitle: "انتخاب تاریخ گزارش و ثبت کار",
-      dateStripSub: "تاریخ را انتخاب کنید تا کارها، شکرگزاری و افتخارات، جدول و نمودارها بر اساس آن نمایش داده شوند",
+      dateStripTitle: "انتخاب تاریخ گزارش و کارها",
+      dateStripSub: "تاریخ را انتخاب کنید تا کارهای امروز، ثبت زمان، شکرگزاری و افتخارات، جدول و نمودارها بر اساس آن نمایش داده شوند",
       reportForDate: "گزارش و اطلاعات مربوط به تاریخ:",
-      pageNameDaily: "کارهای روزانه",
+      pageNameTodo: "کارهای امروز",
+      pageNameDaily: "ثبت زمان روزانه",
       pageNameGratitude: "شکرگزاری و افتخارات",
       pageNameAnalytics: "جداول و نمودارها",
+      todoTitle: "لیست کارهای امروز",
+      todoSub: "کارهایی که باید انجام دهید را اضافه کنید و پس از انجام تیک بزنید",
+      phTodo: "یک کار برای امروز بنویسید...",
+      btnAddTodo: "+ افزودن به لیست",
+      errEmptyTodo: "لطفاً متن کار را بنویسید.",
+      noTodo: "هیچ کاری برای این تاریخ ثبت نشده است.",
       entryTitle: "ثبت کار جدید",
       entrySub: "ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید",
       q30: "۳۰ دقیقه گذشته تا الان",
@@ -1121,17 +1211,25 @@
       exportAll: "📊 Export All Data",
       printBtn: "🖨️ Print Report",
       logoutBtn: "Sign Out",
-      navDaily: "🗓️ 1. Date & Daily Tasks",
-      navGratitude: "🙏 2. Gratitude & Wins",
-      navAnalytics: "📈 3. Tables & Charts",
+      navTodo: "✓ 1. Today's Tasks",
+      navDaily: "🗓️ 2. Date & Time Log",
+      navGratitude: "🙏 3. Gratitude & Wins",
+      navAnalytics: "📈 4. Tables & Charts",
       lblDate: "Date",
       btnToday: "Today",
-      dateStripTitle: "Select Report Date & Log Tasks",
-      dateStripSub: "Pick a date to synchronize daily tasks, gratitude & wins, summary table, and charts",
+      dateStripTitle: "Select Report Date & Tasks",
+      dateStripSub: "Pick a date to synchronize today's checklist, time log, gratitude & wins, summary table, and charts",
       reportForDate: "Report & Entries for Date:",
-      pageNameDaily: "Daily Tasks",
+      pageNameTodo: "Today's Tasks",
+      pageNameDaily: "Time Log",
       pageNameGratitude: "Gratitude & Wins",
       pageNameAnalytics: "Tables & Charts",
+      todoTitle: "Today's Task List",
+      todoSub: "Add what you need to do today and check items off as you finish",
+      phTodo: "Write a task for today...",
+      btnAddTodo: "+ Add to List",
+      errEmptyTodo: "Please enter a task.",
+      noTodo: "No tasks added for this date.",
       entryTitle: "Log New Activity",
       entrySub: "Enter 24-hour start/end times and choose a category",
       q30: "Last 30 mins to now",
@@ -1226,12 +1324,14 @@
 
   let currentLang = localStorage.getItem("ts_lang") || "fa";
   let currentUserKey = "guest";
-  let currentPage = "daily";
+  let currentUserId = null;
+  let currentPage = "todo";
   let allLogs = [];
   let userCategories = DEFAULT_CATEGORIES.map(d => ({ ...d }));
   let editingCatIndex = null;
   let gratitudeEntries = [];
   let winsEntries = [];
+  let todoItems = [];
   let currentChartPeriod = "day";
   let pieChartInstance = null;
   let barChartInstance = null;
@@ -1281,6 +1381,7 @@
   function renderPageDateHeaders() {
     const dateStr = document.getElementById("main-date")?.value || getTodayStr();
     const map = [
+      { id: "header-todo-date", pageLabel: t("pageNameTodo") },
       { id: "header-daily-date", pageLabel: t("pageNameDaily") },
       { id: "header-gratitude-date", pageLabel: t("pageNameGratitude") },
       { id: "header-analytics-date", pageLabel: t("pageNameAnalytics") }
@@ -1325,6 +1426,7 @@
     setText("btn-export-all", "exportAll");
     setText("btn-print", "printBtn");
     setText("btn-logout", "logoutBtn");
+    setText("nav-todo", "navTodo");
     setText("nav-daily", "navDaily");
     setText("nav-gratitude", "navGratitude");
     setText("nav-analytics", "navAnalytics");
@@ -1332,6 +1434,10 @@
     setText("btn-today", "btnToday");
     setText("date-strip-title", "dateStripTitle");
     setText("date-strip-sub", "dateStripSub");
+    setText("todo-title", "todoTitle");
+    setText("todo-sub", "todoSub");
+    setPh("todo-input", "phTodo");
+    setText("btn-add-todo", "btnAddTodo");
     setText("entry-title", "entryTitle");
     setText("entry-sub", "entrySub");
     setText("btn-q30", "q30");
@@ -1410,6 +1516,7 @@
     if (!document.getElementById("app-view").classList.contains("hidden")) {
       document.getElementById("user-label").textContent = t("userPrefix") + currentUserKey;
       syncSlotsWithSelectedDate();
+      renderTodoList();
       renderCategorySelect();
       renderCategoriesManager();
       renderLogsTable();
@@ -1477,15 +1584,18 @@
   async function logout() {
     await sb.auth.signOut();
     currentUserKey = "guest";
+    currentUserId = null;
     allLogs = [];
     gratitudeEntries = [];
     winsEntries = [];
+    todoItems = [];
     document.getElementById("app-view").classList.add("hidden");
     document.getElementById("login-view").classList.remove("hidden");
     document.getElementById("password").value = "";
   }
 
   async function showApp(user) {
+    currentUserId = user.id;
     currentUserKey = (user.email || "").replace(`@${INTERNAL_DOMAIN}`, "") || user.id;
     document.getElementById("login-view").classList.add("hidden");
     document.getElementById("app-view").classList.remove("hidden");
@@ -1503,7 +1613,7 @@
     }
 
     loadLocalPreferences();
-    await loadLogsFromDB();
+    await Promise.all([loadLogsFromDB(), loadCloudNotesAndTodos()]);
     applyLanguage();
     switchPage(currentPage);
   }
@@ -1550,7 +1660,6 @@
     try {
       const savedGrat = JSON.parse(localStorage.getItem(storageKey("ts_grat_v2")) || localStorage.getItem(storageKey("ts_grat")) || "[]");
       gratitudeEntries = normalizeNumberedEntries(savedGrat, 10);
-      saveGratitudeLocal();
     } catch (_) {
       gratitudeEntries = [];
     }
@@ -1558,9 +1667,15 @@
     try {
       const savedWins = JSON.parse(localStorage.getItem(storageKey("ts_wins_v1")) || "[]");
       winsEntries = normalizeNumberedEntries(savedWins, 5);
-      saveWinsLocal();
     } catch (_) {
       winsEntries = [];
+    }
+
+    try {
+      const savedTodos = JSON.parse(localStorage.getItem(storageKey("ts_todos_v1")) || "[]");
+      todoItems = Array.isArray(savedTodos) ? savedTodos : [];
+    } catch (_) {
+      todoItems = [];
     }
   }
 
@@ -1574,6 +1689,181 @@
 
   function saveWinsLocal() {
     localStorage.setItem(storageKey("ts_wins_v1"), JSON.stringify(winsEntries));
+  }
+
+  function saveTodosLocal() {
+    localStorage.setItem(storageKey("ts_todos_v1"), JSON.stringify(todoItems));
+  }
+
+  async function loadCloudNotesAndTodos() {
+    if (!currentUserId) return;
+    try {
+      const { data: notesData, error: notesErr } = await sb
+        .from("daily_notes")
+        .select("*")
+        .order("note_date", { ascending: false });
+
+      if (!notesErr && Array.isArray(notesData)) {
+        const gratRaw = notesData
+          .filter(r => r.note_type === "gratitude")
+          .map(r => ({ date: r.note_date, items: Array.isArray(r.items) ? r.items : [] }));
+        const winsRaw = notesData
+          .filter(r => r.note_type === "wins")
+          .map(r => ({ date: r.note_date, items: Array.isArray(r.items) ? r.items : [] }));
+
+        if (gratRaw.length) {
+          gratitudeEntries = normalizeNumberedEntries(gratRaw, 10);
+          saveGratitudeLocal();
+        }
+        if (winsRaw.length) {
+          winsEntries = normalizeNumberedEntries(winsRaw, 5);
+          saveWinsLocal();
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const { data: todoData, error: todoErr } = await sb
+        .from("todo_items")
+        .select("*")
+        .order("created_at", { ascending: true });
+
+      if (!todoErr && Array.isArray(todoData)) {
+        todoItems = todoData.map(r => ({
+          id: r.id,
+          date: r.todo_date,
+          title: r.title,
+          done: Boolean(r.done)
+        }));
+        saveTodosLocal();
+      }
+    } catch (_) {}
+  }
+
+  async function syncNoteTypeToCloud(noteType, dateStr, items) {
+    saveGratitudeLocal();
+    saveWinsLocal();
+    if (!currentUserId) return;
+    try {
+      await sb.from("daily_notes").upsert(
+        {
+          user_id: currentUserId,
+          note_date: dateStr,
+          note_type: noteType,
+          items,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "user_id,note_date,note_type" }
+      );
+    } catch (_) {}
+  }
+
+  async function deleteNoteTypeFromCloud(noteType, dateStr) {
+    if (!currentUserId) return;
+    try {
+      await sb
+        .from("daily_notes")
+        .delete()
+        .eq("user_id", currentUserId)
+        .eq("note_date", dateStr)
+        .eq("note_type", noteType);
+    } catch (_) {}
+  }
+
+  async function addTodoItem() {
+    const input = document.getElementById("todo-input");
+    const errEl = document.getElementById("todo-error");
+    errEl.textContent = "";
+
+    const title = (input?.value || "").trim();
+    if (!title) {
+      errEl.textContent = t("errEmptyTodo");
+      return;
+    }
+
+    const todoDate = document.getElementById("main-date")?.value || getTodayStr();
+    const tempId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const newItem = { id: tempId, date: todoDate, title, done: false };
+    todoItems.push(newItem);
+    saveTodosLocal();
+    input.value = "";
+    renderTodoList();
+
+    if (currentUserId) {
+      try {
+        const { data } = await sb
+          .from("todo_items")
+          .insert({
+            user_id: currentUserId,
+            todo_date: todoDate,
+            title,
+            done: false
+          })
+          .select()
+          .single();
+        if (data && data.id) {
+          newItem.id = data.id;
+          saveTodosLocal();
+          renderTodoList();
+        }
+      } catch (_) {}
+    }
+  }
+
+  async function toggleTodoItem(id) {
+    const item = todoItems.find(x => String(x.id) === String(id));
+    if (!item) return;
+    item.done = !item.done;
+    saveTodosLocal();
+    renderTodoList();
+
+    if (currentUserId) {
+      try {
+        await sb
+          .from("todo_items")
+          .update({ done: item.done })
+          .eq("id", item.id)
+          .eq("user_id", currentUserId);
+      } catch (_) {}
+    }
+  }
+
+  async function deleteTodoItem(id) {
+    todoItems = todoItems.filter(x => String(x.id) !== String(id));
+    saveTodosLocal();
+    renderTodoList();
+
+    if (currentUserId) {
+      try {
+        await sb
+          .from("todo_items")
+          .delete()
+          .eq("id", id)
+          .eq("user_id", currentUserId);
+      } catch (_) {}
+    }
+  }
+
+  function renderTodoList() {
+    const refDate = document.getElementById("main-date")?.value || getTodayStr();
+    const listEl = document.getElementById("todo-list");
+    if (!listEl) return;
+
+    const items = todoItems.filter(x => x.date === refDate);
+    if (!items.length) {
+      listEl.innerHTML = `<li class="subtitle" style="padding:10px 0;">${t("noTodo")}</li>`;
+      return;
+    }
+
+    listEl.innerHTML = items.map(item => `
+      <li class="todo-item">
+        <label class="todo-check-label">
+          <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoItem('${escapeHtml(String(item.id))}')" />
+          <span class="${item.done ? "todo-done-text" : ""}">${escapeHtml(item.title)}</span>
+        </label>
+        <button type="button" class="danger no-print" onclick="deleteTodoItem('${escapeHtml(String(item.id))}')">${t("btnDel")}</button>
+      </li>
+    `).join("");
   }
 
   function syncSlotsWithSelectedDate() {
@@ -1593,12 +1883,14 @@
 
   function switchPage(page) {
     currentPage = page;
-    ["daily", "gratitude", "analytics"].forEach(p => {
-      document.getElementById(`page-${p}`).classList.toggle("hidden", p !== page);
+    ["todo", "daily", "gratitude", "analytics"].forEach(p => {
+      document.getElementById(`page-${p}`)?.classList.toggle("hidden", p !== page);
       document.querySelector(`.nav-tab[data-page="${p}"]`)?.classList.toggle("active", p === page);
     });
     renderPageDateHeaders();
-    if (page === "analytics") {
+    if (page === "todo") {
+      renderTodoList();
+    } else if (page === "analytics") {
       renderSummaryAndCharts();
     } else if (page === "gratitude") {
       syncSlotsWithSelectedDate();
@@ -1614,6 +1906,7 @@
     document.getElementById("ref-date").value = d;
     renderPageDateHeaders();
     syncSlotsWithSelectedDate();
+    renderTodoList();
     renderLogsTable();
     renderGratitudeList();
     renderWinsList();
@@ -1913,7 +2206,7 @@
     });
   }
 
-  function saveGratitude() {
+  async function saveGratitude() {
     const errEl = document.getElementById("grat-error");
     const noticeEl = document.getElementById("grat-notice");
     errEl.textContent = "";
@@ -1934,7 +2227,7 @@
       gratitudeEntries.sort((a, b) => b.date.localeCompare(a.date));
     }
 
-    saveGratitudeLocal();
+    await syncNoteTypeToCloud("gratitude", dateStr, items);
     noticeEl.textContent = t("noticeSavedGrat");
     renderGratitudeList();
   }
@@ -1948,10 +2241,11 @@
     document.getElementById("grat-notice").textContent = "";
   }
 
-  function deleteGratitude(dateStr) {
+  async function deleteGratitude(dateStr) {
     if (!confirm(t("confirmDelGrat"))) return;
     gratitudeEntries = gratitudeEntries.filter(g => g.date !== dateStr);
     saveGratitudeLocal();
+    await deleteNoteTypeFromCloud("gratitude", dateStr);
     if ((document.getElementById("main-date")?.value || getTodayStr()) === dateStr) {
       clearGratitudeSlots();
     }
@@ -2005,7 +2299,7 @@
     listEl.innerHTML = entries.map(g => renderNumberedEntryCard(g, "deleteGratitude", true)).join("");
   }
 
-  function saveWins() {
+  async function saveWins() {
     const errEl = document.getElementById("wins-error");
     const noticeEl = document.getElementById("wins-notice");
     errEl.textContent = "";
@@ -2026,7 +2320,7 @@
       winsEntries.sort((a, b) => b.date.localeCompare(a.date));
     }
 
-    saveWinsLocal();
+    await syncNoteTypeToCloud("wins", dateStr, items);
     noticeEl.textContent = t("noticeSavedWins");
     renderWinsList();
   }
@@ -2040,10 +2334,11 @@
     document.getElementById("wins-notice").textContent = "";
   }
 
-  function deleteWins(dateStr) {
+  async function deleteWins(dateStr) {
     if (!confirm(t("confirmDelGrat"))) return;
     winsEntries = winsEntries.filter(w => w.date !== dateStr);
     saveWinsLocal();
+    await deleteNoteTypeFromCloud("wins", dateStr);
     if ((document.getElementById("main-date")?.value || getTodayStr()) === dateStr) {
       clearWinsSlots();
     }
