@@ -18,12 +18,12 @@
       --bg-grad: radial-gradient(circle at top right, #132347 0%, #070d1b 55%, #050914 100%);
       --card: #0e182e;
       --soft-box: #13203d;
-      /* طیف میانه و متعادل برای باکس‌های متنی (نه تیره، نه سفیدِ زننده) */
-      --mid-box: #24375c;
-      --mid-box-soft: #2a406a;
-      --mid-box-input: #314a7a;
-      --mid-box-border: rgba(147, 197, 253, 0.28);
-      --text: #f8fafc;
+      /* رنگ میانه متعادل و هماهنگ برای همه بخش‌ها و باکس‌ها */
+      --mid-box: #223456;
+      --mid-box-soft: #1d2d4b;
+      --mid-box-border: rgba(148, 184, 232, 0.25);
+      --mid-input-bg: #172540;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(96, 165, 250, 0.35);
@@ -154,12 +154,12 @@
     .header-btn-logout {
       background: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.32);
+      border: 1px solid rgba(248, 113, 113, 0.3);
     }
 
     .header-btn-logout:hover {
-      background: rgba(239, 68, 68, 0.24);
-      border-color: rgba(248, 113, 113, 0.55);
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.5);
       color: #fecaca;
     }
 
@@ -393,35 +393,32 @@
       color-scheme: dark;
     }
 
-    /* باکس میانهِ متعادل مخصوص بخش‌هایی که متن/نوشته دارند */
+    /* باکس میانه متعادل برای همه بخش‌های متنی و نوشتاری */
     .mid-note-box {
-      background: var(--mid-box);
+      background: var(--mid-box-soft);
       color: var(--text);
       border: 1px solid var(--mid-box-border);
       border-radius: 16px;
       padding: 14px 16px;
-      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.24);
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.18);
     }
 
     .mid-note-box input[type="text"],
     .mid-note-box textarea {
-      background: var(--mid-box-input);
-      color: var(--text);
-      border: 1px solid rgba(191, 219, 254, 0.34);
-      color-scheme: dark;
+      background: var(--mid-input-bg);
+      color: #f1f5f9;
+      border: 1px solid rgba(148, 184, 232, 0.3);
     }
 
     .mid-note-box input[type="text"]::placeholder,
     .mid-note-box textarea::placeholder {
-      color: #cbd5e1;
-      opacity: 0.85;
+      color: #a9bdd8;
     }
 
     .mid-note-box input[type="text"]:focus,
     .mid-note-box textarea:focus {
-      background: #38558c;
-      border-color: #93c5fd;
-      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.24);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
     }
 
     textarea {
@@ -634,20 +631,20 @@
     }
     button.secondary:hover { background: #334155; }
 
-    /* دکمه حذف ملایم و غیرجیغ */
+    /* دکمه حذف کم‌رنگ و ملایم به جای قرمز جیغ */
     button.danger {
-      background: rgba(220, 38, 38, 0.2);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.32);
+      border: 1px solid rgba(248, 113, 113, 0.3);
       width: auto;
       min-height: 34px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       font-size: 12.5px;
       border-radius: 9px;
     }
     button.danger:hover {
-      background: rgba(220, 38, 38, 0.34);
-      border-color: rgba(248, 113, 113, 0.55);
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(248, 113, 113, 0.5);
       color: #fecaca;
     }
 
@@ -699,7 +696,7 @@
       gap: 10px;
     }
 
-    /* باکس میانه برای آیتم‌های نوشته‌شده در کارهای امروز */
+    /* باکس میانه برای کارهای امروز + تیک واضح و مشخص */
     .todo-item {
       display: flex;
       align-items: center;
@@ -710,7 +707,7 @@
       border: 1px solid var(--mid-box-border);
       border-radius: 14px;
       padding: 12px 14px;
-      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.2);
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.2);
     }
 
     .todo-check-label {
@@ -722,11 +719,10 @@
       flex: 1;
       font-size: 15.5px;
       font-weight: 600;
-      color: var(--text);
+      color: #f8fafc;
     }
 
-    /* تیکِ واضح و کاملاً مشخص */
-    .todo-tick-box {
+    .todo-check-label input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
       position: relative;
@@ -734,42 +730,35 @@
       height: 24px;
       min-width: 24px;
       min-height: 24px;
-      padding: 0;
       border-radius: 7px;
-      border: 2px solid #7dd3fc;
-      background: #0d1b34;
+      border: 2px solid #34d399;
+      background: rgba(16, 185, 129, 0.16);
       cursor: pointer;
       flex-shrink: 0;
-      transition: all 0.14s ease;
+      transition: 0.14s ease;
     }
 
-    .todo-tick-box:hover {
-      border-color: #34d399;
-      background: #13284b;
+    .todo-check-label input[type="checkbox"]:checked {
+      background: #34d399;
+      border-color: #a7f3d0;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
     }
 
-    .todo-tick-box:checked {
-      border-color: #10b981;
-      background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
-    }
-
-    .todo-tick-box:checked::after {
+    .todo-check-label input[type="checkbox"]:checked::after {
       content: "";
       position: absolute;
-      left: 6.5px;
-      top: 2.5px;
+      left: 7px;
+      top: 3px;
       width: 6px;
       height: 12px;
-      border: solid #042f2e;
+      border: solid #064e3b;
       border-width: 0 2.8px 2.8px 0;
       transform: rotate(42deg);
     }
 
     .todo-done-text {
       text-decoration: line-through;
-      color: #cbd5e1;
-      opacity: 0.72;
+      color: #94a3b8;
       font-weight: 500;
     }
 
@@ -886,7 +875,7 @@
       margin-top: 14px;
     }
 
-    /* باکس میانه برای فیلدهای نوشتاری شکرگزاری و افتخارات */
+    /* باکس میانه برای ردیف‌های شکرگزاری و افتخارات */
     .slot-row {
       display: flex;
       align-items: center;
@@ -910,24 +899,21 @@
       min-height: 40px;
       padding: 8px 12px;
       font-size: 14.5px;
-      background: var(--mid-box-input);
-      color: var(--text);
-      border: 1px solid rgba(191, 219, 254, 0.32);
-      color-scheme: dark;
+      background: var(--mid-input-bg);
+      color: #f1f5f9;
+      border: 1px solid rgba(148, 184, 232, 0.28);
     }
 
     .slot-row input::placeholder {
-      color: #cbd5e1;
-      opacity: 0.85;
+      color: #a9bdd8;
     }
 
     .slot-row input:focus {
-      background: #38558c;
-      border-color: #93c5fd;
-      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.24);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
     }
 
-    /* باکس میانه برای نمایش یادداشت‌های ذخیره‌شده */
+    /* باکس میانه برای کارت‌های یادداشت ثبت‌شده */
     .gratitude-item {
       background: var(--mid-box);
       color: var(--text);
@@ -935,7 +921,7 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.22);
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.2);
     }
 
     .gratitude-meta {
@@ -945,7 +931,7 @@
       gap: 10px;
       margin-bottom: 8px;
       padding-bottom: 8px;
-      border-bottom: 1px solid rgba(191, 219, 254, 0.2);
+      border-bottom: 1px solid rgba(148, 184, 232, 0.2);
       font-size: 13px;
       font-weight: 700;
       color: #cbd5e1;
@@ -954,7 +940,7 @@
     .numbered-list {
       margin: 8px 0 0 0;
       padding-inline-start: 22px;
-      color: var(--text);
+      color: #f8fafc;
       font-weight: 500;
     }
 
@@ -964,7 +950,7 @@
     }
 
     .error {
-      color: #f87171;
+      color: #fca5a5;
       font-size: 14.5px;
       font-weight: 700;
       margin-top: 10px;
@@ -1039,8 +1025,7 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .todo-check-label,
-      .numbered-list {
+      .todo-check-label {
         color: #0f172a !important;
       }
       .gratitude-meta {
@@ -1327,8 +1312,8 @@
             <label id="lbl-cat">نوع کار / حوزه</label>
             <select id="category"></select>
           </div>
-          <div>
-            <label id="lbl-activity">توضیح کوتاه (اختیاری)</label>
+          <div class="mid-note-box" style="padding:8px; border-radius:14px;">
+            <label id="lbl-activity" style="margin-bottom:4px;">توضیح کوتاه (اختیاری)</label>
             <input type="text" id="activity" onkeydown="if(event.key==='Enter') addLog()" />
           </div>
           <div>
@@ -2727,7 +2712,7 @@
     listEl.innerHTML = items.map(item => `
       <li class="todo-item">
         <label class="todo-check-label">
-          <input type="checkbox" class="todo-tick-box" ${item.done ? "checked" : ""} onchange="toggleTodoItem('${escapeHtml(String(item.id))}')" />
+          <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoItem('${escapeHtml(String(item.id))}')" />
           <span class="${item.done ? "todo-done-text" : ""}">${escapeHtml(item.title)}</span>
         </label>
         <button type="button" class="danger no-print" onclick="deleteTodoItem('${escapeHtml(String(item.id))}')">${t("btnDel")}</button>
@@ -2808,4 +2793,653 @@
     const sel = document.getElementById("category");
     const prev = sel.value;
     sel.innerHTML = userCategories
-      .map(
+      .map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.icon)} ${escapeHtml(getCategoryLabel(c.name))}</option>`)
+      .join("");
+    if (prev && userCategories.some(c => c.name === prev)) {
+      sel.value = prev;
+    }
+  }
+
+  function saveCategory() {
+    const nameInput = document.getElementById("cat-input-name");
+    const iconInput = document.getElementById("cat-input-icon");
+    const colorInput = document.getElementById("cat-input-color");
+    const errEl = document.getElementById("cat-error");
+    errEl.textContent = "";
+
+    const name = nameInput.value.trim();
+    const icon = (iconInput?.value || "").trim() || "✨";
+    const color = colorInput.value || "#3b82f6";
+
+    if (!name) {
+      errEl.textContent = t("errCatName");
+      return;
+    }
+
+    const dup = userCategories.some(
+      (c, i) => (c.name === name || c.fa === name || c.en === name) && i !== editingCatIndex
+    );
+    if (dup) {
+      errEl.textContent = t("errCatDup");
+      return;
+    }
+
+    if (editingCatIndex !== null) {
+      const existing = userCategories[editingCatIndex];
+      userCategories[editingCatIndex] = {
+        ...existing,
+        name,
+        fa: currentLang === "fa" ? name : (existing.fa || name),
+        en: currentLang === "en" ? name : (existing.en || name),
+        icon,
+        color
+      };
+    } else {
+      userCategories.push({ name, fa: name, en: name, icon, color });
+    }
+
+    saveCategoriesLocal();
+    cancelCategoryEdit();
+    renderCategorySelect();
+    renderCategoryDropdown();
+    renderLogsTable();
+    renderSummaryAndCharts();
+  }
+
+  function startEditCategory(idx) {
+    editingCatIndex = idx;
+    const cat = userCategories[idx];
+    document.getElementById("cat-input-name").value = getCategoryLabel(cat.name);
+    document.getElementById("cat-input-icon").value = cat.icon || "✨";
+    document.getElementById("cat-input-color").value = cat.color;
+    document.getElementById("btn-save-cat").textContent = t("btnUpdateCat");
+    document.getElementById("btn-cancel-cat").classList.remove("hidden");
+    syncIconGridSelection();
+  }
+
+  function cancelCategoryEdit() {
+    editingCatIndex = null;
+    document.getElementById("cat-input-name").value = "";
+    document.getElementById("cat-input-icon").value = "✨";
+    document.getElementById("cat-input-color").value = "#3b82f6";
+    document.getElementById("btn-save-cat").textContent = t("btnAddCat");
+    document.getElementById("btn-cancel-cat").classList.add("hidden");
+    document.getElementById("cat-error").textContent = "";
+    syncIconGridSelection();
+  }
+
+  function deleteCategory(idx) {
+    if (!confirm(t("confirmDelCat"))) return;
+    userCategories.splice(idx, 1);
+    if (editingCatIndex === idx) cancelCategoryEdit();
+    saveCategoriesLocal();
+    renderCategorySelect();
+    renderCategoryDropdown();
+    renderSummaryAndCharts();
+  }
+
+  function quickFill(minsBack) {
+    const now = new Date();
+    const past = new Date(now.getTime() - minsBack * 60000);
+    const fmt = d => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    document.getElementById("start-time").value = fmt(past);
+    document.getElementById("end-time").value = fmt(now);
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById("timer-btn");
+    const disp = document.getElementById("timer-display");
+    if (!timerStartDate) {
+      timerStartDate = new Date();
+      btn.textContent = t("timerStop");
+      btn.className = "danger";
+      timerInterval = setInterval(() => {
+        const diff = Math.max(0, Math.floor((Date.now() - timerStartDate.getTime()) / 1000));
+        const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        disp.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      const end = new Date();
+      const fmt = d => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      document.getElementById("start-time").value = fmt(timerStartDate);
+      document.getElementById("end-time").value = fmt(end);
+      timerStartDate = null;
+      disp.textContent = "00:00:00";
+      btn.textContent = t("timerStart");
+      btn.className = "success";
+    }
+  }
+
+  function parseMinutes(timeStr) {
+    const parts = (timeStr || "").split(":");
+    if (parts.length < 2) return NaN;
+    const h = Number(parts[0]);
+    const m = Number(parts[1]);
+    if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return NaN;
+    return h * 60 + m;
+  }
+
+  async function loadLogsFromDB() {
+    const { data, error } = await sb
+      .from("time_logs")
+      .select("*")
+      .order("log_date", { ascending: false })
+      .order("start_time", { ascending: false });
+
+    if (!error && Array.isArray(data)) {
+      allLogs = data;
+    }
+  }
+
+  async function addLog() {
+    const errEl = document.getElementById("form-error");
+    errEl.textContent = "";
+
+    const logDate = document.getElementById("main-date").value || getTodayStr();
+    const startStr = document.getElementById("start-time").value;
+    const endStr = document.getElementById("end-time").value;
+    const category = document.getElementById("category").value;
+    const activity = document.getElementById("activity").value.trim();
+
+    if (!startStr || !endStr) {
+      errEl.textContent = t("errNeedTimes");
+      return;
+    }
+
+    const sMin = parseMinutes(startStr);
+    const eMin = parseMinutes(endStr);
+    if (Number.isNaN(sMin) || Number.isNaN(eMin)) {
+      errEl.textContent = t("errBadTime");
+      return;
+    }
+
+    const duration = eMin - sMin;
+    if (duration <= 0) {
+      errEl.textContent = t("errEndBeforeStart");
+      return;
+    }
+
+    const existingDayMinutes = allLogs
+      .filter(l => l.log_date === logDate)
+      .reduce((acc, l) => acc + Number(l.duration_minutes || 0), 0);
+
+    if (existingDayMinutes + duration > MAX_DAY_MINUTES) {
+      const remaining = Math.max(0, MAX_DAY_MINUTES - existingDayMinutes);
+      errEl.textContent = t("errExceed24h").replace("{rem}", String(remaining));
+      return;
+    }
+
+    const { data: userRes } = await sb.auth.getUser();
+    const payload = {
+      user_id: userRes?.user?.id,
+      log_date: logDate,
+      start_time: startStr.slice(0, 5),
+      end_time: endStr.slice(0, 5),
+      duration_minutes: duration,
+      category,
+      activity
+    };
+
+    const { error } = await sb.from("time_logs").insert(payload);
+    if (error) {
+      errEl.textContent = t("errSaveLog") + error.message;
+      return;
+    }
+
+    document.getElementById("activity").value = "";
+    document.getElementById("start-time").value = endStr.slice(0, 5);
+    await loadLogsFromDB();
+    renderLogsTable();
+    renderSummaryAndCharts();
+  }
+
+  async function deleteLog(id) {
+    if (!confirm(t("confirmDelLog"))) return;
+    await sb.from("time_logs").delete().eq("id", id);
+    await loadLogsFromDB();
+    renderLogsTable();
+    renderSummaryAndCharts();
+  }
+
+  function isInPeriod(dateStr, refDateStr, period) {
+    if (period === "all") return true;
+    if (!dateStr || !refDateStr) return false;
+    if (period === "day") return dateStr === refDateStr;
+    if (period === "month") return dateStr.slice(0, 7) === refDateStr.slice(0, 7);
+    if (period === "year") return dateStr.slice(0, 4) === refDateStr.slice(0, 4);
+    if (period === "week") {
+      const ref = new Date(refDateStr + "T00:00:00");
+      const target = new Date(dateStr + "T00:00:00");
+      const dayOfWeek = (ref.getDay() + 1) % 7;
+      const start = new Date(ref);
+      start.setDate(ref.getDate() - dayOfWeek);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      return target >= start && target <= end;
+    }
+    return true;
+  }
+
+  function formatDuration(mins) {
+    const m = Number(mins || 0);
+    const hrs = (m / 60).toFixed(2);
+    return `${m} ${t("minUnit")} (${hrs} ${t("hrUnit")})`;
+  }
+
+  function renderLogsTable() {
+    const mode = document.getElementById("log-filter-mode")?.value || "day";
+    const refDate = document.getElementById("main-date")?.value || getTodayStr();
+    const tbody = document.getElementById("logs-body");
+    const filtered = allLogs.filter(l => isInPeriod(l.log_date, refDate, mode));
+
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted); padding:20px;">${t("noLogs")}</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(l => {
+      const color = getCategoryColor(l.category);
+      const icon = getCategoryIcon(l.category);
+      const catLabel = getCategoryLabel(l.category);
+      const jShort = formatJalaliShort(l.log_date);
+      return `
+        <tr>
+          <td class="num-mono">${escapeHtml(l.log_date)}<br><span style="color:#6ee7b7; font-size:12.5px;">${escapeHtml(jShort)}</span></td>
+          <td class="num-mono">${escapeHtml((l.start_time || "").slice(0, 5))}</td>
+          <td class="num-mono">${escapeHtml((l.end_time || "").slice(0, 5))}</td>
+          <td>${formatDuration(l.duration_minutes)}</td>
+          <td><span class="badge" style="background:${color}22; color:${color};"><span class="cat-icon">${escapeHtml(icon)}</span><span class="dot" style="background:${color};"></span>${escapeHtml(catLabel)}</span></td>
+          <td>${escapeHtml(l.activity || "-")}</td>
+          <td class="no-print"><button class="danger" onclick="deleteLog('${l.id}')">${t("btnDel")}</button></td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function readNumberedSlotValues(prefix, count) {
+    return Array.from({ length: count }, (_, idx) => {
+      const el = document.getElementById(`${prefix}-input-${idx + 1}`);
+      return (el ? el.value : "").trim();
+    });
+  }
+
+  async function saveGratitude() {
+    const errEl = document.getElementById("grat-error");
+    const noticeEl = document.getElementById("grat-notice");
+    errEl.textContent = "";
+    noticeEl.textContent = "";
+
+    const items = readNumberedSlotValues("grat-slots", 10);
+    if (!items.some(Boolean)) {
+      errEl.textContent = t("errEmptyGrat");
+      return;
+    }
+
+    const dateStr = document.getElementById("main-date").value || getTodayStr();
+    const existingIdx = gratitudeEntries.findIndex(g => g.date === dateStr);
+    if (existingIdx >= 0) {
+      gratitudeEntries[existingIdx] = { id: dateStr, date: dateStr, items };
+    } else {
+      gratitudeEntries.unshift({ id: dateStr, date: dateStr, items });
+      gratitudeEntries.sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    await syncNoteTypeToCloud("gratitude", dateStr, items);
+    noticeEl.textContent = t("noticeSavedGrat");
+    renderGratitudeList();
+  }
+
+  function clearGratitudeSlots() {
+    for (let i = 1; i <= 10; i++) {
+      const el = document.getElementById(`grat-slots-input-${i}`);
+      if (el) el.value = "";
+    }
+    document.getElementById("grat-error").textContent = "";
+    document.getElementById("grat-notice").textContent = "";
+  }
+
+  async function deleteGratitude(dateStr) {
+    if (!confirm(t("confirmDelGrat"))) return;
+    gratitudeEntries = gratitudeEntries.filter(g => g.date !== dateStr);
+    saveGratitudeLocal();
+    await deleteNoteTypeFromCloud("gratitude", dateStr);
+    if ((document.getElementById("main-date")?.value || getTodayStr()) === dateStr) {
+      clearGratitudeSlots();
+    }
+    renderGratitudeList();
+  }
+
+  function renderNumberedEntryCard(entry, onDeleteFnName, isGratitude) {
+    const rowsHtml = (entry.items || [])
+      .map((txt, idx) => txt ? `<li value="${idx + 1}">${escapeHtml(txt)}</li>` : "")
+      .filter(Boolean)
+      .join("");
+
+    return `
+      <div class="gratitude-item">
+        <div class="gratitude-meta">
+          <span class="num-mono">${escapeHtml(entry.date)} — ${escapeHtml(formatJalaliShort(entry.date))}</span>
+          <div class="no-print" style="display:flex; gap:6px;">
+            <button type="button" class="outline sm" onclick="${isGratitude ? "loadGratitudeToForm" : "loadWinsToForm"}('${escapeHtml(entry.date)}')">${t("btnEdit")}</button>
+            <button type="button" class="danger" onclick="${onDeleteFnName}('${escapeHtml(entry.date)}')">${t("btnDel")}</button>
+          </div>
+        </div>
+        <ol class="numbered-list">${rowsHtml}</ol>
+      </div>
+    `;
+  }
+
+  function loadGratitudeToForm(dateStr) {
+    document.getElementById("main-date").value = dateStr;
+    document.getElementById("ref-date").value = dateStr;
+    syncCalendarUI(dateStr);
+    applyDateChangeSideEffects();
+    document.getElementById("grat-slots-input-1")?.focus();
+  }
+
+  function loadWinsToForm(dateStr) {
+    document.getElementById("main-date").value = dateStr;
+    document.getElementById("ref-date").value = dateStr;
+    syncCalendarUI(dateStr);
+    applyDateChangeSideEffects();
+    document.getElementById("wins-slots-input-1")?.focus();
+  }
+
+  function renderGratitudeList() {
+    const mode = document.getElementById("grat-filter-mode")?.value || "day";
+    const refDate = document.getElementById("main-date")?.value || getTodayStr();
+    const listEl = document.getElementById("gratitude-list");
+    const entries = (mode === "all" ? gratitudeEntries : gratitudeEntries.filter(g => g.date === refDate))
+      .filter(g => Array.isArray(g.items) && g.items.some(Boolean));
+
+    if (!entries.length) {
+      listEl.innerHTML = `<p class="subtitle" style="padding:12px 0;">${t("noGrat")}</p>`;
+      return;
+    }
+
+    listEl.innerHTML = entries.map(g => renderNumberedEntryCard(g, "deleteGratitude", true)).join("");
+  }
+
+  async function saveWins() {
+    const errEl = document.getElementById("wins-error");
+    const noticeEl = document.getElementById("wins-notice");
+    errEl.textContent = "";
+    noticeEl.textContent = "";
+
+    const items = readNumberedSlotValues("wins-slots", 5);
+    if (!items.some(Boolean)) {
+      errEl.textContent = t("errEmptyWins");
+      return;
+    }
+
+    const dateStr = document.getElementById("main-date").value || getTodayStr();
+    const existingIdx = winsEntries.findIndex(w => w.date === dateStr);
+    if (existingIdx >= 0) {
+      winsEntries[existingIdx] = { id: dateStr, date: dateStr, items };
+    } else {
+      winsEntries.unshift({ id: dateStr, date: dateStr, items });
+      winsEntries.sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    await syncNoteTypeToCloud("wins", dateStr, items);
+    noticeEl.textContent = t("noticeSavedWins");
+    renderWinsList();
+  }
+
+  function clearWinsSlots() {
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById(`wins-slots-input-${i}`);
+      if (el) el.value = "";
+    }
+    document.getElementById("wins-error").textContent = "";
+    document.getElementById("wins-notice").textContent = "";
+  }
+
+  async function deleteWins(dateStr) {
+    if (!confirm(t("confirmDelGrat"))) return;
+    winsEntries = winsEntries.filter(w => w.date !== dateStr);
+    saveWinsLocal();
+    await deleteNoteTypeFromCloud("wins", dateStr);
+    if ((document.getElementById("main-date")?.value || getTodayStr()) === dateStr) {
+      clearWinsSlots();
+    }
+    renderWinsList();
+  }
+
+  function renderWinsList() {
+    const mode = document.getElementById("wins-filter-mode")?.value || "day";
+    const refDate = document.getElementById("main-date")?.value || getTodayStr();
+    const listEl = document.getElementById("wins-list");
+    const entries = (mode === "all" ? winsEntries : winsEntries.filter(w => w.date === refDate))
+      .filter(w => Array.isArray(w.items) && w.items.some(Boolean));
+
+    if (!entries.length) {
+      listEl.innerHTML = `<p class="subtitle" style="padding:12px 0;">${t("noWins")}</p>`;
+      return;
+    }
+
+    listEl.innerHTML = entries.map(w => renderNumberedEntryCard(w, "deleteWins", false)).join("");
+  }
+
+  function renderSummaryAndCharts() {
+    const refDate = document.getElementById("ref-date")?.value || document.getElementById("main-date")?.value || getTodayStr();
+    const tbody = document.getElementById("summary-body");
+
+    const dayLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, "day"));
+    const weekLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, "week"));
+    const monthLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, "month"));
+    const yearLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, "year"));
+    const selLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, currentChartPeriod));
+
+    const sumByCat = logs => {
+      const map = {};
+      logs.forEach(l => {
+        const matched = userCategories.find(c => c.name === l.category || c.fa === l.category || c.en === l.category);
+        const key = matched ? matched.name : l.category;
+        map[key] = (map[key] || 0) + Number(l.duration_minutes || 0);
+      });
+      return map;
+    };
+
+    const mDay = sumByCat(dayLogs);
+    const mWeek = sumByCat(weekLogs);
+    const mMonth = sumByCat(monthLogs);
+    const mYear = sumByCat(yearLogs);
+    const mSel = sumByCat(selLogs);
+
+    const totalDay = Object.values(mDay).reduce((a, b) => a + b, 0);
+    const totalWeek = Object.values(mWeek).reduce((a, b) => a + b, 0);
+    const totalMonth = Object.values(mMonth).reduce((a, b) => a + b, 0);
+    const totalYear = Object.values(mYear).reduce((a, b) => a + b, 0);
+    const totalSel = Object.values(mSel).reduce((a, b) => a + b, 0);
+
+    const toHrs = mins => (mins / 60).toFixed(1);
+    const pct = (part, whole) => whole > 0 ? ((part / whole) * 100).toFixed(1) + "%" : "0.0%";
+
+    tbody.innerHTML = userCategories.map(c => {
+      const d = mDay[c.name] || 0;
+      const w = mWeek[c.name] || 0;
+      const m = mMonth[c.name] || 0;
+      const y = mYear[c.name] || 0;
+      const s = mSel[c.name] || 0;
+      const catLabel = getCategoryLabel(c.name);
+      return `
+        <tr>
+          <td><span class="badge" style="background:${c.color}22; color:${c.color};"><span class="cat-icon">${escapeHtml(c.icon)}</span><span class="dot" style="background:${c.color};"></span>${escapeHtml(catLabel)}</span></td>
+          <td class="num-mono">${toHrs(d)}</td>
+          <td class="num-mono">${toHrs(w)}</td>
+          <td class="num-mono">${toHrs(m)}</td>
+          <td class="num-mono">${toHrs(y)}</td>
+          <td class="num-mono">${pct(s, totalSel)}</td>
+          <td class="num-mono">${pct(y, totalYear)}</td>
+        </tr>
+      `;
+    }).join("") + `
+      <tr style="font-weight:800; background:var(--soft-box);">
+        <td>${t("totalRow")}</td>
+        <td class="num-mono">${toHrs(totalDay)}</td>
+        <td class="num-mono">${toHrs(totalWeek)}</td>
+        <td class="num-mono">${toHrs(totalMonth)}</td>
+        <td class="num-mono">${toHrs(totalYear)}</td>
+        <td class="num-mono">100%</td>
+        <td class="num-mono">100%</td>
+      </tr>
+    `;
+
+    const labels = userCategories.map(c => `${c.icon ? c.icon + " " : ""}${getCategoryLabel(c.name)}`);
+    const colors = userCategories.map(c => c.color);
+    const values = userCategories.map(c => Number(((mSel[c.name] || 0) / 60).toFixed(2)));
+
+    if (pieChartInstance) pieChartInstance.destroy();
+    if (barChartInstance) barChartInstance.destroy();
+
+    const pieCtx = document.getElementById("pieChart").getContext("2d");
+    const barCtx = document.getElementById("barChart").getContext("2d");
+
+    pieChartInstance = new Chart(pieCtx, {
+      type: "doughnut",
+      data: {
+        labels,
+        datasets: [{ data: values, backgroundColor: colors }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: "#e2e8f0" } } }
+      }
+    });
+
+    barChartInstance = new Chart(barCtx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{ label: t("hrUnit"), data: values, backgroundColor: colors, borderRadius: 8 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.12)" } },
+          y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.12)" } }
+        }
+      }
+    });
+  }
+
+  function applyPrintChartStyle(isPrinting) {
+    const labelColor = isPrinting ? "#0f172a" : "#e2e8f0";
+    const tickColor = isPrinting ? "#0f172a" : "#cbd5e1";
+    const gridColor = isPrinting ? "rgba(15, 23, 42, 0.18)" : "rgba(148, 163, 184, 0.12)";
+
+    if (pieChartInstance) {
+      pieChartInstance.options.plugins.legend.labels.color = labelColor;
+      pieChartInstance.resize();
+      pieChartInstance.update("none");
+    }
+    if (barChartInstance) {
+      barChartInstance.options.scales.x.ticks.color = tickColor;
+      barChartInstance.options.scales.y.ticks.color = tickColor;
+      barChartInstance.options.scales.x.grid.color = gridColor;
+      barChartInstance.options.scales.y.grid.color = gridColor;
+      barChartInstance.resize();
+      barChartInstance.update("none");
+    }
+  }
+
+  function prepareChartsForPrint() {
+    applyPrintChartStyle(true);
+    [
+      { instance: pieChartInstance, canvasId: "pieChart" },
+      { instance: barChartInstance, canvasId: "barChart" }
+    ].forEach(({ instance, canvasId }) => {
+      const canvas = document.getElementById(canvasId);
+      if (!instance || !canvas) return;
+      let img = canvas.parentElement.querySelector(".print-chart-img");
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "print-chart-img";
+        canvas.parentElement.appendChild(img);
+      }
+      img.src = instance.toBase64Image("image/png", 1);
+      img.style.display = "block";
+      canvas.style.display = "none";
+    });
+  }
+
+  function restoreChartsAfterPrint() {
+    document.querySelectorAll(".print-chart-img").forEach(img => {
+      img.style.display = "none";
+    });
+    ["pieChart", "barChart"].forEach(id => {
+      const c = document.getElementById(id);
+      if (c) c.style.display = "block";
+    });
+    applyPrintChartStyle(false);
+  }
+
+  function printReportSafe() {
+    prepareChartsForPrint();
+    setTimeout(() => {
+      window.print();
+    }, 120);
+  }
+
+  window.addEventListener("beforeprint", prepareChartsForPrint);
+  window.addEventListener("afterprint", restoreChartsAfterPrint);
+
+  function exportCSV(scope) {
+    const mode = scope === "all" ? "all" : (document.getElementById("log-filter-mode")?.value || "day");
+    const refDate = document.getElementById("main-date")?.value || getTodayStr();
+    const rows = allLogs.filter(l => isInPeriod(l.log_date, refDate, mode));
+
+    if (!rows.length) {
+      alert(t("noExportData"));
+      return;
+    }
+
+    const headers = ["Date_Gregorian", "Date_Jalali", "Start", "End", "Duration_Minutes", "Category", "Activity"];
+    const csvLines = [
+      headers.join(","),
+      ...rows.map(r => [
+        r.log_date,
+        formatJalaliShort(r.log_date),
+        (r.start_time || "").slice(0, 5),
+        (r.end_time || "").slice(0, 5),
+        r.duration_minutes,
+        `"${String(getCategoryLabel(r.category) || "").replace(/"/g, '""')}"`,
+        `"${String(r.activity || "").replace(/"/g, '""')}"`
+      ].join(","))
+    ];
+
+    const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `time-log-${refDate}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  (async function init() {
+    applyLanguage();
+    const { data } = await sb.auth.getSession();
+    if (data?.session?.user) {
+      await showApp(data.session.user);
+    }
+  })();
+</script>
+</body>
+</html>
