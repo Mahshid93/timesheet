@@ -53,13 +53,18 @@
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(16, 28, 54, 0.96) 0%, rgba(11, 20, 40, 0.98) 100%);
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(16, 28, 54, 0.98) 0%, rgba(11, 20, 40, 0.99) 100%);
       border-radius: 22px;
       padding: 24px;
       box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
       margin-bottom: 22px;
       border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+    }
+
+    .card.dropdown-active {
+      z-index: 1200;
     }
 
     h2 {
@@ -206,22 +211,26 @@
       flex-wrap: wrap;
       gap: 12px;
       position: relative;
+      z-index: 20;
     }
 
     .cat-name-field {
       position: relative;
       flex: 1 1 240px;
       min-width: 220px;
+      z-index: 30;
     }
 
     .icon-color-pair {
       display: inline-flex;
       align-items: flex-end;
       gap: 6px;
+      z-index: 30;
     }
 
     .icon-picker-box {
       position: relative;
+      z-index: 35;
     }
 
     .icon-combo-btn {
@@ -271,11 +280,11 @@
       position: absolute;
       top: calc(100% + 6px);
       inset-inline-start: 0;
-      z-index: 60;
+      z-index: 9999;
       background: #0b152b;
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(96, 165, 250, 0.55);
       border-radius: 16px;
-      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.75);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.85);
       padding: 10px;
       width: min(360px, 92vw);
       max-height: 290px;
@@ -903,7 +912,7 @@
     <!-- ==================== صفحه ۲: تاریخ و کارهای روزانه (ثبت زمان) ==================== -->
     <div id="page-daily" class="hidden">
       <!-- مدیریت جمع‌وجور حوزه‌ها داخل فیلد نام حوزه + آیکون و رنگ کنار هم -->
-      <div class="card no-print">
+      <div class="card no-print" id="cat-builder-card">
         <div class="cat-builder-bar">
           <div class="cat-name-field" id="cat-name-dropdown-anchor">
             <label id="lbl-new-cat-name">نام حوزه</label>
@@ -1610,6 +1619,13 @@
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
   }
 
+  function refreshBuilderCardLayer() {
+    const card = document.getElementById("cat-builder-card");
+    const catOpen = !document.getElementById("cat-dropdown-panel")?.classList.contains("hidden");
+    const iconOpen = !document.getElementById("icon-dropdown-panel")?.classList.contains("hidden");
+    card?.classList.toggle("dropdown-active", Boolean(catOpen || iconOpen));
+  }
+
   /* --- منوی کشویی آیکون‌ها --- */
   function buildIconDropdownContent() {
     const panel = document.getElementById("icon-dropdown-panel");
@@ -1635,6 +1651,7 @@
     } else {
       panel.classList.add("hidden");
     }
+    refreshBuilderCardLayer();
   }
 
   function selectIconFromDropdown(ic) {
@@ -1642,6 +1659,7 @@
     if (inp) inp.value = ic;
     syncIconGridSelection();
     document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
+    refreshBuilderCardLayer();
   }
 
   function syncIconGridSelection() {
@@ -1656,6 +1674,7 @@
     document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
     renderCategoryDropdown();
     document.getElementById("cat-dropdown-panel")?.classList.remove("hidden");
+    refreshBuilderCardLayer();
   }
 
   function renderCategoryDropdown() {
@@ -1696,6 +1715,7 @@
   function selectCategoryFromDropdown(idx) {
     startEditCategory(idx);
     document.getElementById("cat-dropdown-panel")?.classList.add("hidden");
+    refreshBuilderCardLayer();
   }
 
   document.addEventListener("click", e => {
@@ -1707,6 +1727,7 @@
     if (catAnchor && !catAnchor.contains(e.target)) {
       document.getElementById("cat-dropdown-panel")?.classList.add("hidden");
     }
+    refreshBuilderCardLayer();
   });
 
   function populateJalaliPickerOptions(selectedJ) {
