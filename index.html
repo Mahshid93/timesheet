@@ -12,23 +12,25 @@
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --emerald: #34d399;
-      --bg: #0a051e;
-      --bg-grad:
-        radial-gradient(circle at 85% 5%, rgba(99, 102, 241, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 12% 20%, rgba(168, 85, 247, 0.18) 0%, transparent 42%),
-        linear-gradient(180deg, #0d0726 0%, #0a051e 55%, #060314 100%);
-      --soft-box: rgba(27, 19, 61, 0.8);
-      --mid-box: rgba(42, 32, 88, 0.88);
-      --mid-box-soft: rgba(51, 40, 104, 0.86);
-      --mid-box-input: rgba(62, 50, 122, 0.94);
-      --mid-box-border: rgba(167, 139, 250, 0.28);
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --bg: #070d1b;
+      --bg-grad: radial-gradient(circle at top right, #132347 0%, #070d1b 55%, #050914 100%);
+      --card: #0e182e;
+      --soft-box: #13203d;
+      /* طیف میانه و متعادل برای باکس‌های متنی (نه تیره، نه سفیدِ زننده) */
+      --mid-box: #24375c;
+      --mid-box-soft: #2a406a;
+      --mid-box-input: #314a7a;
+      --mid-box-border: rgba(147, 197, 253, 0.28);
       --text: #f8fafc;
-      --muted: #cbd5e1;
-      --border: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(129, 140, 248, 0.45);
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(96, 165, 250, 0.35);
+      --success: #10b981;
+      --success-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
       --font-ui: 'Vazirmatn', Tahoma, sans-serif;
       --font-num: 'JetBrains Mono', 'Vazirmatn', monospace;
     }
@@ -44,10 +46,10 @@
       min-height: 100vh;
       background: var(--bg-grad);
       color: var(--text);
-      padding: 18px 14px 40px;
+      padding: 16px 14px 30px;
       font-size: 16px;
       line-height: 1.8;
-      overflow-x: hidden;
+      letter-spacing: -0.01em;
     }
 
     .container {
@@ -55,41 +57,7 @@
       margin: 0 auto;
     }
 
-    .hero-banner {
-      text-align: center;
-      margin-bottom: 18px;
-      padding: 6px 12px;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: clamp(26px, 4.2vw, 40px);
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-    }
-
-    .hero-gradient-word {
-      background: linear-gradient(90deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 5px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--emerald);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      backdrop-filter: blur(10px);
-    }
-
+    /* هدر باریک، ظریف و جدا از کارت‌های محتوا */
     .app-header {
       position: relative;
       z-index: 10;
@@ -98,13 +66,13 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       margin-bottom: 16px;
-      border-radius: 20px;
-      background: rgba(18, 12, 42, 0.85);
-      border: 1px solid rgba(167, 139, 250, 0.22);
-      box-shadow: 0 12px 32px rgba(5, 2, 20, 0.5);
-      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      background: rgba(8, 15, 31, 0.78);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+      backdrop-filter: blur(10px);
     }
 
     .header-brand {
@@ -119,24 +87,28 @@
       font-size: 17px;
       font-weight: 800;
       color: var(--text);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
     }
 
     .user-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(129, 140, 248, 0.3);
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.25);
       font-size: 12.5px;
       font-weight: 600;
-      color: #e2e8f0;
+      color: #cbd5e1;
+      line-height: 1.4;
     }
 
     .user-chip strong {
-      color: #c4b5fd;
+      color: #93c5fd;
       font-family: var(--font-num);
+      font-weight: 700;
     }
 
     .header-actions {
@@ -149,51 +121,96 @@
     .header-btn {
       min-height: 36px;
       height: 36px;
-      padding: 0 12px;
+      padding: 0 11px;
       font-size: 12.5px;
       font-weight: 700;
-      border-radius: 12px;
+      border-radius: 10px;
+      gap: 6px;
       width: auto;
     }
 
     .header-btn-excel {
       background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .header-btn-excel:hover {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(52, 211, 153, 0.55);
     }
 
     .header-btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(19, 32, 61, 0.72);
       color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .header-btn-ghost:hover {
+      background: rgba(30, 48, 88, 0.9);
+      border-color: var(--border-strong);
     }
 
     .header-btn-logout {
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
       border: 1px solid rgba(248, 113, 113, 0.32);
+    }
+
+    .header-btn-logout:hover {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+
+    .icon-svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .card {
       position: relative;
       z-index: 1;
-      background: linear-gradient(165deg, rgba(24, 16, 56, 0.9) 0%, rgba(13, 9, 33, 0.95) 100%);
-      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(16, 28, 54, 0.98) 0%, rgba(11, 20, 40, 0.99) 100%);
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 20px 48px rgba(4, 2, 16, 0.55);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
       margin-bottom: 22px;
       border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
     }
 
-    h2 { margin: 0 0 6px 0; font-size: 22px; font-weight: 800; }
-    h3 { margin: 0 0 8px 0; font-size: 18px; font-weight: 800; }
-    h4 { margin: 0 0 10px 0; font-size: 16px; font-weight: 700; }
+    .card.dropdown-active {
+      z-index: 1200;
+    }
+
+    h2 {
+      margin: 0 0 6px 0;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    h4 {
+      margin: 0 0 10px 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
 
     .subtitle {
-      font-size: 13.5px;
+      font-size: 14px;
+      font-weight: 500;
       color: var(--muted);
-      opacity: 0.85;
       margin: 0;
     }
 
@@ -205,79 +222,120 @@
     }
 
     .nav-tab {
-      flex: 1 1 200px;
-      background: rgba(255, 255, 255, 0.04);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      min-height: 52px;
-      border-radius: 18px;
-      font-size: 14px;
-      font-weight: 800;
+      position: relative;
+      flex: 1 1 185px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      min-height: 50px;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.3);
+    }
+
+    .nav-tab:hover {
+      background: var(--soft-box);
+      border-color: var(--border-strong);
     }
 
     .nav-tab.active {
-      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
-      border-color: rgba(196, 181, 253, 0.55);
-      box-shadow: 0 12px 26px rgba(99, 102, 241, 0.35);
+      border-color: rgba(147, 197, 253, 0.55);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
     }
 
+    /* نشانگر گرافیکیِ موقعیت در صفحات */
     .page-indicator {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      padding: 13px 18px;
+      padding: 12px 16px;
       margin-bottom: 18px;
-      border-radius: 20px;
-      background: rgba(20, 14, 48, 0.85);
-      border: 1px solid rgba(167, 139, 250, 0.25);
+      border-radius: 16px;
+      background: rgba(14, 24, 46, 0.92);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.28);
     }
 
-    .indicator-current { display: flex; align-items: center; gap: 12px; }
+    .indicator-current {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
     .indicator-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 40px;
-      height: 36px;
+      min-width: 34px;
+      height: 34px;
       padding: 0 10px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-      color: #fff;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
       font-family: var(--font-num);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
     }
 
-    .indicator-title { margin: 0; font-size: 15px; font-weight: 800; }
-    .indicator-desc { margin: 2px 0 0 0; font-size: 12.5px; color: var(--muted); opacity: 0.8; }
+    .indicator-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
 
-    .stepper-track { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .indicator-desc {
+      margin: 2px 0 0 0;
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .stepper-track {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
     .step-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #13203d;
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.18);
       cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .step-pill:hover {
+      color: #e2e8f0;
+      border-color: rgba(147, 197, 253, 0.35);
     }
 
     .step-pill.active {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.65);
     }
 
-    .step-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
 
     .date-strip {
       display: flex;
@@ -287,76 +345,268 @@
       gap: 16px;
       background: var(--soft-box);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 18px;
       padding: 16px 20px;
       margin-bottom: 22px;
     }
 
-    .date-controls { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-    .jalali-picker-row { display: flex; align-items: center; gap: 6px; width: 255px; }
-
-    .dual-date-badges {
+    .date-controls {
       display: flex;
+      align-items: flex-end;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
     }
 
-    .date-chip {
+    .jalali-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 245px;
+    }
+
+    .jalali-picker-row select {
+      min-height: 48px;
+      padding: 8px 6px;
+      font-size: 13.5px;
       font-family: var(--font-num);
-      font-size: 12.5px;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
       color: #e2e8f0;
+      margin-bottom: 6px;
     }
-
-    .date-chip.emerald {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(52, 211, 153, 0.35);
-      color: #6ee7b7;
-    }
-
-    label { display: block; font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 14.5px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 15.5px;
       font-weight: 500;
-      background: rgba(9, 5, 26, 0.85);
+      background: #091224;
       color: var(--text);
-      min-height: 46px;
+      min-height: 48px;
       color-scheme: dark;
     }
 
-    input[type="time"], input[type="date"] {
+    /* باکس میانهِ متعادل مخصوص بخش‌هایی که متن/نوشته دارند */
+    .mid-note-box {
+      background: var(--mid-box);
+      color: var(--text);
+      border: 1px solid var(--mid-box-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.24);
+    }
+
+    .mid-note-box input[type="text"],
+    .mid-note-box textarea {
+      background: var(--mid-box-input);
+      color: var(--text);
+      border: 1px solid rgba(191, 219, 254, 0.34);
+      color-scheme: dark;
+    }
+
+    .mid-note-box input[type="text"]::placeholder,
+    .mid-note-box textarea::placeholder {
+      color: #cbd5e1;
+      opacity: 0.85;
+    }
+
+    .mid-note-box input[type="text"]:focus,
+    .mid-note-box textarea:focus {
+      background: #38558c;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.24);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .cat-builder-bar {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .cat-name-field {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 220px;
+      z-index: 30;
+    }
+
+    .icon-color-pair {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 6px;
+      z-index: 30;
+    }
+
+    .icon-picker-box {
+      position: relative;
+      z-index: 35;
+    }
+
+    .icon-combo-btn {
+      min-height: 48px;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #091224;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .icon-combo-btn:hover {
+      background: #0f1d38;
+      border-color: var(--border-strong);
+      transform: none;
+    }
+
+    .icon-mini-input {
+      width: 44px;
+      min-height: 36px;
+      height: 36px;
+      padding: 4px;
+      text-align: center;
+      font-size: 19px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #060c1a;
+      color: var(--text);
+    }
+
+    input[type="color"].compact-color {
+      width: 52px;
+      height: 48px;
+      min-height: 48px;
+      padding: 3px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% + 6px);
+      inset-inline-start: 0;
+      z-index: 9999;
+      background: #0b152b;
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      border-radius: 16px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.85);
+      padding: 10px;
+      width: min(360px, 92vw);
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .cat-dropdown-panel {
+      width: 100%;
+      max-height: 270px;
+    }
+
+    .icon-grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 5px;
+    }
+
+    .icon-grid-btn {
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      padding: 0;
+      font-size: 19px;
+      border-radius: 9px;
+      background: var(--soft-box);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .icon-grid-btn:hover {
+      background: #1d315c;
+      border-color: var(--border-strong);
+      transform: none;
+    }
+
+    .icon-grid-btn.selected {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: rgba(147, 197, 253, 0.7);
+    }
+
+    .existing-cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+
+    .existing-cat-row:hover {
+      background: var(--soft-box);
+      border-color: var(--border);
+    }
+
+    .existing-cat-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input[type="date"],
+    input.time-24 {
       font-family: var(--font-num);
+      font-size: 14.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input.time-24 {
       direction: ltr;
       text-align: center;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #818cf8;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
     }
 
     button {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       color: #fff;
-      border: 1px solid rgba(196, 181, 253, 0.28);
-      border-radius: 14px;
-      padding: 11px 18px;
-      min-height: 46px;
-      font-size: 14px;
-      font-weight: 800;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      border-radius: 12px;
+      padding: 12px 18px;
+      min-height: 48px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s ease;
+      transition: 0.18s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -364,35 +614,27 @@
     }
 
     button:hover {
-      background: linear-gradient(135deg, #6366f1 0%, #9333ea 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       transform: translateY(-1px);
     }
 
     button.success {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border-color: rgba(110, 231, 183, 0.35);
+      border-color: rgba(110, 231, 183, 0.3);
       width: auto;
     }
-
-    button.outline {
-      background: rgba(255, 255, 255, 0.05);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      width: auto;
-      min-height: 42px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 700;
+    button.success:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
     }
 
-    button.sm {
-      min-height: 34px;
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 10px;
+    button.secondary {
+      background: #1e293b;
+      border-color: rgba(148, 163, 184, 0.25);
       width: auto;
     }
+    button.secondary:hover { background: #334155; }
 
+    /* دکمه حذف ملایم و غیرجیغ */
     button.danger {
       background: rgba(220, 38, 38, 0.2);
       color: #fca5a5;
@@ -400,24 +642,75 @@
       width: auto;
       min-height: 34px;
       padding: 5px 11px;
-      font-size: 12px;
-      border-radius: 10px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+    button.danger:hover {
+      background: rgba(220, 38, 38, 0.34);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
     }
 
-    .todo-add-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .todo-add-row input { flex: 1 1 240px; }
+    button.outline {
+      background: rgba(19, 32, 61, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      width: auto;
+      min-height: 42px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    button.outline:hover {
+      background: #1a2d54;
+      border-color: var(--border-strong);
+    }
+    button.outline.active {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #fff;
+      border-color: rgba(147, 197, 253, 0.45);
+    }
 
-    .todo-list { list-style: none; padding: 0; margin: 14px 0 0 0; display: flex; flex-direction: column; gap: 10px; }
+    button.sm {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-radius: 9px;
+      width: auto;
+    }
 
+    .todo-add-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .todo-add-row input {
+      flex: 1 1 240px;
+    }
+
+    .todo-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* باکس میانه برای آیتم‌های نوشته‌شده در کارهای امروز */
     .todo-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       background: var(--mid-box);
+      color: var(--text);
       border: 1px solid var(--mid-box-border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 12px 14px;
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.2);
     }
 
     .todo-check-label {
@@ -427,126 +720,222 @@
       margin: 0;
       cursor: pointer;
       flex: 1;
+      font-size: 15.5px;
       font-weight: 600;
+      color: var(--text);
     }
 
+    /* تیکِ واضح و کاملاً مشخص */
     .todo-tick-box {
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      min-height: 22px;
-      accent-color: #10b981;
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      min-height: 24px;
+      padding: 0;
+      border-radius: 7px;
+      border: 2px solid #7dd3fc;
+      background: #0d1b34;
       cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
     }
 
-    .todo-done-text { text-decoration: line-through; opacity: 0.65; }
+    .todo-tick-box:hover {
+      border-color: #34d399;
+      background: #13284b;
+    }
 
-    .time-entry-row {
+    .todo-tick-box:checked {
+      border-color: #10b981;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .todo-tick-box:checked::after {
+      content: "";
+      position: absolute;
+      left: 6.5px;
+      top: 2.5px;
+      width: 6px;
+      height: 12px;
+      border: solid #042f2e;
+      border-width: 0 2.8px 2.8px 0;
+      transform: rotate(42deg);
+    }
+
+    .todo-done-text {
+      text-decoration: line-through;
+      color: #cbd5e1;
+      opacity: 0.72;
+      font-weight: 500;
+    }
+
+    .grid-form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
       align-items: end;
-    }
-
-    .cat-manager-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-
-    .emoji-preset-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .emoji-chip {
-      min-height: 32px;
-      height: 32px;
-      padding: 0 9px;
-      font-size: 15px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      width: auto;
-    }
-
-    .emoji-chip.active {
-      background: rgba(99, 102, 241, 0.35);
-      border-color: #a5b4fc;
-    }
-
-    .cat-cards-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .cat-pill-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--mid-box-soft);
-      border: 1px solid var(--mid-box-border);
-      font-size: 13px;
-      font-weight: 700;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 20px;
     }
 
-    .chart-box { position: relative; height: 300px; width: 100%; }
+    .helper-bar {
+      background: var(--soft-box);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 11px 8px; text-align: center; }
-    th { background: var(--soft-box); font-weight: 800; }
-    td.num-mono { font-family: var(--font-num); font-size: 13px; color: #c4b5fd; }
+    .timer-display {
+      font-family: var(--font-num);
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: #60a5fa;
+      direction: ltr;
+      background: #081020;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+
+    .print-chart-img {
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 13px 10px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      background: var(--soft-box);
+      color: #f8fafc;
+      font-weight: 800;
+    }
+
+    td.num-mono {
+      font-family: var(--font-num);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    tr:hover {
+      background: rgba(59, 130, 246, 0.06);
+    }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
+      gap: 7px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cat-icon {
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
     }
 
     .numbered-slots {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 10px 14px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
+    /* باکس میانه برای فیلدهای نوشتاری شکرگزاری و افتخارات */
     .slot-row {
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--mid-box-soft);
       border: 1px solid var(--mid-box-border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 8px 10px;
     }
 
-    .slot-num { font-family: var(--font-num); font-weight: 800; color: #c4b5fd; min-width: 24px; text-align: center; }
-    .slot-row input { min-height: 40px; padding: 8px 12px; background: var(--mid-box-input); }
+    .slot-num {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 14px;
+      color: #93c5fd;
+      min-width: 26px;
+      text-align: center;
+    }
 
+    .slot-row input {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 14.5px;
+      background: var(--mid-box-input);
+      color: var(--text);
+      border: 1px solid rgba(191, 219, 254, 0.32);
+      color-scheme: dark;
+    }
+
+    .slot-row input::placeholder {
+      color: #cbd5e1;
+      opacity: 0.85;
+    }
+
+    .slot-row input:focus {
+      background: #38558c;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.24);
+    }
+
+    /* باکس میانه برای نمایش یادداشت‌های ذخیره‌شده */
     .gratitude-item {
       background: var(--mid-box);
+      color: var(--text);
       border: 1px solid var(--mid-box-border);
-      border-radius: 18px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 16px;
       margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.22);
     }
 
     .gratitude-meta {
@@ -555,1057 +944,1868 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 12.5px;
-      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(191, 219, 254, 0.2);
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
     }
 
-    .numbered-list { margin: 6px 0 0 0; padding-inline-start: 20px; }
-    .numbered-list li { margin-bottom: 4px; }
+    .numbered-list {
+      margin: 8px 0 0 0;
+      padding-inline-start: 22px;
+      color: var(--text);
+      font-weight: 500;
+    }
 
-    .hidden { display: none !important; }
-    .error { color: #f87171; font-size: 14px; font-weight: 700; margin-top: 10px; }
-    .notice { color: #34d399; font-size: 14px; font-weight: 700; margin-top: 8px; }
+    .numbered-list li {
+      margin-bottom: 6px;
+      line-height: 1.75;
+    }
+
+    .error {
+      color: #f87171;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .notice {
+      color: #34d399;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @page {
+      margin: 10mm;
+      size: A4 portrait;
+    }
 
     @media print {
-      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
-      .no-print { display: none !important; }
-      .card, .todo-item, .gratitude-item { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
-      th, td { color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+      * {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        min-height: auto !important;
+      }
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        margin-bottom: 12px !important;
+        backdrop-filter: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .card > div[style*="background:var(--soft-box)"],
+      .grid-2 > div {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 10px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .gratitude-item,
+      .todo-item {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 10px 12px !important;
+        margin-bottom: 8px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .todo-check-label,
+      .numbered-list {
+        color: #0f172a !important;
+      }
+      .gratitude-meta {
+        color: #334155 !important;
+      }
+      .grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .chart-box {
+        position: relative !important;
+        height: auto !important;
+        max-height: none !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        text-align: center !important;
+      }
+      .chart-box canvas {
+        display: none !important;
+      }
+      .print-chart-img {
+        display: block !important;
+        max-width: 100% !important;
+        max-height: 230px !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 auto !important;
+      }
+      table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        font-size: 11px !important;
+        color: #0f172a !important;
+      }
+      th, td {
+        padding: 5px 4px !important;
+        word-wrap: break-word !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      th {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+      }
+      td.num-mono {
+        color: #0f172a !important;
+      }
+      .badge {
+        border: 1px solid #94a3b8 !important;
+      }
+      h2 { color: #0f172a !important; font-size: 17px !important; margin-bottom: 2px !important; }
+      h3 { color: #0f172a !important; font-size: 15px !important; margin-bottom: 4px !important; }
+      h4 { color: #0f172a !important; font-size: 13.5px !important; margin-bottom: 6px !important; }
+      .subtitle { color: #334155 !important; font-size: 11.5px !important; }
     }
   </style>
 </head>
 <body>
 <div class="container">
 
-  <div class="hero-banner no-print">
-    <h1 class="hero-title" id="hero-main-title">دفترچه <span class="hero-gradient-word" id="hero-grad-word">فراوانی و زمان</span></h1>
-    <div class="hero-pill" id="hero-pill-text">روز پربرکتی داشته باشی همسفر</div>
-  </div>
-
-  <!-- صفحه ورود -->
-  <div id="login-view" class="card" style="max-width: 440px; margin: 24px auto;">
+  <!-- صفحه ورود با دکمه کوچک تغییر زبان در بالا -->
+  <div id="login-view" class="card" style="max-width: 440px; margin: 55px auto;">
     <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
       <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-login">🌐 English</button>
     </div>
-    <div style="text-align:center; margin-bottom:20px;">
+
+    <div style="text-align:center; margin-bottom:22px;">
       <h2 id="login-title">ورود به دفترچه زمان</h2>
       <p class="subtitle" id="login-subtitle">نام کاربری و رمز عبور خود را وارد کنید</p>
     </div>
+
     <div style="margin-bottom:14px;">
       <label id="lbl-username">نام کاربری</label>
-      <input type="text" id="username" value="demo" dir="ltr" />
+      <input type="text" id="username" dir="ltr" autocomplete="off" />
     </div>
+
     <div style="margin-bottom:20px;">
       <label id="lbl-password">رمز عبور</label>
-      <input type="password" id="password" value="1234" dir="ltr" onkeydown="if(event.key==='Enter') login()" />
+      <input type="password" id="password" placeholder="••••••••" dir="ltr" autocomplete="new-password" onkeydown="if(event.key==='Enter') login()" />
     </div>
+
     <button id="login-btn" onclick="login()" style="width:100%;">ورود به صفحه اصلی</button>
     <div id="login-error" class="error"></div>
   </div>
 
-  <!-- صفحه اصلی -->
+  <!-- صفحه اصلی پس از ورود -->
   <div id="app-view" class="hidden">
+
+    <!-- هدر باریک، ظریف و جدا از کارت‌های محتوا -->
     <header class="app-header">
       <div class="header-brand">
-        <span class="header-title" id="app-title">دفترچه ثبت و تحلیل زمان</span>
+        <h1 class="header-title" id="app-title">دفترچه ثبت و تحلیل زمان</h1>
         <span class="user-chip">
-          <span id="user-label-prefix">کاربر:</span>
+          <span id="user-label-prefix">نام کاربری:</span>
           <strong id="user-name-value"></strong>
         </span>
       </div>
+
       <div class="header-actions no-print">
         <button type="button" class="header-btn header-btn-ghost" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
-        <button type="button" class="header-btn header-btn-excel" onclick="exportCSV()" id="btn-export">📥 خروجی CSV</button>
-        <button type="button" class="header-btn header-btn-ghost" onclick="window.print()" id="btn-print">🖨️ چاپ</button>
-        <button type="button" class="header-btn header-btn-logout" onclick="logout()" id="btn-logout">خروج</button>
+        <button type="button" class="header-btn header-btn-excel" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 دانلود فایل اکسل</button>
+        <button type="button" class="header-btn header-btn-ghost" onclick="exportCSV('all')" id="btn-export-all">📊 دانلود همه داده‌ها</button>
+        <button type="button" class="header-btn header-btn-ghost" onclick="printReportSafe()" id="btn-print">🖨️ چاپ گزارش</button>
+        <button type="button" class="header-btn header-btn-logout" onclick="logout()" id="btn-logout">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span id="logout-text">خروج</span>
+        </button>
       </div>
     </header>
 
-    <!-- منوی ۳ صفحه (صفحه ۲ ثبت زمان حذف شده و به صفحه ۱ منتقل شده است) -->
+    <!-- منوی ۴ صفحه پس از ورود -->
     <div class="nav-tabs no-print">
-      <button type="button" class="nav-tab active" data-page="todo" onclick="switchPage('todo')" id="nav-todo">✓ ۱. کارهای امروز و ثبت زمان</button>
-      <button type="button" class="nav-tab" data-page="gratitude" onclick="switchPage('gratitude')" id="nav-gratitude">🙏 ۲. شکرگزاری و افتخارات</button>
-      <button type="button" class="nav-tab" data-page="analytics" onclick="switchPage('analytics')" id="nav-analytics">📈 ۳. جداول و نمودارها</button>
+      <button type="button" class="nav-tab active" data-page="todo" onclick="switchPage('todo')" id="nav-todo">
+        ✓ ۱. کارهای امروز
+      </button>
+      <button type="button" class="nav-tab" data-page="daily" onclick="switchPage('daily')" id="nav-daily">
+        🗓️ ۲. تاریخ و ثبت زمان
+      </button>
+      <button type="button" class="nav-tab" data-page="gratitude" onclick="switchPage('gratitude')" id="nav-gratitude">
+        🙏 ۳. شکرگزاری و افتخارات
+      </button>
+      <button type="button" class="nav-tab" data-page="analytics" onclick="switchPage('analytics')" id="nav-analytics">
+        📈 ۴. جداول و نمودارها
+      </button>
     </div>
 
-    <div class="page-indicator no-print">
+    <!-- نشانگر گرافیکیِ صفحه فعال -->
+    <div class="page-indicator no-print" id="page-indicator">
       <div class="indicator-current">
-        <span class="indicator-badge" id="indicator-step-badge">1 / 3</span>
+        <span class="indicator-badge" id="indicator-step-badge">1 / 4</span>
         <div>
-          <p class="indicator-title" id="indicator-title">صفحه ۱: کارهای امروز و ثبت زمان</p>
-          <p class="indicator-desc" id="indicator-desc">ثبت و تیک زدن کارهای روزانه، مدیریت دسته‌بندی‌ها و ثبت زمان فعالیت‌ها</p>
+          <p class="indicator-title" id="indicator-title">صفحه ۱: کارهای امروز</p>
+          <p class="indicator-desc" id="indicator-desc">ثبت و تیک زدن کارهای روزانه در لیست انجام‌دادنی‌ها</p>
         </div>
       </div>
-      <div class="stepper-track">
-        <button type="button" class="step-pill active" data-step="todo" onclick="switchPage('todo')" id="step-1"><span class="step-dot"></span><span>1</span></button>
-        <button type="button" class="step-pill" data-step="gratitude" onclick="switchPage('gratitude')" id="step-2"><span class="step-dot"></span><span>2</span></button>
-        <button type="button" class="step-pill" data-step="analytics" onclick="switchPage('analytics')" id="step-3"><span class="step-dot"></span><span>3</span></button>
+
+      <div class="stepper-track" id="stepper-track">
+        <button type="button" class="step-pill active" data-step="todo" onclick="switchPage('todo')" id="step-pill-todo">
+          <span class="step-dot"></span>
+          <span>۱. کارهای امروز</span>
+        </button>
+        <button type="button" class="step-pill" data-step="daily" onclick="switchPage('daily')" id="step-pill-daily">
+          <span class="step-dot"></span>
+          <span>۲. ثبت زمان</span>
+        </button>
+        <button type="button" class="step-pill" data-step="gratitude" onclick="switchPage('gratitude')" id="step-pill-gratitude">
+          <span class="step-dot"></span>
+          <span>۳. شکرگزاری و افتخارات</span>
+        </button>
+        <button type="button" class="step-pill" data-step="analytics" onclick="switchPage('analytics')" id="step-pill-analytics">
+          <span class="step-dot"></span>
+          <span>۴. جداول و نمودارها</span>
+        </button>
       </div>
     </div>
 
-    <!-- نوار تاریخ با نمایش هم‌زمان شمسی و میلادی -->
+    <!-- انتخابگر تاریخ (شمسی + میلادی) -->
     <div class="date-strip no-print">
       <div class="date-controls">
         <div>
-          <label style="margin-bottom:4px;" id="lbl-greg-date">تاریخ میلادی</label>
-          <div style="width:170px;">
+          <label style="margin-bottom:4px;" id="lbl-main-date">تاریخ</label>
+          <div id="greg-date-wrap" style="width:190px;">
             <input type="date" id="main-date" onchange="onGregDateChange()" />
           </div>
-        </div>
-        <div>
-          <label style="margin-bottom:4px;" id="lbl-jalali-date">تاریخ شمسی</label>
-          <div class="jalali-picker-row">
+          <div id="jalali-date-wrap" class="jalali-picker-row hidden">
             <select id="j-year" onchange="onJalaliPickerChange()"></select>
             <select id="j-month" onchange="onJalaliPickerChange()"></select>
             <select id="j-day" onchange="onJalaliPickerChange()"></select>
           </div>
         </div>
+        <button type="button" class="outline" onclick="toggleCalendarSystem()" id="btn-cal-system">📅 شمسی</button>
         <button type="button" class="outline" onclick="setTodayDate()" id="btn-today">امروز</button>
       </div>
       <div>
-        <h3 style="margin:0;" id="date-strip-heading">تاریخ فعال گزارش و کارها</h3>
-        <div class="dual-date-badges">
-          <span class="date-chip emerald" id="badge-jalali">شمسی: -</span>
-          <span class="date-chip" id="badge-greg">میلادی: -</span>
-        </div>
+        <h3 style="margin:0;" id="date-strip-title">انتخاب تاریخ گزارش و کارها</h3>
+        <p class="subtitle" id="date-strip-sub">تاریخ را به صورت شمسی یا میلادی انتخاب کنید تا همه بخش‌ها بر اساس آن نمایش داده شوند</p>
       </div>
     </div>
 
-    <!-- ==================== صفحه ۱: کارهای امروز + ثبت زمان + دسته‌بندی‌ها ==================== -->
-    <section id="page-todo" class="card">
-      <h2 id="p1-title">کارهای امروز</h2>
-      <p class="subtitle" id="p1-sub">کارهای روزانه را اضافه کنید و پس از انجام تیک بزنید</p>
+    <!-- ==================== صفحه ۱: کارهای امروز (لیست تیک‌خور) ==================== -->
+    <div id="page-todo">
+      <div class="card">
+        <h3 id="todo-title">لیست کارهای امروز</h3>
+        <p class="subtitle" id="todo-sub">کارهایی که باید انجام دهید را اضافه کنید و پس از انجام تیک بزنید</p>
 
-      <div class="todo-add-row no-print">
-        <input type="text" id="todo-input" placeholder="عنوان کار جدید..." onkeydown="if(event.key==='Enter') addTodo()" />
-        <button type="button" class="success" onclick="addTodo()" id="btn-add-todo">+ افزودن کار</button>
-      </div>
-      <ul id="todo-list" class="todo-list"></ul>
-
-      <!-- بخش ثبت زمان به ترتیب خواسته شده: ساعت شروع -> ساعت پایان -> دسته‌بندی -> توضیحات -> ثبت -->
-      <div style="margin-top:28px; padding-top:22px; border-top:1px solid var(--border);">
-        <h3 id="time-sec-title">ثبت زمان فعالیت‌ها</h3>
-        <p class="subtitle" id="time-sec-sub">ابتدا ساعت شروع و پایان را مشخص کنید، سپس دسته‌بندی و توضیحات را وارد کرده و ثبت کنید</p>
-
-        <div class="time-entry-row" style="margin-top:14px;">
-          <div>
-            <label id="lbl-start">ساعت شروع</label>
-            <input type="time" id="entry-start" value="09:00" />
-          </div>
-          <div>
-            <label id="lbl-end">ساعت پایان</label>
-            <input type="time" id="entry-end" value="10:30" />
-          </div>
-          <div>
-            <label id="lbl-cat">دسته‌بندی</label>
-            <select id="entry-category"></select>
-          </div>
-          <div>
-            <label id="lbl-desc">توضیحات</label>
-            <input type="text" id="entry-desc" placeholder="توضیحات فعالیت..." />
-          </div>
-          <div>
-            <button type="button" class="success" style="width:100%;" onclick="addTimeEntry()" id="btn-save-entry">ثبت</button>
+        <div class="mid-note-box no-print" style="margin-top:14px;">
+          <div class="todo-add-row" style="margin-top:0;">
+            <input type="text" id="todo-input" onkeydown="if(event.key==='Enter') addTodoItem()" />
+            <button type="button" class="success" onclick="addTodoItem()" id="btn-add-todo">+ افزودن به لیست</button>
           </div>
         </div>
-        <div id="entry-msg" class="notice"></div>
+        <div id="todo-error" class="error"></div>
 
-        <!-- مدیریت دسته‌بندی‌ها (افزودن، ویرایش آیکون/رنگ/نام، حذف) -->
-        <div style="margin-top:22px; padding:16px; border-radius:18px; background:var(--soft-box); border:1px solid var(--border);" class="no-print">
-          <h4 style="margin:0 0 10px 0;" id="cat-mgr-title">مدیریت دسته‌بندی‌ها (افزودن، ویرایش و حذف)</h4>
+        <ul class="todo-list" id="todo-list"></ul>
+      </div>
+    </div>
 
-          <div class="cat-manager-grid">
+    <!-- ==================== صفحه ۲: تاریخ و کارهای روزانه (ثبت زمان) ==================== -->
+    <div id="page-daily" class="hidden">
+      <div class="card no-print" id="cat-builder-card">
+        <div class="cat-builder-bar">
+          <div class="cat-name-field" id="cat-name-dropdown-anchor">
+            <label id="lbl-new-cat-name">نام حوزه</label>
+            <input
+              type="text"
+              id="cat-input-name"
+              onfocus="openCategoryDropdown()"
+              oninput="renderCategoryDropdown()"
+              onkeydown="if(event.key==='Enter') saveCategory()"
+            />
+            <div id="cat-dropdown-panel" class="dropdown-panel cat-dropdown-panel hidden"></div>
+          </div>
+
+          <div class="icon-color-pair">
+            <div class="icon-picker-box" id="icon-dropdown-anchor">
+              <label id="lbl-new-cat-icon">آیکون</label>
+              <button type="button" class="icon-combo-btn" onclick="toggleIconDropdown(event)" id="btn-open-icon-menu">
+                <input
+                  type="text"
+                  id="cat-input-icon"
+                  class="icon-mini-input"
+                  maxlength="4"
+                  value="✨"
+                  onclick="event.stopPropagation()"
+                  oninput="syncIconGridSelection()"
+                />
+                <span id="icon-caret">▾</span>
+              </button>
+              <div id="icon-dropdown-panel" class="dropdown-panel hidden" onclick="event.stopPropagation()"></div>
+            </div>
+
             <div>
-              <label id="lbl-cat-name">نام دسته‌بندی</label>
-              <input type="text" id="new-cat-name" placeholder="مثلاً مطالعه" />
-            </div>
-            <div>
-              <label id="lbl-cat-icon">آیکون</label>
-              <input type="text" id="new-cat-icon" value="⚡" maxlength="4" style="text-align:center; font-size:18px;" />
-            </div>
-            <div>
-              <label id="lbl-cat-color">رنگ</label>
-              <input type="color" id="new-cat-color" value="#818cf8" style="padding:4px;" />
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button type="button" onclick="saveCategory()" id="btn-save-cat" style="flex:1;">+ ذخیره دسته</button>
-              <button type="button" class="outline hidden" onclick="cancelEditCategory()" id="btn-cancel-cat">لغو</button>
+              <label id="lbl-new-cat-color">رنگ</label>
+              <input type="color" id="cat-input-color" class="compact-color" value="#3b82f6" />
             </div>
           </div>
 
-          <div class="emoji-preset-bar" id="emoji-presets"></div>
-          <div class="cat-cards-list" id="categories-list-view"></div>
-        </div>
-
-        <!-- جدول فعالیت‌های ثبت‌شده امروز -->
-        <div style="margin-top:22px;">
-          <h4 id="entries-table-title">فعالیت‌های ثبت‌شده در تاریخ انتخابی</h4>
-          <table>
-            <thead>
-              <tr>
-                <th id="th-time">بازه زمانی</th>
-                <th id="th-cat">دسته‌بندی</th>
-                <th id="th-desc">توضیحات</th>
-                <th id="th-dur">مدت (دقیقه)</th>
-                <th class="no-print" id="th-del">حذف</th>
-              </tr>
-            </thead>
-            <tbody id="entries-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== صفحه ۲: شکرگزاری و افتخارات ==================== -->
-    <section id="page-gratitude" class="card hidden">
-      <h2 id="p2-title">شکرگزاری و افتخارات</h2>
-      <p class="subtitle" id="p2-sub">نکات قدردانی و موفقیت‌های امروز را بنویسید</p>
-
-      <div class="grid-2" style="margin-top:16px;">
-        <div class="card" style="margin-bottom:0;">
-          <h3 id="g-box-title">شکرگزاری امروز</h3>
-          <div class="numbered-slots" id="gratitude-slots"></div>
-        </div>
-        <div class="card" style="margin-bottom:0;">
-          <h3 id="w-box-title">افتخارات و دستاوردها</h3>
-          <div class="numbered-slots" id="wins-slots"></div>
-        </div>
-      </div>
-
-      <div style="margin-top:16px;" class="no-print">
-        <button type="button" class="success" onclick="saveGratitudeAndWins()" id="btn-save-gw">ذخیره یادداشت‌های امروز</button>
-        <span id="gratitude-msg" class="notice" style="margin-inline-start:12px;"></span>
-      </div>
-
-      <div style="margin-top:24px;">
-        <h4 id="gw-hist-title">سوابق ذخیره‌شده</h4>
-        <div id="gratitude-history"></div>
-      </div>
-    </section>
-
-    <!-- ==================== صفحه ۳: جداول و نمودارها ==================== -->
-    <section id="page-analytics" class="card hidden">
-      <h2 id="p3-title">جداول و نمودارها</h2>
-      <p class="subtitle" id="p3-sub">تحلیل توزیع زمان بر اساس دسته‌بندی‌ها در تاریخ انتخاب‌شده</p>
-
-      <div class="grid-2" style="margin-top:16px;">
-        <div class="card" style="margin-bottom:0;">
-          <h4 id="chart-card-title">نمودار زمانی (دقیقه)</h4>
-          <div class="chart-box">
-            <canvas id="timeChart"></canvas>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="success" onclick="saveCategory()" id="btn-save-cat">+ افزودن حوزه</button>
+            <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
           </div>
         </div>
-        <div class="card" style="margin-bottom:0;">
-          <h4 id="summary-card-title">خلاصه دسته‌بندی‌ها</h4>
-          <table>
-            <thead>
-              <tr>
-                <th id="th-s-cat">دسته‌بندی</th>
-                <th id="th-s-cnt">تعداد</th>
-                <th id="th-s-min">مجموع دقیقه</th>
-                <th id="th-s-hr">ساعت</th>
-              </tr>
-            </thead>
-            <tbody id="analytics-tbody"></tbody>
-          </table>
+        <div id="cat-error" class="error"></div>
+      </div>
+
+      <div class="card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0;" id="entry-title">ثبت کار جدید</h3>
+            <p class="subtitle" id="entry-sub">ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="outline" onclick="quickFill(30)" id="btn-q30">۳۰ دقیقه گذشته تا الان</button>
+            <button class="outline" onclick="quickFill(60)" id="btn-q60">۱ ساعت گذشته تا الان</button>
+          </div>
+        </div>
+
+        <div class="helper-bar">
+          <div>
+            <strong style="font-size:15px;" id="timer-label">⏱️ زمان‌سنج ساده:</strong>
+            <span style="font-size:14px; color:var(--muted);" id="timer-hint">اگر همین الان کاری را شروع می‌کنید، «شروع» و بعد از تمام شدن «پایان» را بزنید.</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="timer-display" id="timer-display">00:00:00</span>
+            <button id="timer-btn" class="success" onclick="toggleTimer()">شروع کار</button>
+          </div>
+        </div>
+
+        <div class="grid-form">
+          <div>
+            <label id="lbl-start">ساعت شروع (۲۴ ساعته)</label>
+            <input type="time" id="start-time" class="time-24" step="60" />
+          </div>
+          <div>
+            <label id="lbl-end">ساعت پایان (۲۴ ساعته)</label>
+            <input type="time" id="end-time" class="time-24" step="60" />
+          </div>
+          <div>
+            <label id="lbl-cat">نوع کار / حوزه</label>
+            <select id="category"></select>
+          </div>
+          <div>
+            <label id="lbl-activity">توضیح کوتاه (اختیاری)</label>
+            <input type="text" id="activity" onkeydown="if(event.key==='Enter') addLog()" />
+          </div>
+          <div>
+            <button onclick="addLog()" id="btn-add-log" style="width:100%;">✓ ثبت کار</button>
+          </div>
+        </div>
+        <div id="form-error" class="error"></div>
+      </div>
+
+      <div class="card" style="overflow-x:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
+          <div>
+            <h3 style="margin:0;" id="logs-title">فهرست کارهای ثبت‌شده</h3>
+            <p class="subtitle" id="logs-sub">کارهایی که تا این لحظه ثبت شده‌اند</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; align-items:center;">
+            <label style="margin:0;" id="lbl-filter">نمایش:</label>
+            <select id="log-filter-mode" onchange="renderLogsTable()" style="width:auto; min-height:42px; padding:8px 12px;">
+              <option value="day" id="opt-f-day">فقط تاریخ انتخابی</option>
+              <option value="week" id="opt-f-week">کل هفته تاریخ انتخابی</option>
+              <option value="month" id="opt-f-month">کل ماه تاریخ انتخابی</option>
+              <option value="all" id="opt-f-all">همه کارها</option>
+            </select>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th id="th-date">تاریخ</th>
+              <th id="th-start">شروع</th>
+              <th id="th-end">پایان</th>
+              <th id="th-dur">مدت</th>
+              <th id="th-cat">حوزه</th>
+              <th id="th-act">توضیح</th>
+              <th class="no-print" id="th-del">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="logs-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== صفحه ۳: شکرگزاری و افتخارات ==================== -->
+    <div id="page-gratitude" class="hidden">
+      <div class="card no-print">
+        <h3 id="grat-title">دفترچه شکرگزاری (۱۰ مورد)</h3>
+        <p class="subtitle" id="grat-sub">تا ۱۰ مورد شکرگزاری خود را به ترتیب ۱ تا ۱۰ برای تاریخ انتخابی بنویسید</p>
+        <div class="numbered-slots" id="grat-slots"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="success" onclick="saveGratitude()" id="btn-save-grat">✓ ذخیره شکرگزاری</button>
+          <button type="button" class="outline" onclick="clearGratitudeSlots()" id="btn-clear-grat">پاک کردن فرم</button>
+        </div>
+        <div id="grat-error" class="error"></div>
+        <div id="grat-notice" class="notice"></div>
+      </div>
+
+      <div class="card no-print">
+        <h3 id="wins-title">دفترچه افتخارات (۵ مورد)</h3>
+        <p class="subtitle" id="wins-sub">تا ۵ دستاورد و افتخار خود را به ترتیب ۱ تا ۵ برای تاریخ انتخابی بنویسید</p>
+        <div class="numbered-slots" id="wins-slots"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="success" onclick="saveWins()" id="btn-save-wins">✓ ذخیره افتخارات</button>
+          <button type="button" class="outline" onclick="clearWinsSlots()" id="btn-clear-wins">پاک کردن فرم</button>
+        </div>
+        <div id="wins-error" class="error"></div>
+        <div id="wins-notice" class="notice"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;" id="grat-list-title">فهرست شکرگزاری‌های ثبت‌شده (۱ تا ۱۰)</h3>
+            <p class="subtitle" id="grat-list-sub">نمایش شکرگزاری‌های تاریخ انتخابی یا همه روزها</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; align-items:center;">
+            <select id="grat-filter-mode" onchange="renderGratitudeList()" style="width:auto; min-height:42px; padding:8px 12px;">
+              <option value="day" id="opt-g-day">فقط تاریخ انتخابی</option>
+              <option value="all" id="opt-g-all">همه یادداشت‌ها</option>
+            </select>
+          </div>
+        </div>
+        <div id="gratitude-list"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;" id="wins-list-title">فهرست افتخارات ثبت‌شده (۱ تا ۵)</h3>
+            <p class="subtitle" id="wins-list-sub">نمایش افتخارات تاریخ انتخابی یا همه روزها</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; align-items:center;">
+            <select id="wins-filter-mode" onchange="renderWinsList()" style="width:auto; min-height:42px; padding:8px 12px;">
+              <option value="day" id="opt-w-day">فقط تاریخ انتخابی</option>
+              <option value="all" id="opt-w-all">همه یادداشت‌ها</option>
+            </select>
+          </div>
+        </div>
+        <div id="wins-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== صفحه ۴: جداول و نمودارها ==================== -->
+    <div id="page-analytics" class="hidden">
+      <div class="card" style="overflow-x:auto;">
+        <h3 id="summary-title">جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)</h3>
+        <p class="subtitle" style="margin-bottom:8px;" id="summary-sub">مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی</p>
+        <table>
+          <thead>
+            <tr>
+              <th id="th-sum-cat">حوزه</th>
+              <th id="th-sum-day">امروز</th>
+              <th id="th-sum-week">این هفته</th>
+              <th id="th-sum-month">این ماه</th>
+              <th id="th-sum-year">امسال</th>
+              <th id="th-sum-selpct">درصد بازه انتخابی</th>
+              <th id="th-sum-yearpct">درصد کل سال</th>
+            </tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:18px;">
+          <div>
+            <h3 style="margin:0;" id="charts-title">نمودارهای گزارش</h3>
+            <p class="subtitle" id="charts-sub">بازه زمانی (روز، هفته، ماه، سال) و تاریخ مورد نظر را انتخاب کنید</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;" class="no-print">
+            <div style="width:175px;">
+              <input type="date" id="ref-date" onchange="onChartDateChange()" />
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="period-tabs">
+              <button class="outline active" data-period="day" onclick="setChartPeriod('day')" id="tab-p-day">روز</button>
+              <button class="outline" data-period="week" onclick="setChartPeriod('week')" id="tab-p-week">هفته</button>
+              <button class="outline" data-period="month" onclick="setChartPeriod('month')" id="tab-p-month">ماه</button>
+              <button class="outline" data-period="year" onclick="setChartPeriod('year')" id="tab-p-year">سال</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
+            <h4 style="text-align:center;" id="pie-title">نمودار دایره‌ای</h4>
+            <div class="chart-box">
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+
+          <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
+            <h4 style="text-align:center;" id="bar-title">نمودار ستونی</h4>
+            <div class="chart-box">
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
 
   </div>
 </div>
 
 <script>
-  const SUPABASE_URL = "";
-  const SUPABASE_ANON_KEY = "";
-  const sb = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase)
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-    : null;
+  const SUPABASE_URL = "https://uweqwfrvbwwqbjzbdwds.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_iIZDBtUg3YLVX8Cu-vNyMA_boO794or";
+  const INTERNAL_DOMAIN = "timesheet.local";
+  const MAX_DAY_MINUTES = 24 * 60;
 
-  let currentUser = null;
-  let currentPage = "todo";
-  let lang = "fa";
-  let editingCategoryIndex = null;
-  let chartInstance = null;
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true
+    }
+  });
 
-  const presetIcons = ["⚡", "💼", "📚", "🏃", "🌿", "🎯", "💡", "🎨", "🧘", "🛠️", "📱", "☕"];
-
-  const defaultCategories = [
-    { name: "کار و پروژه", icon: "💼", color: "#6366f1" },
-    { name: "مطالعه و یادگیری", icon: "📚", color: "#a855f7" },
-    { name: "ورزش و سلامت", icon: "🏃", color: "#10b981" },
-    { name: "استراحت و خانواده", icon: "🌿", color: "#f472b6" }
+  const ICON_PRESETS = [
+    "💼", "🌱", "🎯", "👨‍👩‍👧‍👦", "🧘", "🎮", "😴", "🍳",
+    "🚗", "🏠", "⏳", "📚", "💪", "💡", "🎨", "❤️",
+    "🔥", "✨", "🎵", "🧠", "💻", "📱", "✍️", "📖",
+    "🎓", "🔬", "📊", "📈", "💰", "🛒", "☕", "🥗",
+    "🍎", "🍕", "🏃", "🚴", "🏊", "🏋️", "⚽", "🏀",
+    "🎾", "⛰️", "🏖️", "✈️", "🚆", "🛵", "🛠️", "🧹",
+    "🧺", "🪴", "🐶", "🐱", "🌿", "☀️", "🌙", "⭐",
+    "⚡", "🌈", "🎉", "🎁", "🙏", "😊", "😌", "🚀",
+    "🏆", "🥇", "📌", "🗓️", "⏰", "🔔", "🎧", "🎬",
+    "📷", "🎭", "🧩", "♟️", "🎸", "🎹", "📝", "🗂️",
+    "📮", "🔑", "🛡️", "🩺", "💧", "🍵", "🥐", "🍣",
+    "🥑", "🍇", "🌺", "🍁", "❄️", "🌍", "🧭", "🛸"
   ];
 
-  const i18n = {
+  const JALALI_MONTHS_FA = [
+    "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+    "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+  ];
+
+  const JALALI_MONTHS_EN = [
+    "Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar",
+    "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"
+  ];
+
+  function isLeapJalali(jy) {
+    const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+    let jp = breaks[0];
+    let jump = 0;
+    for (let i = 1; i < breaks.length; i++) {
+      const jm = breaks[i];
+      jump = jm - jp;
+      if (jy < jm) break;
+      jp = jm;
+    }
+    let n = jy - jp;
+    if (jump - n < 6) n = n - jump + Math.floor((jump + 4) / 33) * 33;
+    let leap = (((n + 1) % 33) - 1) % 4;
+    if (leap === -1) leap = 4;
+    return leap === 0;
+  }
+
+  function getJalaliMonthDays(jy, jm) {
+    if (jm <= 6) return 31;
+    if (jm <= 11) return 30;
+    return isLeapJalali(jy) ? 30 : 29;
+  }
+
+  function jalCal(jy, withoutLeap) {
+    const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+    const bl = breaks.length;
+    const gy = jy + 621;
+    let leapJ = -14;
+    let jp = breaks[0];
+    let jm, jump, n, i;
+
+    if (jy < jp || jy >= breaks[bl - 1]) {
+      throw new Error("Invalid Jalali year");
+    }
+
+    for (i = 1; i < bl; i += 1) {
+      jm = breaks[i];
+      jump = jm - jp;
+      if (jy < jm) break;
+      leapJ = leapJ + Math.floor(jump / 33) * 8 + Math.floor((jump % 33) / 4);
+      jp = jm;
+    }
+    n = jy - jp;
+    leapJ = leapJ + Math.floor(n / 33) * 8 + Math.floor(((n % 33) + 3) / 4);
+    if (jump % 33 === 4 && jump - n === 4) leapJ += 1;
+
+    const leapG = Math.floor(gy / 4) - Math.floor((Math.floor(gy / 100) + 1) * 3 / 4) - 150;
+    const march = 20 + leapJ - leapG;
+
+    if (withoutLeap) return { gy, march };
+
+    if (jump - n < 6) n = n - jump + Math.floor((jump + 4) / 33) * 33;
+    let leap = (((n + 1) % 33) - 1) % 4;
+    if (leap === -1) leap = 4;
+
+    return { leap, gy, march };
+  }
+
+  function j2d(jy, jm, jd) {
+    const r = jalCal(jy, true);
+    return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - Math.floor(jm / 7) * (jm - 7) + jd - 1;
+  }
+
+  function d2j(jdn) {
+    const gy = d2g(jdn).gy;
+    let jy = gy - 621;
+    const r = jalCal(jy, false);
+    const jdn1F = g2d(gy, 3, r.march);
+    let k = jdn - jdn1F;
+    let jm, jd;
+
+    if (k >= 0) {
+      if (k <= 185) {
+        jm = 1 + Math.floor(k / 31);
+        jd = (k % 31) + 1;
+        return { jy, jm, jd };
+      }
+      k -= 186;
+    } else {
+      jy -= 1;
+      k += 179;
+      if (r.leap === 1) k += 1;
+    }
+
+    jm = 7 + Math.floor(k / 30);
+    jd = (k % 30) + 1;
+    return { jy, jm, jd };
+  }
+
+  function g2d(gy, gm, gd) {
+    let d = Math.floor((gy + Math.floor((gm - 8) / 6) + 100100) * 1461 / 4)
+      + Math.floor((153 * ((gm + 9) % 12) + 2) / 5)
+      + gd - 34840408;
+    d = d - Math.floor(Math.floor((gy + 100100 + Math.floor((gm - 8) / 6)) / 100) * 3 / 4) + 752;
+    return d;
+  }
+
+  function d2g(jdn) {
+    let j = 4 * jdn + 139361631;
+    j = j + Math.floor(Math.floor(Math.floor(4 * jdn + 183184209) / 146097) * 3 / 4) * 4 - 3908;
+    const i = Math.floor((j % 1461) / 4) * 5 + 308;
+    const gd = Math.floor((i % 153) / 5) + 1;
+    const gm = ((Math.floor(i / 153) + 2) % 12) + 1;
+    const gy = Math.floor(j / 1461) - 100100 + Math.floor((8 - gm) / 6);
+    return { gy, gm, gd };
+  }
+
+  function gregorianToJalali(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const [gy, gm, gd] = dateStr.split("-").map(Number);
+    return d2j(g2d(gy, gm, gd));
+  }
+
+  function jalaliToGregorian(jy, jm, jd) {
+    const maxD = getJalaliMonthDays(jy, jm);
+    const safeD = Math.min(Math.max(1, jd), maxD);
+    const { gy, gm, gd } = d2g(j2d(jy, jm, safeD));
+    return `${String(gy).padStart(4, "0")}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
+  }
+
+  function formatJalaliShort(dateStr) {
+    const j = gregorianToJalali(dateStr);
+    if (!j) return "";
+    return `${j.jy}/${String(j.jm).padStart(2, "0")}/${String(j.jd).padStart(2, "0")}`;
+  }
+
+  const DEFAULT_CATEGORIES = [
+    { name: "کار", fa: "کار", en: "Work", icon: "💼", color: "#3b82f6" },
+    { name: "بهبودی", fa: "بهبودی", en: "Recovery", icon: "🌱", color: "#10b981" },
+    { name: "چشم انداز", fa: "چشم انداز", en: "Vision", icon: "🎯", color: "#a855f7" },
+    { name: "خانواده", fa: "خانواده", en: "Family", icon: "👨‍👩‍👧‍👦", color: "#ec4899" },
+    { name: "مراقبت", fa: "مراقبت", en: "Care", icon: "🧘", color: "#06b6d4" },
+    { name: "لذت و تفریح", fa: "لذت و تفریح", en: "Leisure & Fun", icon: "🎮", color: "#f59e0b" },
+    { name: "خواب و استراحت", fa: "خواب و استراحت", en: "Sleep & Rest", icon: "😴", color: "#6366f1" },
+    { name: "غذا و آشپزی", fa: "غذا و آشپزی", en: "Food & Cooking", icon: "🍳", color: "#f97316" },
+    { name: "رفت‌وآمد", fa: "رفت‌وآمد", en: "Commute", icon: "🚗", color: "#0ea5e9" },
+    { name: "امور خانه و روزمره", fa: "امور خانه و روزمره", en: "Household & Daily", icon: "🏠", color: "#94a3b8" },
+    { name: "از دست دادن زمان", fa: "از دست دادن زمان", en: "Wasted Time", icon: "⏳", color: "#ef4444" }
+  ];
+
+  const DEFAULT_CATEGORY_TRANSLATIONS = DEFAULT_CATEGORIES.reduce((acc, item) => {
+    acc[item.name] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
+    acc[item.fa] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
+    acc[item.en] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
+    return acc;
+  }, {});
+
+  const PAGE_META = {
     fa: {
-      heroMain: 'دفترچه <span class="hero-gradient-word">فراوانی و زمان</span>',
-      heroPill: "روز پربرکتی داشته باشی همسفر",
-      langBtn: "🌐 English",
-      loginTitle: "ورود به دفترچه زمان",
-      loginSub: "نام کاربری و رمز عبور خود را وارد کنید",
-      lblUser: "نام کاربری",
-      lblPass: "رمز عبور",
-      loginBtn: "ورود به صفحه اصلی",
-      appTitle: "دفترچه ثبت و تحلیل زمان",
-      userPrefix: "کاربر:",
-      exportBtn: "📥 خروجی CSV",
-      printBtn: "🖨️ چاپ",
-      logoutBtn: "خروج",
-      navTodo: "✓ ۱. کارهای امروز و ثبت زمان",
-      navGratitude: "🙏 ۲. شکرگزاری و افتخارات",
-      navAnalytics: "📈 ۳. جداول و نمودارها",
-      lblGreg: "تاریخ میلادی",
-      lblJalali: "تاریخ شمسی",
-      btnToday: "امروز",
-      dateHeading: "تاریخ فعال گزارش و کارها",
-      p1Title: "کارهای امروز",
-      p1Sub: "کارهای روزانه را اضافه کنید و پس از انجام تیک بزنید",
-      todoPlaceholder: "عنوان کار جدید...",
-      btnAddTodo: "+ افزودن کار",
-      timeSecTitle: "ثبت زمان فعالیت‌ها",
-      timeSecSub: "ابتدا ساعت شروع و پایان را مشخص کنید، سپس دسته‌بندی و توضیحات را وارد کرده و ثبت کنید",
-      lblStart: "ساعت شروع",
-      lblEnd: "ساعت پایان",
-      lblCat: "دسته‌بندی",
-      lblDesc: "توضیحات",
-      descPlaceholder: "توضیحات فعالیت...",
-      btnSaveEntry: "ثبت",
-      catMgrTitle: "مدیریت دسته‌بندی‌ها (افزودن، ویرایش و حذف)",
-      lblCatName: "نام دسته‌بندی",
-      catNamePlaceholder: "مثلاً مطالعه",
-      lblCatIcon: "آیکون",
-      lblCatColor: "رنگ",
-      btnSaveCat: "+ ذخیره دسته",
-      btnCancelCat: "لغو",
-      entriesTableTitle: "فعالیت‌های ثبت‌شده در تاریخ انتخابی",
-      thTime: "بازه زمانی",
-      thCat: "دسته‌بندی",
-      thDesc: "توضیحات",
-      thDur: "مدت (دقیقه)",
-      thDel: "حذف",
-      p2Title: "شکرگزاری و افتخارات",
-      p2Sub: "نکات قدردانی و موفقیت‌های امروز را بنویسید",
-      gBoxTitle: "شکرگزاری امروز",
-      wBoxTitle: "افتخارات و دستاوردها",
-      btnSaveGw: "ذخیره یادداشت‌های امروز",
-      gwHistTitle: "سوابق ذخیره‌شده",
-      p3Title: "جداول و نمودارها",
-      p3Sub: "تحلیل توزیع زمان بر اساس دسته‌بندی‌ها در تاریخ انتخاب‌شده",
-      chartCardTitle: "نمودار زمانی (دقیقه)",
-      summaryCardTitle: "خلاصه دسته‌بندی‌ها",
-      thSCat: "دسته‌بندی",
-      thSCnt: "تعداد",
-      thSMin: "مجموع دقیقه",
-      thSHr: "ساعت",
-      pages: {
-        todo: { badge: "1 / 3", title: "صفحه ۱: کارهای امروز و ثبت زمان", desc: "ثبت و تیک زدن کارهای روزانه، مدیریت دسته‌بندی‌ها و ثبت زمان فعالیت‌ها" },
-        gratitude: { badge: "2 / 3", title: "صفحه ۲: شکرگزاری و افتخارات", desc: "یادداشت نکات قدردانی و موفقیت‌ها" },
-        analytics: { badge: "3 / 3", title: "صفحه ۳: جداول و نمودارها", desc: "بررسی آماری و نمودار زمان" }
+      todo: {
+        badge: "۱ / ۴",
+        title: "صفحه ۱: کارهای امروز",
+        desc: "نوشتن و تیک زدن کارهای روزانه در فهرست امروز",
+        pill: "۱. کارهای امروز"
+      },
+      daily: {
+        badge: "۲ / ۴",
+        title: "صفحه ۲: تاریخ و ثبت زمان",
+        desc: "ثبت بازه‌های زمانی کارها، مدیریت حوزه‌ها و مشاهده فهرست ثبت‌شده",
+        pill: "۲. ثبت زمان"
+      },
+      gratitude: {
+        badge: "۳ / ۴",
+        title: "صفحه ۳: شکرگزاری و افتخارات",
+        desc: "ثبت ۱۰ مورد شکرگزاری و ۵ مورد افتخار برای تاریخ انتخابی",
+        pill: "۳. شکرگزاری و افتخارات"
+      },
+      analytics: {
+        badge: "۴ / ۴",
+        title: "صفحه ۴: جداول و نمودارها",
+        desc: "تحلیل عددی و نموداری زمان در بازه‌های روز، هفته، ماه و سال",
+        pill: "۴. جداول و نمودارها"
       }
     },
     en: {
-      heroMain: 'Abundance & <span class="hero-gradient-word">Time Journal</span>',
-      heroPill: "Have a productive day, traveler",
-      langBtn: "🌐 فارسی",
-      loginTitle: "Sign in to Time Journal",
-      loginSub: "Enter your username and password",
-      lblUser: "Username",
-      lblPass: "Password",
-      loginBtn: "Sign In",
-      appTitle: "Time Tracking & Analytics Journal",
-      userPrefix: "User:",
-      exportBtn: "📥 Export CSV",
-      printBtn: "🖨️ Print",
-      logoutBtn: "Logout",
-      navTodo: "✓ 1. Today's Tasks & Time Log",
-      navGratitude: "🙏 2. Gratitude & Wins",
-      navAnalytics: "📈 3. Tables & Charts",
-      lblGreg: "Gregorian Date",
-      lblJalali: "Jalali Date",
-      btnToday: "Today",
-      dateHeading: "Active Report & Task Date",
-      p1Title: "Today's Tasks",
-      p1Sub: "Add daily tasks and check them off as you complete them",
-      todoPlaceholder: "New task title...",
-      btnAddTodo: "+ Add Task",
-      timeSecTitle: "Log Activity Time",
-      timeSecSub: "Set start and end time first, then choose category, add description, and save",
-      lblStart: "Start Time",
-      lblEnd: "End Time",
-      lblCat: "Category",
-      lblDesc: "Description",
-      descPlaceholder: "Activity description...",
-      btnSaveEntry: "Save",
-      catMgrTitle: "Category Manager (Add, Edit & Delete)",
-      lblCatName: "Category Name",
-      catNamePlaceholder: "e.g. Study",
-      lblCatIcon: "Icon",
-      lblCatColor: "Color",
-      btnSaveCat: "+ Save Category",
-      btnCancelCat: "Cancel",
-      entriesTableTitle: "Logged Activities for Selected Date",
-      thTime: "Time Range",
-      thCat: "Category",
-      thDesc: "Description",
-      thDur: "Duration (min)",
-      thDel: "Delete",
-      p2Title: "Gratitude & Wins",
-      p2Sub: "Write down what you are grateful for and today's achievements",
-      gBoxTitle: "Today's Gratitude",
-      wBoxTitle: "Wins & Achievements",
-      btnSaveGw: "Save Today's Notes",
-      gwHistTitle: "Saved History",
-      p3Title: "Tables & Charts",
-      p3Sub: "Time distribution analysis by category for the selected date",
-      chartCardTitle: "Time Chart (Minutes)",
-      summaryCardTitle: "Category Summary",
-      thSCat: "Category",
-      thSCnt: "Count",
-      thSMin: "Total Minutes",
-      thSHr: "Hours",
-      pages: {
-        todo: { badge: "1 / 3", title: "Page 1: Today's Tasks & Time Log", desc: "Daily checklist, category manager, and activity time logging" },
-        gratitude: { badge: "2 / 3", title: "Page 2: Gratitude & Wins", desc: "Daily gratitude items and personal wins" },
-        analytics: { badge: "3 / 3", title: "Page 3: Tables & Charts", desc: "Time statistics and visual breakdown" }
+      todo: {
+        badge: "1 / 4",
+        title: "Page 1: Today's Tasks",
+        desc: "Add and check off your tasks for the selected date",
+        pill: "1. Today's Tasks"
+      },
+      daily: {
+        badge: "2 / 4",
+        title: "Page 2: Date & Time Log",
+        desc: "Log 24h time blocks, manage categories, and view entries",
+        pill: "2. Time Log"
+      },
+      gratitude: {
+        badge: "3 / 4",
+        title: "Page 3: Gratitude & Wins",
+        desc: "Record up to 10 gratitude items and 5 wins for the date",
+        pill: "3. Gratitude & Wins"
+      },
+      analytics: {
+        badge: "4 / 4",
+        title: "Page 4: Tables & Charts",
+        desc: "Compare category hours and percentages across periods",
+        pill: "4. Tables & Charts"
       }
     }
   };
 
-  function applyTranslations() {
-    const t = i18n[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-
-    document.getElementById("hero-main-title").innerHTML = t.heroMain;
-    document.getElementById("hero-pill-text").textContent = t.heroPill;
-    document.getElementById("lang-btn-login").textContent = t.langBtn;
-    document.getElementById("lang-btn-app").textContent = t.langBtn;
-
-    document.getElementById("login-title").textContent = t.loginTitle;
-    document.getElementById("login-subtitle").textContent = t.loginSub;
-    document.getElementById("lbl-username").textContent = t.lblUser;
-    document.getElementById("lbl-password").textContent = t.lblPass;
-    document.getElementById("login-btn").textContent = t.loginBtn;
-
-    document.getElementById("app-title").textContent = t.appTitle;
-    document.getElementById("user-label-prefix").textContent = t.userPrefix;
-    document.getElementById("btn-export").textContent = t.exportBtn;
-    document.getElementById("btn-print").textContent = t.printBtn;
-    document.getElementById("btn-logout").textContent = t.logoutBtn;
-
-    document.getElementById("nav-todo").textContent = t.navTodo;
-    document.getElementById("nav-gratitude").textContent = t.navGratitude;
-    document.getElementById("nav-analytics").textContent = t.navAnalytics;
-
-    document.getElementById("lbl-greg-date").textContent = t.lblGreg;
-    document.getElementById("lbl-jalali-date").textContent = t.lblJalali;
-    document.getElementById("btn-today").textContent = t.btnToday;
-    document.getElementById("date-strip-heading").textContent = t.dateHeading;
-
-    document.getElementById("p1-title").textContent = t.p1Title;
-    document.getElementById("p1-sub").textContent = t.p1Sub;
-    document.getElementById("todo-input").placeholder = t.todoPlaceholder;
-    document.getElementById("btn-add-todo").textContent = t.btnAddTodo;
-
-    document.getElementById("time-sec-title").textContent = t.timeSecTitle;
-    document.getElementById("time-sec-sub").textContent = t.timeSecSub;
-    document.getElementById("lbl-start").textContent = t.lblStart;
-    document.getElementById("lbl-end").textContent = t.lblEnd;
-    document.getElementById("lbl-cat").textContent = t.lblCat;
-    document.getElementById("lbl-desc").textContent = t.lblDesc;
-    document.getElementById("entry-desc").placeholder = t.descPlaceholder;
-    document.getElementById("btn-save-entry").textContent = t.btnSaveEntry;
-
-    document.getElementById("cat-mgr-title").textContent = t.catMgrTitle;
-    document.getElementById("lbl-cat-name").textContent = t.lblCatName;
-    document.getElementById("new-cat-name").placeholder = t.catNamePlaceholder;
-    document.getElementById("lbl-cat-icon").textContent = t.lblCatIcon;
-    document.getElementById("lbl-cat-color").textContent = t.lblCatColor;
-    document.getElementById("btn-save-cat").textContent = editingCategoryIndex !== null
-      ? (lang === "fa" ? "✓ بروزرسانی دسته" : "✓ Update Category")
-      : t.btnSaveCat;
-    document.getElementById("btn-cancel-cat").textContent = t.btnCancelCat;
-
-    document.getElementById("entries-table-title").textContent = t.entriesTableTitle;
-    document.getElementById("th-time").textContent = t.thTime;
-    document.getElementById("th-cat").textContent = t.thCat;
-    document.getElementById("th-desc").textContent = t.thDesc;
-    document.getElementById("th-dur").textContent = t.thDur;
-    document.getElementById("th-del").textContent = t.thDel;
-
-    document.getElementById("p2-title").textContent = t.p2Title;
-    document.getElementById("p2-sub").textContent = t.p2Sub;
-    document.getElementById("g-box-title").textContent = t.gBoxTitle;
-    document.getElementById("w-box-title").textContent = t.wBoxTitle;
-    document.getElementById("btn-save-gw").textContent = t.btnSaveGw;
-    document.getElementById("gw-hist-title").textContent = t.gwHistTitle;
-
-    document.getElementById("p3-title").textContent = t.p3Title;
-    document.getElementById("p3-sub").textContent = t.p3Sub;
-    document.getElementById("chart-card-title").textContent = t.chartCardTitle;
-    document.getElementById("summary-card-title").textContent = t.summaryCardTitle;
-    document.getElementById("th-s-cat").textContent = t.thSCat;
-    document.getElementById("th-s-cnt").textContent = t.thSCnt;
-    document.getElementById("th-s-min").textContent = t.thSMin;
-    document.getElementById("th-s-hr").textContent = t.thSHr;
-
-    const pm = t.pages[currentPage];
-    document.getElementById("indicator-step-badge").textContent = pm.badge;
-    document.getElementById("indicator-title").textContent = pm.title;
-    document.getElementById("indicator-desc").textContent = pm.desc;
-
-    syncDatesDisplay();
-    if (currentUser) refreshCurrentPage();
-  }
-
-  function toggleLanguage() {
-    lang = lang === "fa" ? "en" : "fa";
-    applyTranslations();
-  }
-
-  function storageKey(part) {
-    return `tj_v2_${currentUser || "guest"}_${part}`;
-  }
-
-  function loadData(part, fallback) {
-    try {
-      const raw = localStorage.getItem(storageKey(part));
-      return raw ? JSON.parse(raw) : fallback;
-    } catch {
-      return fallback;
+  const I18N = {
+    fa: {
+      langBtn: "🌐 English",
+      pageTitle: "دفترچه ثبت و تحلیل زمان",
+      loginTitle: "ورود به دفترچه زمان",
+      loginSub: "نام کاربری و رمز عبور خود را وارد کنید",
+      lblUsername: "نام کاربری",
+      phUsername: "نام کاربری",
+      lblPassword: "رمز عبور",
+      loginBtn: "ورود به صفحه اصلی",
+      loggingIn: "در حال ورود...",
+      errEmptyCreds: "لطفاً نام کاربری و رمز عبور را وارد کنید.",
+      errBadCreds: "نام کاربری یا رمز عبور درست نیست.",
+      appTitle: "دفترچه ثبت و تحلیل زمان",
+      userPrefix: "نام کاربری:",
+      exportFiltered: "📥 دانلود فایل اکسل",
+      exportAll: "📊 دانلود همه داده‌ها",
+      printBtn: "🖨️ چاپ گزارش",
+      logoutBtn: "خروج",
+      navTodo: "✓ ۱. کارهای امروز",
+      navDaily: "🗓️ ۲. تاریخ و ثبت زمان",
+      navGratitude: "🙏 ۳. شکرگزاری و افتخارات",
+      navAnalytics: "📈 ۴. جداول و نمودارها",
+      lblDate: "تاریخ",
+      calToJalali: "📅 شمسی",
+      calToGreg: "📅 میلادی",
+      btnToday: "امروز",
+      dateStripTitle: "انتخاب تاریخ گزارش و کارها",
+      dateStripSub: "تاریخ را به صورت شمسی یا میلادی انتخاب کنید تا همه بخش‌ها بر اساس آن نمایش داده شوند",
+      todoTitle: "لیست کارهای امروز",
+      todoSub: "کارهایی که باید انجام دهید را اضافه کنید و پس از انجام تیک بزنید",
+      phTodo: "یک کار برای امروز بنویسید...",
+      btnAddTodo: "+ افزودن به لیست",
+      errEmptyTodo: "لطفاً متن کار را بنویسید.",
+      noTodo: "هیچ کاری برای این تاریخ ثبت نشده است.",
+      entryTitle: "ثبت کار جدید",
+      entrySub: "ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید",
+      q30: "۳۰ دقیقه گذشته تا الان",
+      q60: "۱ ساعت گذشته تا الان",
+      timerLabel: "⏱️ زمان‌سنج ساده:",
+      timerHint: "اگر همین الان کاری را شروع می‌کنید، «شروع» و بعد از تمام شدن «پایان» را بزنید.",
+      timerStart: "شروع کار",
+      timerStop: "پایان کار",
+      lblStart: "ساعت شروع (۲۴ ساعته)",
+      lblEnd: "ساعت پایان (۲۴ ساعته)",
+      lblCat: "نوع کار / حوزه",
+      lblAct: "توضیح کوتاه (اختیاری)",
+      phAct: "مثلاً: پیاده‌روی، ناهار، استراحت...",
+      btnAddLog: "✓ ثبت کار",
+      errNeedTimes: "لطفاً ساعت شروع و ساعت پایان را وارد کنید.",
+      errBadTime: "ساعت واردشده درست نیست.",
+      errEndBeforeStart: "اخطار: ساعت پایان نمی‌تواند از ساعت شروع کمتر باشد (ثبت بیش از ۲۴ ساعت مجاز نیست).",
+      errExceed24h: "اخطار: جمع کل زمان ثبت‌شده در این تاریخ از ۲۴ ساعت بیشتر می‌شود و ثبت نشد. زمان باقی‌مانده این روز: {rem} دقیقه.",
+      errSaveLog: "خطا در ذخیره کردن: ",
+      logsTitle: "فهرست کارهای ثبت‌شده",
+      logsSub: "کارهایی که تا این لحظه ثبت شده‌اند",
+      lblFilter: "نمایش:",
+      fDay: "فقط تاریخ انتخابی",
+      fWeek: "کل هفته تاریخ انتخابی",
+      fMonth: "کل ماه تاریخ انتخابی",
+      fAll: "همه کارها",
+      thDate: "تاریخ (میلادی / شمسی)",
+      thStart: "شروع",
+      thEnd: "پایان",
+      thDur: "مدت",
+      thCat: "حوزه",
+      thAct: "توضیح",
+      thDel: "حذف",
+      btnDel: "حذف",
+      btnEdit: "ویرایش",
+      confirmDelLog: "این مورد حذف شود؟",
+      noLogs: "در این بازه زمانی کاری ثبت نشده است.",
+      minUnit: "دقیقه",
+      hrUnit: "ساعت",
+      lblCatName: "نام حوزه (کلیک برای لیست حوزه‌ها یا نام جدید)",
+      phCatName: "نام حوزه جدید یا کلیک برای انتخاب/حذف...",
+      lblCatIcon: "آیکون",
+      lblCatColor: "رنگ",
+      btnAddCat: "+ افزودن حوزه",
+      btnUpdateCat: "✓ ذخیره ویرایش",
+      btnCancel: "انصراف",
+      errCatName: "لطفاً نام حوزه را وارد کنید.",
+      errCatDup: "این نام حوزه قبلاً ثبت شده است.",
+      confirmDelCat: "این حوزه حذف شود؟",
+      gratTitle: "دفترچه شکرگزاری (۱۰ مورد)",
+      gratSub: "تا ۱۰ مورد شکرگزاری خود را به ترتیب ۱ تا ۱۰ برای تاریخ انتخابی بنویسید",
+      phGratSlot: "مورد شکرگزاری...",
+      btnSaveGrat: "✓ ذخیره شکرگزاری",
+      btnClear: "پاک کردن فرم",
+      errEmptyGrat: "لطفاً حداقل یک مورد شکرگزاری بنویسید.",
+      noticeSavedGrat: "موارد شکرگزاری با موفقیت ذخیره شد.",
+      gratListTitle: "فهرست شکرگزاری‌های ثبت‌شده (۱ تا ۱۰)",
+      gratListSub: "نمایش شکرگزاری‌های تاریخ انتخابی یا همه روزها",
+      winsTitle: "دفترچه افتخارات (۵ مورد)",
+      winsSub: "تا ۵ دستاورد و افتخار خود را به ترتیب ۱ تا ۵ برای تاریخ انتخابی بنویسید",
+      phWinSlot: "مورد افتخار یا دستاورد...",
+      btnSaveWins: "✓ ذخیره افتخارات",
+      errEmptyWins: "لطفاً حداقل یک مورد افتخار بنویسید.",
+      noticeSavedWins: "موارد افتخارات با موفقیت ذخیره شد.",
+      winsListTitle: "فهرست افتخارات ثبت‌شده (۱ تا ۵)",
+      winsListSub: "نمایش افتخارات تاریخ انتخابی یا همه روزها",
+      gDay: "فقط تاریخ انتخابی",
+      gAll: "همه یادداشت‌ها",
+      noGrat: "مورد شکرگزاری برای این تاریخ ثبت نشده است.",
+      noWins: "مورد افتخاری برای این تاریخ ثبت نشده است.",
+      confirmDelGrat: "این یادداشت حذف شود؟",
+      summaryTitle: "جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)",
+      summarySub: "مقایسه زمان هر حوزه در روز، هفته، ماه و سالِ تاریخ انتخابی",
+      thSumCat: "حوزه",
+      thSumDay: "امروز",
+      thSumWeek: "این هفته",
+      thSumMonth: "این ماه",
+      thSumYear: "امسال",
+      thSumSelPct: "درصد بازه انتخابی",
+      thSumYearPct: "درصد کل سال",
+      totalRow: "جمع کل (ساعت)",
+      chartsTitle: "نمودارهای گزارش",
+      chartsSub: "بازه زمانی (روز، هفته، ماه، سال) و تاریخ مورد نظر را انتخاب کنید",
+      pDay: "روز",
+      pWeek: "هفته",
+      pMonth: "ماه",
+      pYear: "سال",
+      pieTitle: "نمودار دایره‌ای",
+      barTitle: "نمودار ستونی",
+      noExportData: "اطلاعاتی برای دانلود وجود ندارد."
+    },
+    en: {
+      langBtn: "🌐 فارسی",
+      pageTitle: "Time Log & Analytics",
+      loginTitle: "Sign In to Time Log",
+      loginSub: "Enter your username and password",
+      lblUsername: "Username",
+      phUsername: "Username",
+      lblPassword: "Password",
+      loginBtn: "Sign In",
+      loggingIn: "Signing in...",
+      errEmptyCreds: "Please enter both username and password.",
+      errBadCreds: "Invalid username or password.",
+      appTitle: "Time Log & Analytics",
+      userPrefix: "User:",
+      exportFiltered: "📥 Export CSV",
+      exportAll: "📊 Export All Data",
+      printBtn: "🖨️ Print Report",
+      logoutBtn: "Sign Out",
+      navTodo: "✓ 1. Today's Tasks",
+      navDaily: "🗓️ 2. Date & Time Log",
+      navGratitude: "🙏 3. Gratitude & Wins",
+      navAnalytics: "📈 4. Tables & Charts",
+      lblDate: "Date",
+      calToJalali: "📅 Jalali",
+      calToGreg: "📅 Gregorian",
+      btnToday: "Today",
+      dateStripTitle: "Select Report Date & Tasks",
+      dateStripSub: "Pick a date in Jalali or Gregorian to synchronize all sections",
+      todoTitle: "Today's Task List",
+      todoSub: "Add what you need to do today and check items off as you finish",
+      phTodo: "Write a task for today...",
+      btnAddTodo: "+ Add to List",
+      errEmptyTodo: "Please enter a task.",
+      noTodo: "No tasks added for this date.",
+      entryTitle: "Log New Activity",
+      entrySub: "Enter 24-hour start/end times and choose a category",
+      q30: "Last 30 mins to now",
+      q60: "Last 1 hour to now",
+      timerLabel: "⏱️ Quick Timer:",
+      timerHint: "Tap Start when beginning a task and Stop when finished.",
+      timerStart: "Start",
+      timerStop: "Stop",
+      lblStart: "Start Time (24h)",
+      lblEnd: "End Time (24h)",
+      lblCat: "Category / Domain",
+      lblAct: "Short Note (Optional)",
+      phAct: "e.g., Walking, Lunch, Rest...",
+      btnAddLog: "✓ Save Activity",
+      errNeedTimes: "Please enter both start and end times.",
+      errBadTime: "Invalid time format.",
+      errEndBeforeStart: "Alert: End time cannot be earlier than start time (more than 24h is not allowed).",
+      errExceed24h: "Alert: Total logged time for this date would exceed 24 hours and was not saved. Remaining today: {rem} mins.",
+      errSaveLog: "Error saving entry: ",
+      logsTitle: "Logged Activities",
+      logsSub: "Activities recorded so far",
+      lblFilter: "Show:",
+      fDay: "Selected date only",
+      fWeek: "Selected week",
+      fMonth: "Selected month",
+      fAll: "All entries",
+      thDate: "Date (Greg / Jalali)",
+      thStart: "Start",
+      thEnd: "End",
+      thDur: "Duration",
+      thCat: "Category",
+      thAct: "Note",
+      thDel: "Delete",
+      btnDel: "Delete",
+      btnEdit: "Edit",
+      confirmDelLog: "Delete this entry?",
+      noLogs: "No activities logged for this period.",
+      minUnit: "min",
+      hrUnit: "hrs",
+      lblCatName: "Category Name (Click for list/delete or type new)",
+      phCatName: "New category name or click for list...",
+      lblCatIcon: "Icon",
+      lblCatColor: "Color",
+      btnAddCat: "+ Add Category",
+      btnUpdateCat: "✓ Save Edit",
+      btnCancel: "Cancel",
+      errCatName: "Please enter a category name.",
+      errCatDup: "This category name already exists.",
+      confirmDelCat: "Delete this category?",
+      gratTitle: "Gratitude Journal (10 Items)",
+      gratSub: "Write up to 10 gratitude items numbered 1 to 10 for the selected date",
+      phGratSlot: "Gratitude item...",
+      btnSaveGrat: "✓ Save Gratitude",
+      btnClear: "Clear Form",
+      errEmptyGrat: "Please write at least one gratitude item.",
+      noticeSavedGrat: "Gratitude items saved.",
+      gratListTitle: "Saved Gratitude List (1–10)",
+      gratListSub: "Showing gratitude entries for selected date or all dates",
+      winsTitle: "Wins & Achievements (5 Items)",
+      winsSub: "Write up to 5 wins/achievements numbered 1 to 5 for the selected date",
+      phWinSlot: "Win or achievement...",
+      btnSaveWins: "✓ Save Wins",
+      errEmptyWins: "Please write at least one win or achievement.",
+      noticeSavedWins: "Wins & achievements saved.",
+      winsListTitle: "Saved Wins List (1–5)",
+      winsListSub: "Showing wins for selected date or all dates",
+      gDay: "Selected date only",
+      gAll: "All entries",
+      noGrat: "No gratitude items recorded for this date.",
+      noWins: "No wins recorded for this date.",
+      confirmDelGrat: "Delete this entry?",
+      summaryTitle: "Category Summary Table (Hours & Share)",
+      summarySub: "Time breakdown by category for selected day, week, month, and year",
+      thSumCat: "Category",
+      thSumDay: "Day",
+      thSumWeek: "Week",
+      thSumMonth: "Month",
+      thSumYear: "Year",
+      thSumSelPct: "Selected Period %",
+      thSumYearPct: "Year %",
+      totalRow: "Total (Hours)",
+      chartsTitle: "Analytics Charts",
+      chartsSub: "Choose period (Day, Week, Month, Year) and reference date",
+      pDay: "Day",
+      pWeek: "Week",
+      pMonth: "Month",
+      pYear: "Year",
+      pieTitle: "Doughnut Chart",
+      barTitle: "Bar Chart",
+      noExportData: "No data available to export."
     }
+  };
+
+  let currentLang = localStorage.getItem("ts_lang") || "fa";
+  let calendarSystem = localStorage.getItem("ts_cal_sys") || "gregorian";
+  let currentUserKey = "guest";
+  let currentUserId = null;
+  let currentPage = "todo";
+  let allLogs = [];
+  let userCategories = DEFAULT_CATEGORIES.map(d => ({ ...d }));
+  let editingCatIndex = null;
+  let gratitudeEntries = [];
+  let winsEntries = [];
+  let todoItems = [];
+  let currentChartPeriod = "day";
+  let pieChartInstance = null;
+  let barChartInstance = null;
+  let timerInterval = null;
+  let timerStartDate = null;
+
+  function t(key) {
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
   }
 
-  function saveData(part, val) {
-    localStorage.setItem(storageKey(part), JSON.stringify(val));
-  }
+  function updatePageIndicatorUI() {
+    const metaMap = PAGE_META[currentLang] || PAGE_META.fa;
+    const activeMeta = metaMap[currentPage] || metaMap.todo;
 
-  function todayISO() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
+    const badgeEl = document.getElementById("indicator-step-badge");
+    const titleEl = document.getElementById("indicator-title");
+    const descEl = document.getElementById("indicator-desc");
 
-  function getActiveDate() {
-    return document.getElementById("main-date").value || todayISO();
-  }
+    if (badgeEl) badgeEl.textContent = activeMeta.badge;
+    if (titleEl) titleEl.textContent = activeMeta.title;
+    if (descEl) descEl.textContent = activeMeta.desc;
 
-  function gregorianToJalali(gy, gm, gd) {
-    const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
-    let jy = (gy > 1600) ? 979 : 0;
-    gy -= (gy > 1600) ? 1600 : 621;
-    const gy2 = (gm > 2) ? (gy + 1) : gy;
-    let days = (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
-    jy += 33 * Math.floor(days / 12053);
-    days %= 12053;
-    jy += 4 * Math.floor(days / 1461);
-    days %= 1461;
-    if (days > 365) {
-      jy += Math.floor((days - 1) / 365);
-      days = (days - 1) % 365;
-    }
-    const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
-    const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
-    return [jy, jm, jd];
-  }
-
-  function jalaliToGregorian(jy, jm, jd) {
-    jy += 1595;
-    let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
-    let gy = 400 * Math.floor(days / 146097);
-    days %= 146097;
-    if (days > 36524) {
-      days--;
-      gy += 100 * Math.floor(days / 36524);
-      days %= 36524;
-      if (days >= 365) days++;
-    }
-    gy += 4 * Math.floor(days / 1461);
-    days %= 1461;
-    if (days > 365) {
-      gy += Math.floor((days - 1) / 365);
-      days = (days - 1) % 365;
-    }
-    let gd = days + 1;
-    const sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    let gm = 0;
-    for (gm = 1; gm <= 12 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
-    return [gy, gm, gd];
-  }
-
-  function initJalaliPickers() {
-    const ySel = document.getElementById("j-year");
-    const mSel = document.getElementById("j-month");
-    const dSel = document.getElementById("j-day");
-    ySel.innerHTML = "";
-    mSel.innerHTML = "";
-    dSel.innerHTML = "";
-    for (let y = 1400; y <= 1410; y++) ySel.add(new Option(y, y));
-    for (let m = 1; m <= 12; m++) mSel.add(new Option(m, m));
-    for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
-    syncDatesDisplay();
-  }
-
-  function syncDatesDisplay() {
-    const gStr = getActiveDate();
-    const [gy, gm, gd] = gStr.split("-").map(Number);
-    const [jy, jm, jd] = gregorianToJalali(gy, gm, gd);
-    const jStr = `${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`;
-
-    if (document.getElementById("j-year").options.length) {
-      document.getElementById("j-year").value = jy;
-      document.getElementById("j-month").value = jm;
-      document.getElementById("j-day").value = jd;
-    }
-
-    document.getElementById("badge-jalali").textContent = (lang === "fa" ? `شمسی: ${jStr}` : `Jalali: ${jStr}`);
-    document.getElementById("badge-greg").textContent = (lang === "fa" ? `میلادی: ${gStr}` : `Gregorian: ${gStr}`);
-  }
-
-  function onGregDateChange() {
-    syncDatesDisplay();
-    refreshCurrentPage();
-  }
-
-  function onJalaliPickerChange() {
-    const jy = Number(document.getElementById("j-year").value);
-    const jm = Number(document.getElementById("j-month").value);
-    const jd = Number(document.getElementById("j-day").value);
-    const [gy, gm, gd] = jalaliToGregorian(jy, jm, jd);
-    document.getElementById("main-date").value = `${gy}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
-    syncDatesDisplay();
-    refreshCurrentPage();
-  }
-
-  function setTodayDate() {
-    document.getElementById("main-date").value = todayISO();
-    syncDatesDisplay();
-    refreshCurrentPage();
-  }
-
-  function login() {
-    const u = document.getElementById("username").value.trim();
-    const p = document.getElementById("password").value.trim();
-    if (!u || !p) {
-      document.getElementById("login-error").textContent = lang === "fa"
-        ? "لطفاً نام کاربری و رمز عبور را وارد کنید."
-        : "Please enter username and password.";
-      return;
-    }
-    currentUser = u;
-    document.getElementById("login-error").textContent = "";
-    document.getElementById("login-view").classList.add("hidden");
-    document.getElementById("app-view").classList.remove("hidden");
-    document.getElementById("user-name-value").textContent = currentUser;
-    if (!document.getElementById("main-date").value) {
-      document.getElementById("main-date").value = todayISO();
-    }
-    initJalaliPickers();
-    initSlots();
-    renderEmojiPresets();
-    refreshCurrentPage();
-  }
-
-  function logout() {
-    currentUser = null;
-    document.getElementById("app-view").classList.add("hidden");
-    document.getElementById("login-view").classList.remove("hidden");
-  }
-
-  function switchPage(page) {
-    currentPage = page;
-    ["todo", "gratitude", "analytics"].forEach(p => {
-      document.getElementById(`page-${p}`).classList.toggle("hidden", p !== page);
-      document.getElementById(`nav-${p}`).classList.toggle("active", p === page);
-    });
-    document.querySelectorAll(".step-pill").forEach(el => {
-      el.classList.toggle("active", el.dataset.step === page);
-    });
-    const pm = i18n[lang].pages[page];
-    document.getElementById("indicator-step-badge").textContent = pm.badge;
-    document.getElementById("indicator-title").textContent = pm.title;
-    document.getElementById("indicator-desc").textContent = pm.desc;
-    refreshCurrentPage();
-  }
-
-  function refreshCurrentPage() {
-    if (!currentUser) return;
-    if (currentPage === "todo") {
-      renderTodos();
-      renderCategoriesUI();
-      renderEntries();
-    } else if (currentPage === "gratitude") {
-      loadGratitudeFormForDate();
-      renderGratitudeHistory();
-    } else if (currentPage === "analytics") {
-      renderAnalytics();
-    }
-  }
-
-  // --- کارهای امروز ---
-  function renderTodos() {
-    const date = getActiveDate();
-    const allTodos = loadData("todos", {});
-    const list = allTodos[date] || [];
-    const ul = document.getElementById("todo-list");
-    ul.innerHTML = "";
-    list.forEach((item, idx) => {
-      const li = document.createElement("li");
-      li.className = "todo-item";
-      li.innerHTML = `
-        <label class="todo-check-label">
-          <input type="checkbox" class="todo-tick-box" ${item.done ? "checked" : ""} onchange="toggleTodo(${idx})" />
-          <span class="${item.done ? "todo-done-text" : ""}">${escapeHtml(item.text)}</span>
-        </label>
-        <button type="button" class="danger" onclick="deleteTodo(${idx})">${lang === "fa" ? "حذف" : "Delete"}</button>
-      `;
-      ul.appendChild(li);
-    });
-  }
-
-  function addTodo() {
-    const inp = document.getElementById("todo-input");
-    const text = inp.value.trim();
-    if (!text) return;
-    const date = getActiveDate();
-    const allTodos = loadData("todos", {});
-    allTodos[date] = allTodos[date] || [];
-    allTodos[date].push({ text, done: false });
-    saveData("todos", allTodos);
-    inp.value = "";
-    renderTodos();
-  }
-
-  function toggleTodo(idx) {
-    const date = getActiveDate();
-    const allTodos = loadData("todos", {});
-    if (allTodos[date] && allTodos[date][idx]) {
-      allTodos[date][idx].done = !allTodos[date][idx].done;
-      saveData("todos", allTodos);
-      renderTodos();
-    }
-  }
-
-  function deleteTodo(idx) {
-    const date = getActiveDate();
-    const allTodos = loadData("todos", {});
-    if (allTodos[date]) {
-      allTodos[date].splice(idx, 1);
-      saveData("todos", allTodos);
-      renderTodos();
-    }
-  }
-
-  // --- مدیریت دسته‌بندی‌ها (افزودن، ویرایش آیکون/رنگ/نام، حذف) ---
-  function getCategories() {
-    return loadData("categories", defaultCategories);
-  }
-
-  function renderEmojiPresets() {
-    const bar = document.getElementById("emoji-presets");
-    const curIcon = document.getElementById("new-cat-icon").value.trim();
-    bar.innerHTML = "";
-    presetIcons.forEach(ic => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `emoji-chip ${curIcon === ic ? "active" : ""}`;
-      btn.textContent = ic;
-      btn.onclick = () => {
-        document.getElementById("new-cat-icon").value = ic;
-        renderEmojiPresets();
-      };
-      bar.appendChild(btn);
-    });
-  }
-
-  function renderCategoriesUI() {
-    const cats = getCategories();
-    const prevSelected = document.getElementById("entry-category").value;
-    const sel = document.getElementById("entry-category");
-    sel.innerHTML = "";
-    cats.forEach(c => {
-      sel.add(new Option(`${c.icon} ${c.name}`, c.name));
-    });
-    if (prevSelected && cats.some(c => c.name === prevSelected)) {
-      sel.value = prevSelected;
-    }
-
-    const listWrap = document.getElementById("categories-list-view");
-    listWrap.innerHTML = "";
-    cats.forEach((c, idx) => {
-      const pill = document.createElement("div");
-      pill.className = "cat-pill-item";
-      pill.style.borderColor = `${c.color}88`;
-      pill.innerHTML = `
-        <span style="color:${c.color}; font-size:15px;">${escapeHtml(c.icon)}</span>
-        <span>${escapeHtml(c.name)}</span>
-        <span style="width:10px; height:10px; border-radius:50%; background:${c.color}; display:inline-block;"></span>
-        <button type="button" class="outline sm" onclick="startEditCategory(${idx})">${lang === "fa" ? "ویرایش" : "Edit"}</button>
-        <button type="button" class="danger sm" onclick="deleteCategory(${idx})">×</button>
-      `;
-      listWrap.appendChild(pill);
-    });
-  }
-
-  function saveCategory() {
-    const name = document.getElementById("new-cat-name").value.trim();
-    const icon = document.getElementById("new-cat-icon").value.trim() || "⚡";
-    const color = document.getElementById("new-cat-color").value || "#818cf8";
-    if (!name) return;
-
-    const cats = getCategories();
-    if (editingCategoryIndex !== null && cats[editingCategoryIndex]) {
-      const oldName = cats[editingCategoryIndex].name;
-      cats[editingCategoryIndex] = { name, icon, color };
-      // بروزرسانی نام دسته در سوابق ثبت‌شده
-      const allEntries = loadData("entries", {});
-      Object.keys(allEntries).forEach(d => {
-        allEntries[d] = allEntries[d].map(e => e.category === oldName ? { ...e, category: name } : e);
-      });
-      saveData("entries", allEntries);
-      editingCategoryIndex = null;
-    } else {
-      cats.push({ name, icon, color });
-    }
-
-    saveData("categories", cats);
-    document.getElementById("new-cat-name").value = "";
-    document.getElementById("btn-cancel-cat").classList.add("hidden");
-    document.getElementById("btn-save-cat").textContent = i18n[lang].btnSaveCat;
-    renderCategoriesUI();
-    renderEntries();
-  }
-
-  function startEditCategory(idx) {
-    const cats = getCategories();
-    const c = cats[idx];
-    if (!c) return;
-    editingCategoryIndex = idx;
-    document.getElementById("new-cat-name").value = c.name;
-    document.getElementById("new-cat-icon").value = c.icon;
-    document.getElementById("new-cat-color").value = c.color;
-    document.getElementById("btn-cancel-cat").classList.remove("hidden");
-    document.getElementById("btn-save-cat").textContent = lang === "fa" ? "✓ بروزرسانی دسته" : "✓ Update Category";
-    renderEmojiPresets();
-  }
-
-  function cancelEditCategory() {
-    editingCategoryIndex = null;
-    document.getElementById("new-cat-name").value = "";
-    document.getElementById("btn-cancel-cat").classList.add("hidden");
-    document.getElementById("btn-save-cat").textContent = i18n[lang].btnSaveCat;
-  }
-
-  function deleteCategory(idx) {
-    const cats = getCategories();
-    if (cats.length <= 1) return;
-    cats.splice(idx, 1);
-    saveData("categories", cats);
-    if (editingCategoryIndex === idx) cancelEditCategory();
-    renderCategoriesUI();
-  }
-
-  // --- ثبت زمان ---
-  function calcMinutes(start, end) {
-    const [sh, sm] = start.split(":").map(Number);
-    const [eh, em] = end.split(":").map(Number);
-    let diff = (eh * 60 + em) - (sh * 60 + sm);
-    if (diff <= 0) diff += 24 * 60;
-    return diff;
-  }
-
-  function addTimeEntry() {
-    const start = document.getElementById("entry-start").value;
-    const end = document.getElementById("entry-end").value;
-    const category = document.getElementById("entry-category").value;
-    const desc = document.getElementById("entry-desc").value.trim() || category;
-    if (!start || !end) return;
-
-    const minutes = calcMinutes(start, end);
-    const date = getActiveDate();
-    const entries = loadData("entries", {});
-    entries[date] = entries[date] || [];
-    entries[date].push({ id: Date.now(), start, end, category, desc, minutes });
-    saveData("entries", entries);
-
-    document.getElementById("entry-desc").value = "";
-    document.getElementById("entry-msg").textContent = lang === "fa"
-      ? `ثبت شد (${minutes} دقیقه).`
-      : `Saved (${minutes} min).`;
-    renderEntries();
-  }
-
-  function deleteEntry(id) {
-    const date = getActiveDate();
-    const entries = loadData("entries", {});
-    entries[date] = (entries[date] || []).filter(e => e.id !== id);
-    saveData("entries", entries);
-    renderEntries();
-  }
-
-  function renderEntries() {
-    const date = getActiveDate();
-    const entries = (loadData("entries", {})[date]) || [];
-    const cats = getCategories();
-    const tbody = document.getElementById("entries-tbody");
-    tbody.innerHTML = "";
-    entries.forEach(e => {
-      const catObj = cats.find(c => c.name === e.category) || { icon: "⚡", color: "#818cf8" };
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td class="num-mono">${e.start} - ${e.end}</td>
-        <td><span class="badge" style="background:${catObj.color}22; color:${catObj.color}; border-color:${catObj.color}55;">${escapeHtml(catObj.icon)} ${escapeHtml(e.category)}</span></td>
-        <td>${escapeHtml(e.desc)}</td>
-        <td class="num-mono">${e.minutes}</td>
-        <td class="no-print"><button type="button" class="danger" onclick="deleteEntry(${e.id})">${lang === "fa" ? "حذف" : "Delete"}</button></td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  // --- شکرگزاری و افتخارات ---
-  function initSlots() {
-    const gWrap = document.getElementById("gratitude-slots");
-    const wWrap = document.getElementById("wins-slots");
-    gWrap.innerHTML = "";
-    wWrap.innerHTML = "";
-    for (let i = 1; i <= 5; i++) {
-      gWrap.innerHTML += `
-        <div class="slot-row">
-          <span class="slot-num">${i}</span>
-          <input type="text" id="g-slot-${i}" />
-        </div>`;
-      wWrap.innerHTML += `
-        <div class="slot-row">
-          <span class="slot-num">${i}</span>
-          <input type="text" id="w-slot-${i}" />
-        </div>`;
-    }
-  }
-
-  function loadGratitudeFormForDate() {
-    const date = getActiveDate();
-    const data = (loadData("gratitude", {})[date]) || { gratitude: [], wins: [] };
-    for (let i = 1; i <= 5; i++) {
-      document.getElementById(`g-slot-${i}`).value = data.gratitude[i - 1] || "";
-      document.getElementById(`w-slot-${i}`).value = data.wins[i - 1] || "";
-    }
-  }
-
-  function saveGratitudeAndWins() {
-    const date = getActiveDate();
-    const gratitude = [];
-    const wins = [];
-    for (let i = 1; i <= 5; i++) {
-      const gv = document.getElementById(`g-slot-${i}`).value.trim();
-      const wv = document.getElementById(`w-slot-${i}`).value.trim();
-      if (gv) gratitude.push(gv);
-      if (wv) wins.push(wv);
-    }
-    const all = loadData("gratitude", {});
-    all[date] = { gratitude, wins };
-    saveData("gratitude", all);
-    document.getElementById("gratitude-msg").textContent = lang === "fa" ? "ذخیره شد." : "Saved.";
-    renderGratitudeHistory();
-  }
-
-  function renderGratitudeHistory() {
-    const all = loadData("gratitude", {});
-    const wrap = document.getElementById("gratitude-history");
-    const dates = Object.keys(all).sort().reverse();
-    wrap.innerHTML = "";
-    dates.forEach(d => {
-      const item = all[d];
-      if (!item.gratitude.length && !item.wins.length) return;
-      const div = document.createElement("div");
-      div.className = "gratitude-item";
-      div.innerHTML = `
-        <div class="gratitude-meta"><strong>${d}</strong></div>
-        ${item.gratitude.length ? `<div><strong>${lang === "fa" ? "شکرگزاری:" : "Gratitude:"}</strong><ol class="numbered-list">${item.gratitude.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol></div>` : ""}
-        ${item.wins.length ? `<div style="margin-top:8px;"><strong>${lang === "fa" ? "افتخارات:" : "Wins:"}</strong><ol class="numbered-list">${item.wins.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol></div>` : ""}
-      `;
-      wrap.appendChild(div);
-    });
-  }
-
-  // --- جداول و نمودارها ---
-  function renderAnalytics() {
-    const date = getActiveDate();
-    const entries = (loadData("entries", {})[date]) || [];
-    const cats = getCategories();
-
-    const summary = {};
-    entries.forEach(e => {
-      if (!summary[e.category]) summary[e.category] = { count: 0, mins: 0 };
-      summary[e.category].count++;
-      summary[e.category].mins += e.minutes;
-    });
-
-    const tbody = document.getElementById("analytics-tbody");
-    tbody.innerHTML = "";
-    const labels = [];
-    const values = [];
-    const colors = [];
-
-    Object.entries(summary).forEach(([catName, info]) => {
-      const catObj = cats.find(c => c.name === catName) || { icon: "⚡", color: "#818cf8" };
-      labels.push(`${catObj.icon} ${catName}`);
-      values.push(info.mins);
-      colors.push(catObj.color);
-
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${escapeHtml(catObj.icon)} ${escapeHtml(catName)}</td>
-        <td class="num-mono">${info.count}</td>
-        <td class="num-mono">${info.mins}</td>
-        <td class="num-mono">${(info.mins / 60).toFixed(1)}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    const ctx = document.getElementById("timeChart").getContext("2d");
-    if (chartInstance) chartInstance.destroy();
-    chartInstance = new Chart(ctx, {
-      type: "doughnut",
-      data: {
-        labels,
-        datasets: [{ data: values, backgroundColor: colors, borderWidth: 1 }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: "#f8fafc" } } }
+    ["todo", "daily", "gratitude", "analytics"].forEach(p => {
+      const pill = document.getElementById(`step-pill-${p}`);
+      if (pill) {
+        const labelSpan = pill.querySelector("span:last-child");
+        if (labelSpan && metaMap[p]) labelSpan.textContent = metaMap[p].pill;
+        pill.classList.toggle("active", p === currentPage);
       }
     });
   }
 
-  function exportCSV() {
-    const date = getActiveDate();
-    const entries = (loadData("entries", {})[date]) || [];
-    let csv = "\uFEFFDate,Start,End,Category,Description,Minutes\n";
-    entries.forEach(e => {
-      csv += `${date},${e.start},${e.end},"${e.category}","${e.desc}",${e.minutes}\n`;
+  function refreshBuilderCardLayer() {
+    const card = document.getElementById("cat-builder-card");
+    const catOpen = !document.getElementById("cat-dropdown-panel")?.classList.contains("hidden");
+    const iconOpen = !document.getElementById("icon-dropdown-panel")?.classList.contains("hidden");
+    card?.classList.toggle("dropdown-active", Boolean(catOpen || iconOpen));
+  }
+
+  function buildIconDropdownContent() {
+    const panel = document.getElementById("icon-dropdown-panel");
+    if (!panel) return;
+    const activeIcon = (document.getElementById("cat-input-icon")?.value || "").trim();
+    panel.innerHTML = `<div class="icon-grid-list">${
+      ICON_PRESETS.map(ic => `
+        <button type="button" class="icon-grid-btn ${ic === activeIcon ? "selected" : ""}" onclick="selectIconFromDropdown('${escapeHtml(ic)}')">${escapeHtml(ic)}</button>
+      `).join("")
+    }</div>`;
+  }
+
+  function toggleIconDropdown(e) {
+    if (e) e.stopPropagation();
+    const panel = document.getElementById("icon-dropdown-panel");
+    const catPanel = document.getElementById("cat-dropdown-panel");
+    if (!panel) return;
+    catPanel?.classList.add("hidden");
+    const willOpen = panel.classList.contains("hidden");
+    if (willOpen) {
+      buildIconDropdownContent();
+      panel.classList.remove("hidden");
+    } else {
+      panel.classList.add("hidden");
+    }
+    refreshBuilderCardLayer();
+  }
+
+  function selectIconFromDropdown(ic) {
+    const inp = document.getElementById("cat-input-icon");
+    if (inp) inp.value = ic;
+    syncIconGridSelection();
+    document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
+    refreshBuilderCardLayer();
+  }
+
+  function syncIconGridSelection() {
+    const activeIcon = (document.getElementById("cat-input-icon")?.value || "").trim();
+    document.querySelectorAll("#icon-dropdown-panel .icon-grid-btn").forEach(btn => {
+      btn.classList.toggle("selected", btn.textContent.trim() === activeIcon);
     });
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `time-journal-${date}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function openCategoryDropdown() {
+    document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
+    renderCategoryDropdown();
+    document.getElementById("cat-dropdown-panel")?.classList.remove("hidden");
+    refreshBuilderCardLayer();
   }
 
-  applyTranslations();
-</script>
-</body>
-</html>
+  function renderCategoryDropdown() {
+    const panel = document.getElementById("cat-dropdown-panel");
+    if (!panel) return;
+    const query = (document.getElementById("cat-input-name")?.value || "").trim().toLowerCase();
+
+    const matches = userCategories
+      .map((cat, idx) => ({ cat, idx, label: getCategoryLabel(cat.name) }))
+      .filter(({ label, cat }) =>
+        !query ||
+        label.toLowerCase().includes(query) ||
+        String(cat.name || "").toLowerCase().includes(query)
+      );
+
+    if (!matches.length) {
+      panel.innerHTML = `<div class="subtitle" style="padding:6px 8px;">${
+        currentLang === "en" ? "No matching category — press Enter or Add to create new." : "حوزه مشابهی نیست — با افزودن یا Enter بسازید."
+      }</div>`;
+      return;
+    }
+
+    panel.innerHTML = matches.map(({ cat, idx, label }) => `
+      <div class="existing-cat-row" onclick="selectCategoryFromDropdown(${idx})">
+        <div class="existing-cat-main">
+          <span class="cat-icon">${escapeHtml(cat.icon)}</span>
+          <span class="dot" style="background:${cat.color};"></span>
+          <span>${escapeHtml(label)}</span>
+        </div>
+        <div style="display:flex; gap:5px;" onclick="event.stopPropagation()">
+          <button type="button" class="outline sm" onclick="selectCategoryFromDropdown(${idx})">${t("btnEdit")}</button>
+          <button type="button" class="danger" onclick="deleteCategory(${idx})">${t("btnDel")}</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function selectCategoryFromDropdown(idx) {
+    startEditCategory(idx);
+    document.getElementById("cat-dropdown-panel")?.classList.add("hidden");
+    refreshBuilderCardLayer();
+  }
+
+  document.addEventListener("click", e => {
+    const iconAnchor = document.getElementById("icon-dropdown-anchor");
+    if (iconAnchor && !iconAnchor.contains(e.target)) {
+      document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
+    }
+    const catAnchor = document.getElementById("cat-name-dropdown-anchor");
+    if (catAnchor && !catAnchor.contains(e.target)) {
+      document.getElementById("cat-dropdown-panel")?.classList.add("hidden");
+    }
+    refreshBuilderCardLayer();
+  });
+
+  function populateJalaliPickerOptions(selectedJ) {
+    const ySel = document.getElementById("j-year");
+    const mSel = document.getElementById("j-month");
+    const dSel = document.getElementById("j-day");
+    if (!ySel || !mSel || !dSel) return;
+
+    const currentJ = selectedJ || gregorianToJalali(document.getElementById("main-date")?.value || getTodayStr()) || { jy: 1405, jm: 9, jd: 20 };
+
+    const years = [];
+    for (let y = currentJ.jy - 10; y <= currentJ.jy + 10; y++) years.push(y);
+    ySel.innerHTML = years.map(y => `<option value="${y}" ${y === currentJ.jy ? "selected" : ""}>${y}</option>`).join("");
+
+    const monthNames = currentLang === "en" ? JALALI_MONTHS_EN : JALALI_MONTHS_FA;
+    mSel.innerHTML = monthNames.map((name, idx) => {
+      const mNum = idx + 1;
+      return `<option value="${mNum}" ${mNum === currentJ.jm ? "selected" : ""}>${mNum} - ${name}</option>`;
+    }).join("");
+
+    const maxDays = getJalaliMonthDays(currentJ.jy, currentJ.jm);
+    const safeDay = Math.min(currentJ.jd, maxDays);
+    dSel.innerHTML = Array.from({ length: maxDays }, (_, idx) => {
+      const dayNum = idx + 1;
+      return `<option value="${dayNum}" ${dayNum === safeDay ? "selected" : ""}>${dayNum}</option>`;
+    }).join("");
+  }
+
+  function syncCalendarUI(dateStr) {
+    const cleanDate = dateStr || getTodayStr();
+    const gregWrap = document.getElementById("greg-date-wrap");
+    const jalaliWrap = document.getElementById("jalali-date-wrap");
+    const calBtn = document.getElementById("btn-cal-system");
+
+    if (calendarSystem === "jalali") {
+      gregWrap?.classList.add("hidden");
+      jalaliWrap?.classList.remove("hidden");
+      if (calBtn) calBtn.textContent = t("calToGreg");
+      populateJalaliPickerOptions(gregorianToJalali(cleanDate));
+    } else {
+      gregWrap?.classList.remove("hidden");
+      jalaliWrap?.classList.add("hidden");
+      if (calBtn) calBtn.textContent = t("calToJalali");
+    }
+  }
+
+  function toggleCalendarSystem() {
+    calendarSystem = calendarSystem === "jalali" ? "gregorian" : "jalali";
+    localStorage.setItem("ts_cal_sys", calendarSystem);
+    const currentDate = document.getElementById("main-date")?.value || getTodayStr();
+    syncCalendarUI(currentDate);
+  }
+
+  function onJalaliPickerChange() {
+    const ySel = document.getElementById("j-year");
+    const mSel = document.getElementById("j-month");
+    const dSel = document.getElementById("j-day");
+    if (!ySel || !mSel || !dSel) return;
+
+    const jy = Number(ySel.value);
+    const jm = Number(mSel.value);
+    const prevDay = Number(dSel.value);
+    const maxDays = getJalaliMonthDays(jy, jm);
+    const safeDay = Math.min(Math.max(1, prevDay), maxDays);
+
+    dSel.innerHTML = Array.from({ length: maxDays }, (_, idx) => {
+      const dayNum = idx + 1;
+      return `<option value="${dayNum}" ${dayNum === safeDay ? "selected" : ""}>${dayNum}</option>`;
+    }).join("");
+
+    const gregStr = jalaliToGregorian(jy, jm, safeDay);
+    document.getElementById("main-date").value = gregStr;
+    document.getElementById("ref-date").value = gregStr;
+    syncCalendarUI(gregStr);
+    applyDateChangeSideEffects();
+  }
+
+  function onGregDateChange() {
+    const gregStr = document.getElementById("main-date").value || getTodayStr();
+    document.getElementById("ref-date").value = gregStr;
+    syncCalendarUI(gregStr);
+    applyDateChangeSideEffects();
+  }
+
+  function normalizeCategory(cat) {
+    const baseName = cat.name || cat.fa || cat.en || "";
+    const matchedDef = DEFAULT_CATEGORY_TRANSLATIONS[baseName];
+    return {
+      name: baseName,
+      fa: matchedDef?.fa || cat.fa || baseName,
+      en: matchedDef?.en || cat.en || baseName,
+      icon: (cat.icon || matchedDef?.icon || "✨").trim(),
+      color: cat.color || matchedDef?.color || "#3b82f6"
+    };
+  }
+
+  function findCategoryObj(categoryName) {
+    return userCategories.find(
+      c => c.name === categoryName || c.fa === categoryName || c.en === categoryName
+    ) || DEFAULT_CATEGORY_TRANSLATIONS[categoryName] || null;
+  }
+
+  function getCategoryLabel(categoryName) {
+    const found = findCategoryObj(categoryName);
+    if (!found) return categoryName;
+    if (currentLang === "en") return found.en || found.name;
+    return found.fa || found.name;
+  }
+
+  function getCategoryIcon(categoryName) {
+    const found = findCategoryObj(categoryName);
+    return (found && found.icon) ? found.icon : "✨";
+  }
+
+  function buildNumberedSlots(containerId, count, placeholderKey) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const prevValues = Array.from(container.querySelectorAll("input")).map(inp => inp.value);
+    container.innerHTML = Array.from({ length: count }, (_, idx) => {
+      const num = idx + 1;
+      const val = prevValues[idx] || "";
+      return `
+        <div class="slot-row">
+          <span class="slot-num">${num}.</span>
+          <input type="text" id="${containerId}-input-${num}" value="${escapeHtml(val)}" placeholder="${num}. ${escapeHtml(t(placeholderKey))}" />
+        </div>
+      `;
+    }).join("");
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+    document.title = t("pageTitle");
+
+    const setText = (id, k) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t(k);
+    };
+    const setPh = (id, k) => {
+      const el = document.getElementById(id);
+      if (el) el.placeholder = t(k);
+    };
+
+    setText("lang-btn-login", "langBtn");
+    setText("lang-btn-app", "langBtn");
+    setText("login-title", "loginTitle");
+    setText("login-subtitle", "loginSub");
+    setText("lbl-username", "lblUsername");
+    setPh("username", "phUsername");
+    setText("lbl-password", "lblPassword");
+    setText("login-btn", "loginBtn");
+    setText("app-title", "appTitle");
+    setText("user-label-prefix", "userPrefix");
+    setText("btn-export-filtered", "exportFiltered");
+    setText("btn-export-all", "exportAll");
+    setText("btn-print", "printBtn");
+    setText("logout-text", "logoutBtn");
+    setText("nav-todo", "navTodo");
+    setText("nav-daily", "navDaily");
+    setText("nav-gratitude", "navGratitude");
+    setText("nav-analytics", "navAnalytics");
+    setText("lbl-main-date", "lblDate");
+    setText("btn-today", "btnToday");
+    setText("date-strip-title", "dateStripTitle");
+    setText("date-strip-sub", "dateStripSub");
+    setText("todo-title", "todoTitle");
+    setText("todo-sub", "todoSub");
+    setPh("todo-input", "phTodo");
+    setText("btn-add-todo", "btnAddTodo");
+    setText("entry-title", "entryTitle");
+    setText("entry-sub", "entrySub");
+    setText("btn-q30", "q30");
+    setText("btn-q60", "q60");
+    setText("timer-label", "timerLabel");
+    setText("timer-hint", "timerHint");
+    setText("timer-btn", timerStartDate ? "timerStop" : "timerStart");
+    setText("lbl-start", "lblStart");
+    setText("lbl-end", "lblEnd");
+    setText("lbl-cat", "lblCat");
+    setText("lbl-activity", "lblAct");
+    setPh("activity", "phAct");
+    setText("btn-add-log", "btnAddLog");
+    setText("logs-title", "logsTitle");
+    setText("logs-sub", "logsSub");
+    setText("lbl-filter", "lblFilter");
+    setText("opt-f-day", "fDay");
+    setText("opt-f-week", "fWeek");
+    setText("opt-f-month", "fMonth");
+    setText("opt-f-all", "fAll");
+    setText("th-date", "thDate");
+    setText("th-start", "thStart");
+    setText("th-end", "thEnd");
+    setText("th-dur", "thDur");
+    setText("th-cat", "thCat");
+    setText("th-act", "thAct");
+    setText("th-del", "thDel");
+    setText("lbl-new-cat-name", "lblCatName");
+    setPh("cat-input-name", "phCatName");
+    setText("lbl-new-cat-icon", "lblCatIcon");
+    setText("lbl-new-cat-color", "lblCatColor");
+    setText("btn-save-cat", editingCatIndex !== null ? "btnUpdateCat" : "btnAddCat");
+    setText("btn-cancel-cat", "btnCancel");
+
+    setText("grat-title", "gratTitle");
+    setText("grat-sub", "gratSub");
+    setText("btn-save-grat", "btnSaveGrat");
+    setText("btn-clear-grat", "btnClear");
+    setText("grat-list-title", "gratListTitle");
+    setText("grat-list-sub", "gratListSub");
+    setText("opt-g-day", "gDay");
+    setText("opt-g-all", "gAll");
+
+    setText("wins-title", "winsTitle");
+    setText("wins-sub", "winsSub");
+    setText("btn-save-wins", "btnSaveWins");
+    setText("btn-clear-wins", "btnClear");
+    setText("wins-list-title", "winsListTitle");
+    setText("wins-list-sub", "winsListSub");
+    setText("opt-w-day", "gDay");
+    setText("opt-w-all", "gAll");
+
+    setText("summary-title", "summaryTitle");
+    setText("summary-sub", "summarySub");
+    setText("th-sum-cat", "thSumCat");
+    setText("th-sum-day", "thSumDay");
+    setText("th-sum-week", "thSumWeek");
+    setText("th-sum-month", "thSumMonth");
+    setText("th-sum-year", "thSumYear");
+    setText("th-sum-selpct", "thSumSelPct");
+    setText("th-sum-yearpct", "thSumYearPct");
+    setText("charts-title", "chartsTitle");
+    setText("charts-sub", "chartsSub");
+    setText("tab-p-day", "pDay");
+    setText("tab-p-week", "pWeek");
+    setText("tab-p-month", "pMonth");
+    setText("tab-p-year", "pYear");
+    setText("pie-title", "pieTitle");
+    setText("bar-title", "barTitle");
+
+    buildNumberedSlots("grat-slots", 10, "phGratSlot");
+    buildNumberedSlots("wins-slots", 5, "phWinSlot");
+    updatePageIndicatorUI();
+    const activeDate = document.getElementById("main-date")?.value || getTodayStr();
+    syncCalendarUI(activeDate);
+
+    if (!document.getElementById("app-view").classList.contains("hidden")) {
+      const userValEl = document.getElementById("user-name-value");
+      if (userValEl) userValEl.textContent = currentUserKey;
+      syncSlotsWithSelectedDate();
+      renderTodoList();
+      renderCategorySelect();
+      renderCategoryDropdown();
+      renderLogsTable();
+      renderGratitudeList();
+      renderWinsList();
+      renderSummaryAndCharts();
+    }
+  }
+
+  function toggleLanguage() {
+    currentLang = currentLang === "fa" ? "en" : "fa";
+    localStorage.setItem("ts_lang", currentLang);
+    applyLanguage();
+  }
+
+  function getTodayStr() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function getNowTimeStr() {
+    const now = new Date();
+    return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function formatEmailFromUsername(u) {
+    const clean = u.trim().toLowerCase();
+    return clean.includes("@") ? clean : `${clean}@${INTERNAL_DOMAIN}`;
+  }
+
+  async function login() {
+    const rawUser = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const errEl = document.getElementById("login-error");
+    const btn = document.getElementById("login-btn");
+    errEl.textContent = "";
+
+    if (!rawUser || !password) {
+      errEl.textContent = t("errEmptyCreds");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = t("loggingIn");
+
+    try {
+      const email = formatEmailFromUsername(rawUser);
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error || !data.user) {
+        errEl.textContent = `${t("errBadCreds")}${error?.message ? " (" + error.message + ")" : ""}`;
+      } else {
+        await showApp(data.user);
+      }
+    } catch (e) {
+      errEl.textContent = `${t("errBadCreds")}${e?.message ? " (" + e.message + ")" : ""}`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = t("loginBtn");
+    }
+  }
+
+  async function logout() {
+    await sb.auth.signOut();
+    currentUserKey = "guest";
+    currentUserId = null;
+    allLogs = [];
+    gratitudeEntries = [];
+    winsEntries = [];
+    todoItems = [];
+    document.getElementById("app-view").classList.add("hidden");
+    document.getElementById("login-view").classList.remove("hidden");
+    document.getElementById("password").value = "";
+  }
+
+  async function showApp(user) {
+    currentUserId = user.id;
+    currentUserKey = (user.email || "").replace(`@${INTERNAL_DOMAIN}`, "") || user.id;
+    document.getElementById("login-view").classList.add("hidden");
+    document.getElementById("app-view").classList.remove("hidden");
+    const userValEl = document.getElementById("user-name-value");
+    if (userValEl) userValEl.textContent = currentUserKey;
+
+    const today = getTodayStr();
+    if (!document.getElementById("main-date").value) {
+      document.getElementById("main-date").value = today;
+    }
+    if (!document.getElementById("ref-date").value) {
+      document.getElementById("ref-date").value = document.getElementById("main-date").value;
+    }
+    if (!document.getElementById("start-time").value) {
+      document.getElementById("start-time").value = getNowTimeStr();
+    }
+
+    loadLocalPreferences();
+    await Promise.all([loadLogsFromDB(), loadCloudNotesAndTodos()]);
+    applyLanguage();
+    switchPage(currentPage);
+  }
+
+  function storageKey(prefix) {
+    return `${prefix}_${currentUserKey}`;
+  }
+
+  function normalizeNumberedEntries(rawList, maxCount) {
+    if (!Array.isArray(rawList)) return [];
+    const grouped = {};
+    rawList.forEach(item => {
+      if (!item || !item.date) return;
+      if (!grouped[item.date]) grouped[item.date] = Array(maxCount).fill("");
+      if (Array.isArray(item.items)) {
+        item.items.forEach((txt, idx) => {
+          if (idx < maxCount && typeof txt === "string") grouped[item.date][idx] = txt;
+        });
+      } else if (typeof item.text === "string" && item.text.trim()) {
+        const slotIndex = typeof item.number === "number" && item.number >= 1 && item.number <= maxCount
+          ? item.number - 1
+          : grouped[item.date].findIndex(v => !v);
+        if (slotIndex >= 0) grouped[item.date][slotIndex] = item.text.trim();
+      }
+    });
+    return Object.entries(grouped)
+      .map(([date, items]) => ({ id: date, date, items }))
+      .sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  function loadLocalPreferences() {
+    try {
+      const savedCats = JSON.parse(localStorage.getItem(storageKey("ts_cats")) || "null");
+      if (Array.isArray(savedCats) && savedCats.length) {
+        userCategories = savedCats.map(normalizeCategory);
+        saveCategoriesLocal();
+      } else {
+        userCategories = DEFAULT_CATEGORIES.map(normalizeCategory);
+      }
+    } catch (_) {
+      userCategories = DEFAULT_CATEGORIES.map(normalizeCategory);
+    }
+
+    try {
+      const savedGrat = JSON.parse(localStorage.getItem(storageKey("ts_grat_v2")) || localStorage.getItem(storageKey("ts_grat")) || "[]");
+      gratitudeEntries = normalizeNumberedEntries(savedGrat, 10);
+    } catch (_) {
+      gratitudeEntries = [];
+    }
+
+    try {
+      const savedWins = JSON.parse(localStorage.getItem(storageKey("ts_wins_v1")) || "[]");
+      winsEntries = normalizeNumberedEntries(savedWins, 5);
+    } catch (_) {
+      winsEntries = [];
+    }
+
+    try {
+      const savedTodos = JSON.parse(localStorage.getItem(storageKey("ts_todos_v1")) || "[]");
+      todoItems = Array.isArray(savedTodos) ? savedTodos : [];
+    } catch (_) {
+      todoItems = [];
+    }
+  }
+
+  function saveCategoriesLocal() {
+    localStorage.setItem(storageKey("ts_cats"), JSON.stringify(userCategories));
+  }
+
+  function saveGratitudeLocal() {
+    localStorage.setItem(storageKey("ts_grat_v2"), JSON.stringify(gratitudeEntries));
+  }
+
+  function saveWinsLocal() {
+    localStorage.setItem(storageKey("ts_wins_v1"), JSON.stringify(winsEntries));
+  }
+
+  function saveTodosLocal() {
+    localStorage.setItem(storageKey("ts_todos_v1"), JSON.stringify(todoItems));
+  }
+
+  async function loadCloudNotesAndTodos() {
+    if (!currentUserId) return;
+    try {
+      const { data: notesData, error: notesErr } = await sb
+        .from("daily_notes")
+        .select("*")
+        .order("note_date", { ascending: false });
+
+      if (!notesErr && Array.isArray(notesData)) {
+        const gratRaw = notesData
+          .filter(r => r.note_type === "gratitude")
+          .map(r => ({ date: r.note_date, items: Array.isArray(r.items) ? r.items : [] }));
+        const winsRaw = notesData
+          .filter(r => r.note_type === "wins")
+          .map(r => ({ date: r.note_date, items: Array.isArray(r.items) ? r.items : [] }));
+
+        if (gratRaw.length) {
+          gratitudeEntries = normalizeNumberedEntries(gratRaw, 10);
+          saveGratitudeLocal();
+        }
+        if (winsRaw.length) {
+          winsEntries = normalizeNumberedEntries(winsRaw, 5);
+          saveWinsLocal();
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const { data: todoData, error: todoErr } = await sb
+        .from("todo_items")
+        .select("*")
+        .order("created_at", { ascending: true });
+
+      if (!todoErr && Array.isArray(todoData)) {
+        todoItems = todoData.map(r => ({
+          id: r.id,
+          date: r.todo_date,
+          title: r.title,
+          done: Boolean(r.done)
+        }));
+        saveTodosLocal();
+      }
+    } catch (_) {}
+  }
+
+  async function syncNoteTypeToCloud(noteType, dateStr, items) {
+    saveGratitudeLocal();
+    saveWinsLocal();
+    if (!currentUserId) return;
+    try {
+      await sb.from("daily_notes").upsert(
+        {
+          user_id: currentUserId,
+          note_date: dateStr,
+          note_type: noteType,
+          items,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "user_id,note_date,note_type" }
+      );
+    } catch (_) {}
+  }
+
+  async function deleteNoteTypeFromCloud(noteType, dateStr) {
+    if (!currentUserId) return;
+    try {
+      await sb
+        .from("daily_notes")
+        .delete()
+        .eq("user_id", currentUserId)
+        .eq("note_date", dateStr)
+        .eq("note_type", noteType);
+    } catch (_) {}
+  }
+
+  async function addTodoItem() {
+    const input = document.getElementById("todo-input");
+    const errEl = document.getElementById("todo-error");
+    errEl.textContent = "";
+
+    const title = (input?.value || "").trim();
+    if (!title) {
+      errEl.textContent = t("errEmptyTodo");
+      return;
+    }
+
+    const todoDate = document.getElementById("main-date")?.value || getTodayStr();
+    const tempId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const newItem = { id: tempId, date: todoDate, title, done: false };
+    todoItems.push(newItem);
+    saveTodosLocal();
+    input.value = "";
+    renderTodoList();
+
+    if (currentUserId) {
+      try {
+        const { data } = await sb
+          .from("todo_items")
+          .insert({
+            user_id: currentUserId,
+            todo_date: todoDate,
+            title,
+            done: false
+          })
+          .select()
+          .single();
+        if (data && data.id) {
+          newItem.id = data.id;
+          saveTodosLocal();
+          renderTodoList();
+        }
+      } catch (_) {}
+    }
+  }
+
+  async function toggleTodoItem(id) {
+    const item = todoItems.find(x => String(x.id) === String(id));
+    if (!item) return;
+    item.done = !item.done;
+    saveTodosLocal();
+    renderTodoList();
+
+    if (currentUserId) {
+      try {
+        await sb
+          .from("todo_items")
+          .update({ done: item.done })
+          .eq("id", item.id)
+          .eq("user_id", currentUserId);
+      } catch (_) {}
+    }
+  }
+
+  async function deleteTodoItem(id) {
+    todoItems = todoItems.filter(x => String(x.id) !== String(id));
+    saveTodosLocal();
+    renderTodoList();
+
+    if (currentUserId) {
+      try {
+        await sb
+          .from("todo_items")
+          .delete()
+          .eq("id", id)
+          .eq("user_id", currentUserId);
+      } catch (_) {}
+    }
+  }
+
+  function renderTodoList() {
+    const refDate = document.getElementById("main-date")?.value || getTodayStr();
+    const listEl = document.getElementById("todo-list");
+    if (!listEl) return;
+
+    const items = todoItems.filter(x => x.date === refDate);
+    if (!items.length) {
+      listEl.innerHTML = `<li class="subtitle" style="padding:10px 0;">${t("noTodo")}</li>`;
+      return;
+    }
+
+    listEl.innerHTML = items.map(item => `
+      <li class="todo-item">
+        <label class="todo-check-label">
+          <input type="checkbox" class="todo-tick-box" ${item.done ? "checked" : ""} onchange="toggleTodoItem('${escapeHtml(String(item.id))}')" />
+          <span class="${item.done ? "todo-done-text" : ""}">${escapeHtml(item.title)}</span>
+        </label>
+        <button type="button" class="danger no-print" onclick="deleteTodoItem('${escapeHtml(String(item.id))}')">${t("btnDel")}</button>
+      </li>
+    `).join("");
+  }
+
+  function syncSlotsWithSelectedDate() {
+    const dateStr = document.getElementById("main-date")?.value || getTodayStr();
+    const gEntry = gratitudeEntries.find(g => g.date === dateStr);
+    for (let i = 1; i <= 10; i++) {
+      const inp = document.getElementById(`grat-slots-input-${i}`);
+      if (inp) inp.value = (gEntry?.items?.[i - 1] || "");
+    }
+
+    const wEntry = winsEntries.find(w => w.date === dateStr);
+    for (let i = 1; i <= 5; i++) {
+      const inp = document.getElementById(`wins-slots-input-${i}`);
+      if (inp) inp.value = (wEntry?.items?.[i - 1] || "");
+    }
+  }
+
+  function switchPage(page) {
+    currentPage = page;
+    ["todo", "daily", "gratitude", "analytics"].forEach(p => {
+      document.getElementById(`page-${p}`)?.classList.toggle("hidden", p !== page);
+      document.querySelector(`.nav-tab[data-page="${p}"]`)?.classList.toggle("active", p === page);
+    });
+    updatePageIndicatorUI();
+    if (page === "todo") {
+      renderTodoList();
+    } else if (page === "analytics") {
+      renderSummaryAndCharts();
+    } else if (page === "gratitude") {
+      syncSlotsWithSelectedDate();
+      renderGratitudeList();
+      renderWinsList();
+    } else {
+      renderLogsTable();
+    }
+  }
+
+  function applyDateChangeSideEffects() {
+    syncSlotsWithSelectedDate();
+    renderTodoList();
+    renderLogsTable();
+    renderGratitudeList();
+    renderWinsList();
+    renderSummaryAndCharts();
+  }
+
+  function setTodayDate() {
+    const today = getTodayStr();
+    document.getElementById("main-date").value = today;
+    document.getElementById("ref-date").value = today;
+    syncCalendarUI(today);
+    applyDateChangeSideEffects();
+  }
+
+  function onChartDateChange() {
+    renderSummaryAndCharts();
+  }
+
+  function setChartPeriod(period) {
+    currentChartPeriod = period;
+    document.querySelectorAll("#period-tabs button").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.period === period);
+    });
+    renderSummaryAndCharts();
+  }
+
+  function getCategoryColor(name) {
+    const found = findCategoryObj(name);
+    return found ? found.color : "#64748b";
+  }
+
+  function renderCategorySelect() {
+    const sel = document.getElementById("category");
+    const prev = sel.value;
+    sel.innerHTML = userCategories
+      .map(
