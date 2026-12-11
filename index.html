@@ -12,20 +12,23 @@
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --bg: #070d1b;
-      --bg-grad: radial-gradient(circle at top right, #132347 0%, #070d1b 55%, #050914 100%);
-      --card: #0e182e;
-      --soft-box: #13203d;
-      --mid-box: #223456;
-      --mid-box-soft: #1d2d4b;
-      --mid-box-border: rgba(148, 184, 232, 0.25);
-      --mid-input-bg: #172540;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --bg: #050f17;
+      --bg-grad:
+        radial-gradient(circle at 88% 8%, rgba(20, 184, 166, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.13) 0%, transparent 45%),
+        linear-gradient(160deg, #091b26 0%, #050f17 58%, #03080d 100%);
+      --card: #0b1c28;
+      --soft-box: #102636;
+      --mid-box: #173549;
+      --mid-box-soft: #132d3f;
+      --mid-box-border: rgba(45, 212, 191, 0.25);
+      --mid-input-bg: #0c202e;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(96, 165, 250, 0.35);
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(45, 212, 191, 0.44);
       --success: #10b981;
       --success-hover: #059669;
       --danger: #ef4444;
@@ -66,11 +69,11 @@
       gap: 12px;
       padding: 11px 16px;
       margin-bottom: 16px;
-      border-radius: 16px;
-      background: rgba(8, 15, 31, 0.78);
-      border: 1px solid rgba(96, 165, 250, 0.22);
-      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
-      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      background: rgba(8, 21, 31, 0.85);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      box-shadow: 0 10px 26px rgba(2, 8, 14, 0.45);
+      backdrop-filter: blur(12px);
     }
 
     .header-brand {
@@ -93,10 +96,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.25);
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.28);
       font-size: 12.5px;
       font-weight: 600;
       color: #cbd5e1;
@@ -104,7 +107,7 @@
     }
 
     .user-chip strong {
-      color: #93c5fd;
+      color: #5eead4;
       font-family: var(--font-num);
       font-weight: 700;
     }
@@ -122,7 +125,7 @@
       padding: 0 11px;
       font-size: 12.5px;
       font-weight: 700;
-      border-radius: 10px;
+      border-radius: 11px;
       gap: 6px;
       width: auto;
     }
@@ -139,13 +142,13 @@
     }
 
     .header-btn-ghost {
-      background: rgba(19, 32, 61, 0.72);
+      background: rgba(16, 38, 54, 0.8);
       color: #e2e8f0;
       border: 1px solid rgba(148, 163, 184, 0.22);
     }
 
     .header-btn-ghost:hover {
-      background: rgba(30, 48, 88, 0.9);
+      background: rgba(23, 53, 73, 0.95);
       border-color: var(--border-strong);
     }
 
@@ -170,10 +173,10 @@
     .card {
       position: relative;
       z-index: 1;
-      background: linear-gradient(180deg, rgba(16, 28, 54, 0.98) 0%, rgba(11, 20, 40, 0.99) 100%);
-      border-radius: 22px;
+      background: linear-gradient(175deg, rgba(13, 31, 44, 0.98) 0%, rgba(8, 19, 28, 0.99) 100%);
+      border-radius: 24px;
       padding: 24px;
-      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+      box-shadow: 0 16px 38px rgba(2, 8, 14, 0.5);
       margin-bottom: 22px;
       border: 1px solid var(--border);
     }
@@ -226,9 +229,10 @@
       color: var(--text);
       border: 1px solid var(--border);
       min-height: 50px;
+      border-radius: 14px;
       font-size: 14.5px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.3);
+      box-shadow: 0 8px 20px rgba(2, 8, 14, 0.35);
     }
 
     .nav-tab:hover {
@@ -237,10 +241,10 @@
     }
 
     .nav-tab.active {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
       color: #fff;
-      border-color: rgba(147, 197, 253, 0.55);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
+      border-color: rgba(94, 234, 212, 0.55);
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.36);
     }
 
     .date-strip {
@@ -290,10 +294,10 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       font-size: 15.5px;
       font-weight: 500;
-      background: #091224;
+      background: #06121b;
       color: var(--text);
       min-height: 48px;
       color-scheme: dark;
@@ -305,25 +309,25 @@
       border: 1px solid var(--mid-box-border);
       border-radius: 16px;
       padding: 14px 16px;
-      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.18);
+      box-shadow: 0 4px 14px rgba(2, 8, 14, 0.22);
     }
 
     .mid-note-box input[type="text"],
     .mid-note-box textarea {
       background: var(--mid-input-bg);
       color: #f1f5f9;
-      border: 1px solid rgba(148, 184, 232, 0.3);
+      border: 1px solid rgba(45, 212, 191, 0.28);
     }
 
     .mid-note-box input[type="text"]::placeholder,
     .mid-note-box textarea::placeholder {
-      color: #a9bdd8;
+      color: #9fb7c7;
     }
 
     .mid-note-box input[type="text"]:focus,
     .mid-note-box textarea:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
     }
 
     textarea {
@@ -365,8 +369,8 @@
       height: 48px;
       padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: #091224;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #06121b;
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -376,7 +380,7 @@
     }
 
     .icon-combo-btn:hover {
-      background: #0f1d38;
+      background: #0c202e;
       border-color: var(--border-strong);
       transform: none;
     }
@@ -390,7 +394,7 @@
       font-size: 19px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.2);
-      background: #060c1a;
+      background: #040c12;
       color: var(--text);
     }
 
@@ -408,8 +412,8 @@
       top: calc(100% + 6px);
       inset-inline-start: 0;
       z-index: 9999;
-      background: #0b152b;
-      border: 1px solid rgba(96, 165, 250, 0.55);
+      background: #081722;
+      border: 1px solid rgba(45, 212, 191, 0.5);
       border-radius: 16px;
       box-shadow: 0 24px 54px rgba(0, 0, 0, 0.85);
       padding: 10px;
@@ -442,14 +446,14 @@
     }
 
     .icon-grid-btn:hover {
-      background: #1d315c;
+      background: #173549;
       border-color: var(--border-strong);
       transform: none;
     }
 
     .icon-grid-btn.selected {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      border-color: rgba(147, 197, 253, 0.7);
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      border-color: rgba(94, 234, 212, 0.7);
     }
 
     .existing-cat-row {
@@ -495,13 +499,13 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
     }
 
     button {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
       color: #fff;
-      border: 1px solid rgba(147, 197, 253, 0.25);
+      border: 1px solid rgba(94, 234, 212, 0.28);
       border-radius: 12px;
       padding: 12px 18px;
       min-height: 48px;
@@ -516,7 +520,7 @@
     }
 
     button:hover {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
       transform: translateY(-1px);
     }
 
@@ -553,7 +557,7 @@
     }
 
     button.outline {
-      background: rgba(19, 32, 61, 0.9);
+      background: rgba(16, 38, 54, 0.9);
       color: #e2e8f0;
       border: 1px solid rgba(148, 163, 184, 0.25);
       width: auto;
@@ -563,13 +567,13 @@
       font-weight: 600;
     }
     button.outline:hover {
-      background: #1a2d54;
+      background: #173549;
       border-color: var(--border-strong);
     }
     button.outline.active {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
       color: #fff;
-      border-color: rgba(147, 197, 253, 0.45);
+      border-color: rgba(94, 234, 212, 0.45);
     }
 
     button.sm {
@@ -610,7 +614,7 @@
       border: 1px solid var(--mid-box-border);
       border-radius: 14px;
       padding: 12px 14px;
-      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.2);
+      box-shadow: 0 4px 12px rgba(2, 8, 14, 0.22);
     }
 
     .todo-check-label {
@@ -634,17 +638,17 @@
       min-width: 24px;
       min-height: 24px;
       border-radius: 7px;
-      border: 2px solid #34d399;
-      background: rgba(16, 185, 129, 0.16);
+      border: 2px solid #2dd4bf;
+      background: rgba(20, 184, 166, 0.16);
       cursor: pointer;
       flex-shrink: 0;
       transition: 0.14s ease;
     }
 
     .todo-check-label input[type="checkbox"]:checked {
-      background: #34d399;
-      border-color: #a7f3d0;
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+      background: #2dd4bf;
+      border-color: #99f6e4;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
     }
 
     .todo-check-label input[type="checkbox"]:checked::after {
@@ -654,7 +658,7 @@
       top: 3px;
       width: 6px;
       height: 12px;
-      border: solid #064e3b;
+      border: solid #042f2e;
       border-width: 0 2.8px 2.8px 0;
       transform: rotate(42deg);
     }
@@ -697,9 +701,9 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
-      color: #60a5fa;
+      color: #5eead4;
       direction: ltr;
-      background: #081020;
+      background: #050f17;
       padding: 6px 14px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
@@ -743,7 +747,7 @@
     }
 
     tr:hover {
-      background: rgba(59, 130, 246, 0.06);
+      background: rgba(20, 184, 166, 0.07);
     }
 
     .badge {
@@ -792,7 +796,7 @@
       font-family: var(--font-num);
       font-weight: 800;
       font-size: 14px;
-      color: #93c5fd;
+      color: #5eead4;
       min-width: 26px;
       text-align: center;
     }
@@ -803,16 +807,16 @@
       font-size: 14.5px;
       background: var(--mid-input-bg);
       color: #f1f5f9;
-      border: 1px solid rgba(148, 184, 232, 0.28);
+      border: 1px solid rgba(45, 212, 191, 0.25);
     }
 
     .slot-row input::placeholder {
-      color: #a9bdd8;
+      color: #9fb7c7;
     }
 
     .slot-row input:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
     }
 
     .gratitude-item {
@@ -822,7 +826,7 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.2);
+      box-shadow: 0 4px 14px rgba(2, 8, 14, 0.22);
     }
 
     .gratitude-meta {
@@ -832,7 +836,7 @@
       gap: 10px;
       margin-bottom: 8px;
       padding-bottom: 8px;
-      border-bottom: 1px solid rgba(148, 184, 232, 0.2);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.2);
       font-size: 13px;
       font-weight: 700;
       color: #cbd5e1;
@@ -987,33 +991,26 @@
 </head>
 <body>
 <div class="container">
-
   <div id="login-view" class="card" style="max-width: 440px; margin: 55px auto;">
     <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
       <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-login">🌐 English</button>
     </div>
-
     <div style="text-align:center; margin-bottom:22px;">
       <h2 id="login-title">ورود به دفترچه زمان</h2>
       <p class="subtitle" id="login-subtitle">نام کاربری و رمز عبور خود را وارد کنید</p>
     </div>
-
     <div style="margin-bottom:14px;">
       <label id="lbl-username">نام کاربری</label>
       <input type="text" id="username" dir="ltr" autocomplete="off" />
     </div>
-
     <div style="margin-bottom:20px;">
       <label id="lbl-password">رمز عبور</label>
       <input type="password" id="password" placeholder="••••••••" dir="ltr" autocomplete="new-password" onkeydown="if(event.key==='Enter') login()" />
     </div>
-
     <button type="button" id="login-btn" onclick="login()" style="width:100%;">ورود به صفحه اصلی</button>
     <div id="login-error" class="error"></div>
   </div>
-
   <div id="app-view" class="hidden">
-
     <header class="app-header">
       <div class="header-brand">
         <h1 class="header-title" id="app-title">دفترچه ثبت و تحلیل زمان</h1>
@@ -1022,7 +1019,6 @@
           <strong id="user-name-value"></strong>
         </span>
       </div>
-
       <div class="header-actions no-print">
         <button type="button" class="header-btn header-btn-ghost" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
         <button type="button" class="header-btn header-btn-excel" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 دانلود فایل اکسل</button>
@@ -1038,7 +1034,6 @@
         </button>
       </div>
     </header>
-
     <div class="nav-tabs no-print">
       <button type="button" class="nav-tab active" data-page="todo" onclick="switchPage('todo')" id="nav-todo">
         ✓ ۱. کارهای امروز
@@ -1053,7 +1048,6 @@
         📈 ۴. جداول و نمودارها
       </button>
     </div>
-
     <div class="date-strip no-print">
       <div class="date-controls">
         <div>
@@ -1075,12 +1069,10 @@
         <p class="subtitle" id="date-strip-sub">تاریخ را به صورت شمسی یا میلادی انتخاب کنید تا همه بخش‌ها بر اساس آن نمایش داده شوند</p>
       </div>
     </div>
-
     <div id="page-todo">
       <div class="card">
         <h3 id="todo-title">لیست کارهای امروز</h3>
         <p class="subtitle" id="todo-sub">کارهایی که باید انجام دهید را اضافه کنید و پس از انجام تیک بزنید</p>
-
         <div class="mid-note-box no-print" style="margin-top:14px;">
           <div class="todo-add-row" style="margin-top:0;">
             <input type="text" id="todo-input" onkeydown="if(event.key==='Enter') addTodoItem()" />
@@ -1088,11 +1080,9 @@
           </div>
         </div>
         <div id="todo-error" class="error"></div>
-
         <ul class="todo-list" id="todo-list"></ul>
       </div>
     </div>
-
     <div id="page-daily" class="hidden">
       <div class="card no-print" id="cat-builder-card">
         <div class="cat-builder-bar">
@@ -1107,7 +1097,6 @@
             />
             <div id="cat-dropdown-panel" class="dropdown-panel cat-dropdown-panel hidden"></div>
           </div>
-
           <div class="icon-color-pair">
             <div class="icon-picker-box" id="icon-dropdown-anchor">
               <label id="lbl-new-cat-icon">آیکون</label>
@@ -1125,13 +1114,11 @@
               </button>
               <div id="icon-dropdown-panel" class="dropdown-panel hidden" onclick="event.stopPropagation()"></div>
             </div>
-
             <div>
               <label id="lbl-new-cat-color">رنگ</label>
-              <input type="color" id="cat-input-color" class="compact-color" value="#3b82f6" />
+              <input type="color" id="cat-input-color" class="compact-color" value="#14b8a6" />
             </div>
           </div>
-
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="success" onclick="saveCategory()" id="btn-save-cat">+ افزودن حوزه</button>
             <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
@@ -1139,7 +1126,6 @@
         </div>
         <div id="cat-error" class="error"></div>
       </div>
-
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
@@ -1151,7 +1137,6 @@
             <button type="button" class="outline" onclick="quickFill(60)" id="btn-q60">۱ ساعت گذشته تا الان</button>
           </div>
         </div>
-
         <div class="helper-bar">
           <div>
             <strong style="font-size:15px;" id="timer-label">⏱️ زمان‌سنج ساده:</strong>
@@ -1162,7 +1147,6 @@
             <button type="button" id="timer-btn" class="success" onclick="toggleTimer()">شروع کار</button>
           </div>
         </div>
-
         <div class="grid-form">
           <div>
             <label id="lbl-start">ساعت شروع (۲۴ ساعته)</label>
@@ -1186,7 +1170,6 @@
         </div>
         <div id="form-error" class="error"></div>
       </div>
-
       <div class="card" style="overflow-x:auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
           <div>
@@ -1219,7 +1202,6 @@
         </table>
       </div>
     </div>
-
     <div id="page-gratitude" class="hidden">
       <div class="card no-print">
         <h3 id="grat-title">دفترچه شکرگزاری (۱۰ مورد)</h3>
@@ -1232,7 +1214,6 @@
         <div id="grat-error" class="error"></div>
         <div id="grat-notice" class="notice"></div>
       </div>
-
       <div class="card no-print">
         <h3 id="wins-title">دفترچه افتخارات (۵ مورد)</h3>
         <p class="subtitle" id="wins-sub">تا ۵ دستاورد و افتخار خود را به ترتیب ۱ تا ۵ برای تاریخ انتخابی بنویسید</p>
@@ -1244,7 +1225,6 @@
         <div id="wins-error" class="error"></div>
         <div id="wins-notice" class="notice"></div>
       </div>
-
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
@@ -1260,7 +1240,6 @@
         </div>
         <div id="gratitude-list"></div>
       </div>
-
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
@@ -1277,7 +1256,6 @@
         <div id="wins-list"></div>
       </div>
     </div>
-
     <div id="page-analytics" class="hidden">
       <div class="card" style="overflow-x:auto;">
         <h3 id="summary-title">جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)</h3>
@@ -1297,7 +1275,6 @@
           <tbody id="summary-body"></tbody>
         </table>
       </div>
-
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:18px;">
           <div>
@@ -1316,7 +1293,6 @@
             </div>
           </div>
         </div>
-
         <div class="grid-2">
           <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
             <h4 style="text-align:center;" id="pie-title">نمودار دایره‌ای</h4>
@@ -1324,7 +1300,6 @@
               <canvas id="pieChart"></canvas>
             </div>
           </div>
-
           <div style="background:var(--soft-box); padding:16px; border-radius:16px; border:1px solid var(--border);">
             <h4 style="text-align:center;" id="bar-title">نمودار ستونی</h4>
             <div class="chart-box">
@@ -1334,16 +1309,13 @@
         </div>
       </div>
     </div>
-
   </div>
 </div>
-
 <script>
   const SUPABASE_URL = "https://uweqwfrvbwwqbjzbdwds.supabase.co";
   const SUPABASE_KEY = "sb_publishable_iIZDBtUg3YLVX8Cu-vNyMA_boO794or";
   const INTERNAL_DOMAIN = "timesheet.local";
   const MAX_DAY_MINUTES = 24 * 60;
-
   let sb = null;
   try {
     if (window.supabase && typeof window.supabase.createClient === "function") {
@@ -1357,7 +1329,6 @@
   } catch (err) {
     console.error("Supabase init error:", err);
   }
-
   const ICON_PRESETS = [
     "💼", "🌱", "🎯", "👨‍👩‍👧‍👦", "🧘", "🎮", "😴", "🍳",
     "🚗", "🏠", "⏳", "📚", "💪", "💡", "🎨", "❤️",
@@ -1372,17 +1343,14 @@
     "📮", "🔑", "🛡️", "🩺", "💧", "🍵", "🥐", "🍣",
     "🥑", "🍇", "🌺", "🍁", "❄️", "🌍", "🧭", "🛸"
   ];
-
   const JALALI_MONTHS_FA = [
     "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
     "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
   ];
-
   const JALALI_MONTHS_EN = [
     "Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar",
     "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"
   ];
-
   function isLeapJalali(jy) {
     const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
     let jp = breaks[0];
@@ -1399,13 +1367,11 @@
     if (leap === -1) leap = 4;
     return leap === 0;
   }
-
   function getJalaliMonthDays(jy, jm) {
     if (jm <= 6) return 31;
     if (jm <= 11) return 30;
     return isLeapJalali(jy) ? 30 : 29;
   }
-
   function jalCal(jy, withoutLeap) {
     const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
     const bl = breaks.length;
@@ -1413,11 +1379,9 @@
     let leapJ = -14;
     let jp = breaks[0];
     let jm, jump, n, i;
-
     if (jy < jp || jy >= breaks[bl - 1]) {
       throw new Error("Invalid Jalali year");
     }
-
     for (i = 1; i < bl; i += 1) {
       jm = breaks[i];
       jump = jm - jp;
@@ -1428,24 +1392,18 @@
     n = jy - jp;
     leapJ = leapJ + Math.floor(n / 33) * 8 + Math.floor(((n % 33) + 3) / 4);
     if (jump % 33 === 4 && jump - n === 4) leapJ += 1;
-
     const leapG = Math.floor(gy / 4) - Math.floor((Math.floor(gy / 100) + 1) * 3 / 4) - 150;
     const march = 20 + leapJ - leapG;
-
     if (withoutLeap) return { gy, march };
-
     if (jump - n < 6) n = n - jump + Math.floor((jump + 4) / 33) * 33;
     let leap = (((n + 1) % 33) - 1) % 4;
     if (leap === -1) leap = 4;
-
     return { leap, gy, march };
   }
-
   function j2d(jy, jm, jd) {
     const r = jalCal(jy, true);
     return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - Math.floor(jm / 7) * (jm - 7) + jd - 1;
   }
-
   function d2j(jdn) {
     const gy = d2g(jdn).gy;
     let jy = gy - 621;
@@ -1453,7 +1411,6 @@
     const jdn1F = g2d(gy, 3, r.march);
     let k = jdn - jdn1F;
     let jm, jd;
-
     if (k >= 0) {
       if (k <= 185) {
         jm = 1 + Math.floor(k / 31);
@@ -1466,12 +1423,10 @@
       k += 179;
       if (r.leap === 1) k += 1;
     }
-
     jm = 7 + Math.floor(k / 30);
     jd = (k % 30) + 1;
     return { jy, jm, jd };
   }
-
   function g2d(gy, gm, gd) {
     let d = Math.floor((gy + Math.floor((gm - 8) / 6) + 100100) * 1461 / 4)
       + Math.floor((153 * ((gm + 9) % 12) + 2) / 5)
@@ -1479,7 +1434,6 @@
     d = d - Math.floor(Math.floor((gy + 100100 + Math.floor((gm - 8) / 6)) / 100) * 3 / 4) + 752;
     return d;
   }
-
   function d2g(jdn) {
     let j = 4 * jdn + 139361631;
     j = j + Math.floor(Math.floor(Math.floor(4 * jdn + 183184209) / 146097) * 3 / 4) * 4 - 3908;
@@ -1489,28 +1443,24 @@
     const gy = Math.floor(j / 1461) - 100100 + Math.floor((8 - gm) / 6);
     return { gy, gm, gd };
   }
-
   function gregorianToJalali(dateStr) {
     if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
     const [gy, gm, gd] = dateStr.split("-").map(Number);
     return d2j(g2d(gy, gm, gd));
   }
-
   function jalaliToGregorian(jy, jm, jd) {
     const maxD = getJalaliMonthDays(jy, jm);
     const safeD = Math.min(Math.max(1, jd), maxD);
     const { gy, gm, gd } = d2g(j2d(jy, jm, safeD));
     return `${String(gy).padStart(4, "0")}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
   }
-
   function formatJalaliShort(dateStr) {
     const j = gregorianToJalali(dateStr);
     if (!j) return "";
     return `${j.jy}/${String(j.jm).padStart(2, "0")}/${String(j.jd).padStart(2, "0")}`;
   }
-
   const DEFAULT_CATEGORIES = [
-    { name: "کار", fa: "کار", en: "Work", icon: "💼", color: "#3b82f6" },
+    { name: "کار", fa: "کار", en: "Work", icon: "💼", color: "#14b8a6" },
     { name: "بهبودی", fa: "بهبودی", en: "Recovery", icon: "🌱", color: "#10b981" },
     { name: "چشم انداز", fa: "چشم انداز", en: "Vision", icon: "🎯", color: "#a855f7" },
     { name: "خانواده", fa: "خانواده", en: "Family", icon: "👨‍👩‍👧‍👦", color: "#ec4899" },
@@ -1522,14 +1472,12 @@
     { name: "امور خانه و روزمره", fa: "امور خانه و روزمره", en: "Household & Daily", icon: "🏠", color: "#94a3b8" },
     { name: "از دست دادن زمان", fa: "از دست دادن زمان", en: "Wasted Time", icon: "⏳", color: "#ef4444" }
   ];
-
   const DEFAULT_CATEGORY_TRANSLATIONS = DEFAULT_CATEGORIES.reduce((acc, item) => {
     acc[item.name] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
     acc[item.fa] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
     acc[item.en] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
     return acc;
   }, {});
-
   const I18N = {
     fa: {
       langBtn: "🌐 English",
@@ -1782,7 +1730,6 @@
       noExportData: "No data available to export."
     }
   };
-
   let currentLang = localStorage.getItem("ts_lang") || "fa";
   let calendarSystem = localStorage.getItem("ts_cal_sys") || "gregorian";
   let currentUserKey = "guest";
@@ -1799,11 +1746,9 @@
   let barChartInstance = null;
   let timerInterval = null;
   let timerStartDate = null;
-
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
   }
-
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -1811,14 +1756,12 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
-
   function refreshBuilderCardLayer() {
     const card = document.getElementById("cat-builder-card");
     const catOpen = !document.getElementById("cat-dropdown-panel")?.classList.contains("hidden");
     const iconOpen = !document.getElementById("icon-dropdown-panel")?.classList.contains("hidden");
     card?.classList.toggle("dropdown-active", Boolean(catOpen || iconOpen));
   }
-
   function buildIconDropdownContent() {
     const panel = document.getElementById("icon-dropdown-panel");
     if (!panel) return;
@@ -1829,7 +1772,6 @@
       `).join("")
     }</div>`;
   }
-
   function toggleIconDropdown(e) {
     if (e) e.stopPropagation();
     const panel = document.getElementById("icon-dropdown-panel");
@@ -1845,7 +1787,6 @@
     }
     refreshBuilderCardLayer();
   }
-
   function selectIconFromDropdown(ic) {
     const inp = document.getElementById("cat-input-icon");
     if (inp) inp.value = ic;
@@ -1853,26 +1794,22 @@
     document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
     refreshBuilderCardLayer();
   }
-
   function syncIconGridSelection() {
     const activeIcon = (document.getElementById("cat-input-icon")?.value || "").trim();
     document.querySelectorAll("#icon-dropdown-panel .icon-grid-btn").forEach(btn => {
       btn.classList.toggle("selected", btn.textContent.trim() === activeIcon);
     });
   }
-
   function openCategoryDropdown() {
     document.getElementById("icon-dropdown-panel")?.classList.add("hidden");
     renderCategoryDropdown();
     document.getElementById("cat-dropdown-panel")?.classList.remove("hidden");
     refreshBuilderCardLayer();
   }
-
   function renderCategoryDropdown() {
     const panel = document.getElementById("cat-dropdown-panel");
     if (!panel) return;
     const query = (document.getElementById("cat-input-name")?.value || "").trim().toLowerCase();
-
     const matches = userCategories
       .map((cat, idx) => ({ cat, idx, label: getCategoryLabel(cat.name) }))
       .filter(({ label, cat }) =>
@@ -1880,14 +1817,12 @@
         label.toLowerCase().includes(query) ||
         String(cat.name || "").toLowerCase().includes(query)
       );
-
     if (!matches.length) {
       panel.innerHTML = `<div class="subtitle" style="padding:6px 8px;">${
         currentLang === "en" ? "No matching category — press Enter or Add to create new." : "حوزه مشابهی نیست — با افزودن یا Enter بسازید."
       }</div>`;
       return;
     }
-
     panel.innerHTML = matches.map(({ cat, idx, label }) => `
       <div class="existing-cat-row" onclick="selectCategoryFromDropdown(${idx})">
         <div class="existing-cat-main">
@@ -1902,13 +1837,11 @@
       </div>
     `).join("");
   }
-
   function selectCategoryFromDropdown(idx) {
     startEditCategory(idx);
     document.getElementById("cat-dropdown-panel")?.classList.add("hidden");
     refreshBuilderCardLayer();
   }
-
   document.addEventListener("click", e => {
     const iconAnchor = document.getElementById("icon-dropdown-anchor");
     if (iconAnchor && !iconAnchor.contains(e.target)) {
@@ -1920,25 +1853,20 @@
     }
     refreshBuilderCardLayer();
   });
-
   function populateJalaliPickerOptions(selectedJ) {
     const ySel = document.getElementById("j-year");
     const mSel = document.getElementById("j-month");
     const dSel = document.getElementById("j-day");
     if (!ySel || !mSel || !dSel) return;
-
     const currentJ = selectedJ || gregorianToJalali(document.getElementById("main-date")?.value || getTodayStr()) || { jy: 1405, jm: 9, jd: 20 };
-
     const years = [];
     for (let y = currentJ.jy - 10; y <= currentJ.jy + 10; y++) years.push(y);
     ySel.innerHTML = years.map(y => `<option value="${y}" ${y === currentJ.jy ? "selected" : ""}>${y}</option>`).join("");
-
     const monthNames = currentLang === "en" ? JALALI_MONTHS_EN : JALALI_MONTHS_FA;
     mSel.innerHTML = monthNames.map((name, idx) => {
       const mNum = idx + 1;
       return `<option value="${mNum}" ${mNum === currentJ.jm ? "selected" : ""}>${mNum} - ${name}</option>`;
     }).join("");
-
     const maxDays = getJalaliMonthDays(currentJ.jy, currentJ.jm);
     const safeDay = Math.min(currentJ.jd, maxDays);
     dSel.innerHTML = Array.from({ length: maxDays }, (_, idx) => {
@@ -1946,13 +1874,11 @@
       return `<option value="${dayNum}" ${dayNum === safeDay ? "selected" : ""}>${dayNum}</option>`;
     }).join("");
   }
-
   function syncCalendarUI(dateStr) {
     const cleanDate = dateStr || getTodayStr();
     const gregWrap = document.getElementById("greg-date-wrap");
     const jalaliWrap = document.getElementById("jalali-date-wrap");
     const calBtn = document.getElementById("btn-cal-system");
-
     if (calendarSystem === "jalali") {
       gregWrap?.classList.add("hidden");
       jalaliWrap?.classList.remove("hidden");
@@ -1964,45 +1890,38 @@
       if (calBtn) calBtn.textContent = t("calToJalali");
     }
   }
-
   function toggleCalendarSystem() {
     calendarSystem = calendarSystem === "jalali" ? "gregorian" : "jalali";
     localStorage.setItem("ts_cal_sys", calendarSystem);
     const currentDate = document.getElementById("main-date")?.value || getTodayStr();
     syncCalendarUI(currentDate);
   }
-
   function onJalaliPickerChange() {
     const ySel = document.getElementById("j-year");
     const mSel = document.getElementById("j-month");
     const dSel = document.getElementById("j-day");
     if (!ySel || !mSel || !dSel) return;
-
     const jy = Number(ySel.value);
     const jm = Number(mSel.value);
     const prevDay = Number(dSel.value);
     const maxDays = getJalaliMonthDays(jy, jm);
     const safeDay = Math.min(Math.max(1, prevDay), maxDays);
-
     dSel.innerHTML = Array.from({ length: maxDays }, (_, idx) => {
       const dayNum = idx + 1;
       return `<option value="${dayNum}" ${dayNum === safeDay ? "selected" : ""}>${dayNum}</option>`;
     }).join("");
-
     const gregStr = jalaliToGregorian(jy, jm, safeDay);
     document.getElementById("main-date").value = gregStr;
     document.getElementById("ref-date").value = gregStr;
     syncCalendarUI(gregStr);
     applyDateChangeSideEffects();
   }
-
   function onGregDateChange() {
     const gregStr = document.getElementById("main-date").value || getTodayStr();
     document.getElementById("ref-date").value = gregStr;
     syncCalendarUI(gregStr);
     applyDateChangeSideEffects();
   }
-
   function normalizeCategory(cat) {
     const baseName = cat.name || cat.fa || cat.en || "";
     const matchedDef = DEFAULT_CATEGORY_TRANSLATIONS[baseName];
@@ -2011,28 +1930,24 @@
       fa: matchedDef?.fa || cat.fa || baseName,
       en: matchedDef?.en || cat.en || baseName,
       icon: (cat.icon || matchedDef?.icon || "✨").trim(),
-      color: cat.color || matchedDef?.color || "#3b82f6"
+      color: cat.color || matchedDef?.color || "#14b8a6"
     };
   }
-
   function findCategoryObj(categoryName) {
     return userCategories.find(
       c => c.name === categoryName || c.fa === categoryName || c.en === categoryName
     ) || DEFAULT_CATEGORY_TRANSLATIONS[categoryName] || null;
   }
-
   function getCategoryLabel(categoryName) {
     const found = findCategoryObj(categoryName);
     if (!found) return categoryName;
     if (currentLang === "en") return found.en || found.name;
     return found.fa || found.name;
   }
-
   function getCategoryIcon(categoryName) {
     const found = findCategoryObj(categoryName);
     return (found && found.icon) ? found.icon : "✨";
   }
-
   function buildNumberedSlots(containerId, count, placeholderKey) {
     const container = document.getElementById(containerId);
     if (!container) return;
@@ -2048,12 +1963,10 @@
       `;
     }).join("");
   }
-
   function applyLanguage() {
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
     document.title = t("pageTitle");
-
     const setText = (id, k) => {
       const el = document.getElementById(id);
       if (el) el.textContent = t(k);
@@ -2062,7 +1975,6 @@
       const el = document.getElementById(id);
       if (el) el.placeholder = t(k);
     };
-
     setText("lang-btn-login", "langBtn");
     setText("lang-btn-app", "langBtn");
     setText("login-title", "loginTitle");
@@ -2122,7 +2034,6 @@
     setText("lbl-new-cat-color", "lblCatColor");
     setText("btn-save-cat", editingCatIndex !== null ? "btnUpdateCat" : "btnAddCat");
     setText("btn-cancel-cat", "btnCancel");
-
     setText("grat-title", "gratTitle");
     setText("grat-sub", "gratSub");
     setText("btn-save-grat", "btnSaveGrat");
@@ -2131,7 +2042,6 @@
     setText("grat-list-sub", "gratListSub");
     setText("opt-g-day", "gDay");
     setText("opt-g-all", "gAll");
-
     setText("wins-title", "winsTitle");
     setText("wins-sub", "winsSub");
     setText("btn-save-wins", "btnSaveWins");
@@ -2140,7 +2050,6 @@
     setText("wins-list-sub", "winsListSub");
     setText("opt-w-day", "gDay");
     setText("opt-w-all", "gAll");
-
     setText("summary-title", "summaryTitle");
     setText("summary-sub", "summarySub");
     setText("th-sum-cat", "thSumCat");
@@ -2158,12 +2067,10 @@
     setText("tab-p-year", "pYear");
     setText("pie-title", "pieTitle");
     setText("bar-title", "barTitle");
-
     buildNumberedSlots("grat-slots", 10, "phGratSlot");
     buildNumberedSlots("wins-slots", 5, "phWinSlot");
     const activeDate = document.getElementById("main-date")?.value || getTodayStr();
     syncCalendarUI(activeDate);
-
     if (!document.getElementById("app-view").classList.contains("hidden")) {
       const userValEl = document.getElementById("user-name-value");
       if (userValEl) userValEl.textContent = currentUserKey;
@@ -2177,13 +2084,11 @@
       renderSummaryAndCharts();
     }
   }
-
   function toggleLanguage() {
     currentLang = currentLang === "fa" ? "en" : "fa";
     localStorage.setItem("ts_lang", currentLang);
     applyLanguage();
   }
-
   function getTodayStr() {
     const now = new Date();
     const y = now.getFullYear();
@@ -2191,37 +2096,30 @@
     const d = String(now.getDate()).padStart(2, "0");
     return `${y}-${m}-${d}`;
   }
-
   function getNowTimeStr() {
     const now = new Date();
     return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
   }
-
   function formatEmailFromUsername(u) {
     const clean = u.trim().toLowerCase();
     return clean.includes("@") ? clean : `${clean}@${INTERNAL_DOMAIN}`;
   }
-
   async function login() {
     const rawUser = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
     const errEl = document.getElementById("login-error");
     const btn = document.getElementById("login-btn");
     errEl.textContent = "";
-
     if (!rawUser || !password) {
       errEl.textContent = t("errEmptyCreds");
       return;
     }
-
     if (!sb) {
       errEl.textContent = "خطا در اتصال به سرویس احراز هویت (Supabase بارگذاری نشد).";
       return;
     }
-
     btn.disabled = true;
     btn.textContent = t("loggingIn");
-
     try {
       const email = formatEmailFromUsername(rawUser);
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
@@ -2237,7 +2135,6 @@
       btn.textContent = t("loginBtn");
     }
   }
-
   async function logout() {
     if (sb) {
       await sb.auth.signOut();
@@ -2252,7 +2149,6 @@
     document.getElementById("login-view").classList.remove("hidden");
     document.getElementById("password").value = "";
   }
-
   async function showApp(user) {
     currentUserId = user.id;
     currentUserKey = (user.email || "").replace(`@${INTERNAL_DOMAIN}`, "") || user.id;
@@ -2260,7 +2156,6 @@
     document.getElementById("app-view").classList.remove("hidden");
     const userValEl = document.getElementById("user-name-value");
     if (userValEl) userValEl.textContent = currentUserKey;
-
     const today = getTodayStr();
     if (!document.getElementById("main-date").value) {
       document.getElementById("main-date").value = today;
@@ -2271,17 +2166,14 @@
     if (!document.getElementById("start-time").value) {
       document.getElementById("start-time").value = getNowTimeStr();
     }
-
     loadLocalPreferences();
     await Promise.all([loadLogsFromDB(), loadCloudNotesAndTodos()]);
     applyLanguage();
     switchPage(currentPage);
   }
-
   function storageKey(prefix) {
     return `${prefix}_${currentUserKey}`;
   }
-
   function normalizeNumberedEntries(rawList, maxCount) {
     if (!Array.isArray(rawList)) return [];
     const grouped = {};
@@ -2303,7 +2195,6 @@
       .map(([date, items]) => ({ id: date, date, items }))
       .sort((a, b) => b.date.localeCompare(a.date));
   }
-
   function loadLocalPreferences() {
     try {
       const savedCats = JSON.parse(localStorage.getItem(storageKey("ts_cats")) || "null");
@@ -2316,21 +2207,18 @@
     } catch (_) {
       userCategories = DEFAULT_CATEGORIES.map(normalizeCategory);
     }
-
     try {
       const savedGrat = JSON.parse(localStorage.getItem(storageKey("ts_grat_v2")) || localStorage.getItem(storageKey("ts_grat")) || "[]");
       gratitudeEntries = normalizeNumberedEntries(savedGrat, 10);
     } catch (_) {
       gratitudeEntries = [];
     }
-
     try {
       const savedWins = JSON.parse(localStorage.getItem(storageKey("ts_wins_v1")) || "[]");
       winsEntries = normalizeNumberedEntries(savedWins, 5);
     } catch (_) {
       winsEntries = [];
     }
-
     try {
       const savedTodos = JSON.parse(localStorage.getItem(storageKey("ts_todos_v1")) || "[]");
       todoItems = Array.isArray(savedTodos) ? savedTodos : [];
@@ -2338,23 +2226,18 @@
       todoItems = [];
     }
   }
-
   function saveCategoriesLocal() {
     localStorage.setItem(storageKey("ts_cats"), JSON.stringify(userCategories));
   }
-
   function saveGratitudeLocal() {
     localStorage.setItem(storageKey("ts_grat_v2"), JSON.stringify(gratitudeEntries));
   }
-
   function saveWinsLocal() {
     localStorage.setItem(storageKey("ts_wins_v1"), JSON.stringify(winsEntries));
   }
-
   function saveTodosLocal() {
     localStorage.setItem(storageKey("ts_todos_v1"), JSON.stringify(todoItems));
   }
-
   async function loadCloudNotesAndTodos() {
     if (!currentUserId || !sb) return;
     try {
@@ -2362,7 +2245,6 @@
         .from("daily_notes")
         .select("*")
         .order("note_date", { ascending: false });
-
       if (!notesErr && Array.isArray(notesData)) {
         const gratRaw = notesData
           .filter(r => r.note_type === "gratitude")
@@ -2370,7 +2252,6 @@
         const winsRaw = notesData
           .filter(r => r.note_type === "wins")
           .map(r => ({ date: r.note_date, items: Array.isArray(r.items) ? r.items : [] }));
-
         if (gratRaw.length) {
           gratitudeEntries = normalizeNumberedEntries(gratRaw, 10);
           saveGratitudeLocal();
@@ -2381,13 +2262,11 @@
         }
       }
     } catch (_) {}
-
     try {
       const { data: todoData, error: todoErr } = await sb
         .from("todo_items")
         .select("*")
         .order("created_at", { ascending: true });
-
       if (!todoErr && Array.isArray(todoData)) {
         todoItems = todoData.map(r => ({
           id: r.id,
@@ -2399,7 +2278,6 @@
       }
     } catch (_) {}
   }
-
   async function syncNoteTypeToCloud(noteType, dateStr, items) {
     saveGratitudeLocal();
     saveWinsLocal();
@@ -2417,7 +2295,6 @@
       );
     } catch (_) {}
   }
-
   async function deleteNoteTypeFromCloud(noteType, dateStr) {
     if (!currentUserId || !sb) return;
     try {
@@ -2429,18 +2306,15 @@
         .eq("note_type", noteType);
     } catch (_) {}
   }
-
   async function addTodoItem() {
     const input = document.getElementById("todo-input");
     const errEl = document.getElementById("todo-error");
     errEl.textContent = "";
-
     const title = (input?.value || "").trim();
     if (!title) {
       errEl.textContent = t("errEmptyTodo");
       return;
     }
-
     const todoDate = document.getElementById("main-date")?.value || getTodayStr();
     const tempId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const newItem = { id: tempId, date: todoDate, title, done: false };
@@ -2448,7 +2322,6 @@
     saveTodosLocal();
     input.value = "";
     renderTodoList();
-
     if (currentUserId && sb) {
       try {
         const { data } = await sb
@@ -2469,14 +2342,12 @@
       } catch (_) {}
     }
   }
-
   async function toggleTodoItem(id) {
     const item = todoItems.find(x => String(x.id) === String(id));
     if (!item) return;
     item.done = !item.done;
     saveTodosLocal();
     renderTodoList();
-
     if (currentUserId && sb) {
       try {
         await sb
@@ -2487,12 +2358,10 @@
       } catch (_) {}
     }
   }
-
   async function deleteTodoItem(id) {
     todoItems = todoItems.filter(x => String(x.id) !== String(id));
     saveTodosLocal();
     renderTodoList();
-
     if (currentUserId && sb) {
       try {
         await sb
@@ -2503,18 +2372,15 @@
       } catch (_) {}
     }
   }
-
   function renderTodoList() {
     const refDate = document.getElementById("main-date")?.value || getTodayStr();
     const listEl = document.getElementById("todo-list");
     if (!listEl) return;
-
     const items = todoItems.filter(x => x.date === refDate);
     if (!items.length) {
       listEl.innerHTML = `<li class="subtitle" style="padding:10px 0;">${t("noTodo")}</li>`;
       return;
     }
-
     listEl.innerHTML = items.map(item => `
       <li class="todo-item">
         <label class="todo-check-label">
@@ -2525,7 +2391,6 @@
       </li>
     `).join("");
   }
-
   function syncSlotsWithSelectedDate() {
     const dateStr = document.getElementById("main-date")?.value || getTodayStr();
     const gEntry = gratitudeEntries.find(g => g.date === dateStr);
@@ -2533,14 +2398,12 @@
       const inp = document.getElementById(`grat-slots-input-${i}`);
       if (inp) inp.value = (gEntry?.items?.[i - 1] || "");
     }
-
     const wEntry = winsEntries.find(w => w.date === dateStr);
     for (let i = 1; i <= 5; i++) {
       const inp = document.getElementById(`wins-slots-input-${i}`);
       if (inp) inp.value = (wEntry?.items?.[i - 1] || "");
     }
   }
-
   function switchPage(page) {
     currentPage = page;
     ["todo", "daily", "gratitude", "analytics"].forEach(p => {
@@ -2559,7 +2422,6 @@
       renderLogsTable();
     }
   }
-
   function applyDateChangeSideEffects() {
     syncSlotsWithSelectedDate();
     renderTodoList();
@@ -2568,7 +2430,6 @@
     renderWinsList();
     renderSummaryAndCharts();
   }
-
   function setTodayDate() {
     const today = getTodayStr();
     document.getElementById("main-date").value = today;
@@ -2576,11 +2437,9 @@
     syncCalendarUI(today);
     applyDateChangeSideEffects();
   }
-
   function onChartDateChange() {
     renderSummaryAndCharts();
   }
-
   function setChartPeriod(period) {
     currentChartPeriod = period;
     document.querySelectorAll("#period-tabs button").forEach(btn => {
@@ -2588,12 +2447,10 @@
     });
     renderSummaryAndCharts();
   }
-
   function getCategoryColor(name) {
     const found = findCategoryObj(name);
     return found ? found.color : "#64748b";
   }
-
   function renderCategorySelect() {
     const sel = document.getElementById("category");
     const prev = sel.value;
@@ -2604,23 +2461,19 @@
       sel.value = prev;
     }
   }
-
   function saveCategory() {
     const nameInput = document.getElementById("cat-input-name");
     const iconInput = document.getElementById("cat-input-icon");
     const colorInput = document.getElementById("cat-input-color");
     const errEl = document.getElementById("cat-error");
     errEl.textContent = "";
-
     const name = nameInput.value.trim();
     const icon = (iconInput?.value || "").trim() || "✨";
-    const color = colorInput.value || "#3b82f6";
-
+    const color = colorInput.value || "#14b8a6";
     if (!name) {
       errEl.textContent = t("errCatName");
       return;
     }
-
     const dup = userCategories.some(
       (c, i) => (c.name === name || c.fa === name || c.en === name) && i !== editingCatIndex
     );
@@ -2628,7 +2481,6 @@
       errEl.textContent = t("errCatDup");
       return;
     }
-
     if (editingCatIndex !== null) {
       const existing = userCategories[editingCatIndex];
       userCategories[editingCatIndex] = {
@@ -2642,7 +2494,6 @@
     } else {
       userCategories.push({ name, fa: name, en: name, icon, color });
     }
-
     saveCategoriesLocal();
     cancelCategoryEdit();
     renderCategorySelect();
@@ -2650,7 +2501,6 @@
     renderLogsTable();
     renderSummaryAndCharts();
   }
-
   function startEditCategory(idx) {
     editingCatIndex = idx;
     const cat = userCategories[idx];
@@ -2661,18 +2511,16 @@
     document.getElementById("btn-cancel-cat").classList.remove("hidden");
     syncIconGridSelection();
   }
-
   function cancelCategoryEdit() {
     editingCatIndex = null;
     document.getElementById("cat-input-name").value = "";
     document.getElementById("cat-input-icon").value = "✨";
-    document.getElementById("cat-input-color").value = "#3b82f6";
+    document.getElementById("cat-input-color").value = "#14b8a6";
     document.getElementById("btn-save-cat").textContent = t("btnAddCat");
     document.getElementById("btn-cancel-cat").classList.add("hidden");
     document.getElementById("cat-error").textContent = "";
     syncIconGridSelection();
   }
-
   function deleteCategory(idx) {
     if (!confirm(t("confirmDelCat"))) return;
     userCategories.splice(idx, 1);
@@ -2682,7 +2530,6 @@
     renderCategoryDropdown();
     renderSummaryAndCharts();
   }
-
   function quickFill(minsBack) {
     const now = new Date();
     const past = new Date(now.getTime() - minsBack * 60000);
@@ -2690,7 +2537,6 @@
     document.getElementById("start-time").value = fmt(past);
     document.getElementById("end-time").value = fmt(now);
   }
-
   function toggleTimer() {
     const btn = document.getElementById("timer-btn");
     const disp = document.getElementById("timer-display");
@@ -2718,7 +2564,6 @@
       btn.className = "success";
     }
   }
-
   function parseMinutes(timeStr) {
     const parts = (timeStr || "").split(":");
     if (parts.length < 2) return NaN;
@@ -2727,7 +2572,6 @@
     if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return NaN;
     return h * 60 + m;
   }
-
   async function loadLogsFromDB() {
     if (!sb) return;
     const { data, error } = await sb
@@ -2735,50 +2579,41 @@
       .select("*")
       .order("log_date", { ascending: false })
       .order("start_time", { ascending: false });
-
     if (!error && Array.isArray(data)) {
       allLogs = data;
     }
   }
-
   async function addLog() {
     const errEl = document.getElementById("form-error");
     errEl.textContent = "";
-
     const logDate = document.getElementById("main-date").value || getTodayStr();
     const startStr = document.getElementById("start-time").value;
     const endStr = document.getElementById("end-time").value;
     const category = document.getElementById("category").value;
     const activity = document.getElementById("activity").value.trim();
-
     if (!startStr || !endStr) {
       errEl.textContent = t("errNeedTimes");
       return;
     }
-
     const sMin = parseMinutes(startStr);
     const eMin = parseMinutes(endStr);
     if (Number.isNaN(sMin) || Number.isNaN(eMin)) {
       errEl.textContent = t("errBadTime");
       return;
     }
-
     const duration = eMin - sMin;
     if (duration <= 0) {
       errEl.textContent = t("errEndBeforeStart");
       return;
     }
-
     const existingDayMinutes = allLogs
       .filter(l => l.log_date === logDate)
       .reduce((acc, l) => acc + Number(l.duration_minutes || 0), 0);
-
     if (existingDayMinutes + duration > MAX_DAY_MINUTES) {
       const remaining = Math.max(0, MAX_DAY_MINUTES - existingDayMinutes);
       errEl.textContent = t("errExceed24h").replace("{rem}", String(remaining));
       return;
     }
-
     const { data: userRes } = sb ? await sb.auth.getUser() : { data: null };
     const payload = {
       user_id: userRes?.user?.id || currentUserId,
@@ -2789,25 +2624,21 @@
       category,
       activity
     };
-
     if (!sb) {
       errEl.textContent = t("errSaveLog") + "Supabase unavailable";
       return;
     }
-
     const { error } = await sb.from("time_logs").insert(payload);
     if (error) {
       errEl.textContent = t("errSaveLog") + error.message;
       return;
     }
-
     document.getElementById("activity").value = "";
     document.getElementById("start-time").value = endStr.slice(0, 5);
     await loadLogsFromDB();
     renderLogsTable();
     renderSummaryAndCharts();
   }
-
   async function deleteLog(id) {
     if (!confirm(t("confirmDelLog"))) return;
     if (sb) {
@@ -2817,7 +2648,6 @@
     renderLogsTable();
     renderSummaryAndCharts();
   }
-
   function isInPeriod(dateStr, refDateStr, period) {
     if (period === "all") return true;
     if (!dateStr || !refDateStr) return false;
@@ -2836,24 +2666,20 @@
     }
     return true;
   }
-
   function formatDuration(mins) {
     const m = Number(mins || 0);
     const hrs = (m / 60).toFixed(2);
     return `${m} ${t("minUnit")} (${hrs} ${t("hrUnit")})`;
   }
-
   function renderLogsTable() {
     const mode = document.getElementById("log-filter-mode")?.value || "day";
     const refDate = document.getElementById("main-date")?.value || getTodayStr();
     const tbody = document.getElementById("logs-body");
     const filtered = allLogs.filter(l => isInPeriod(l.log_date, refDate, mode));
-
     if (!filtered.length) {
       tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted); padding:20px;">${t("noLogs")}</td></tr>`;
       return;
     }
-
     tbody.innerHTML = filtered.map(l => {
       const color = getCategoryColor(l.category);
       const icon = getCategoryIcon(l.category);
@@ -2861,7 +2687,7 @@
       const jShort = formatJalaliShort(l.log_date);
       return `
         <tr>
-          <td class="num-mono">${escapeHtml(l.log_date)}<br><span style="color:#6ee7b7; font-size:12.5px;">${escapeHtml(jShort)}</span></td>
+          <td class="num-mono">${escapeHtml(l.log_date)}<br><span style="color:#5eead4; font-size:12.5px;">${escapeHtml(jShort)}</span></td>
           <td class="num-mono">${escapeHtml((l.start_time || "").slice(0, 5))}</td>
           <td class="num-mono">${escapeHtml((l.end_time || "").slice(0, 5))}</td>
           <td>${formatDuration(l.duration_minutes)}</td>
@@ -2872,26 +2698,22 @@
       `;
     }).join("");
   }
-
   function readNumberedSlotValues(prefix, count) {
     return Array.from({ length: count }, (_, idx) => {
       const el = document.getElementById(`${prefix}-input-${idx + 1}`);
       return (el ? el.value : "").trim();
     });
   }
-
   async function saveGratitude() {
     const errEl = document.getElementById("grat-error");
     const noticeEl = document.getElementById("grat-notice");
     errEl.textContent = "";
     noticeEl.textContent = "";
-
     const items = readNumberedSlotValues("grat-slots", 10);
     if (!items.some(Boolean)) {
       errEl.textContent = t("errEmptyGrat");
       return;
     }
-
     const dateStr = document.getElementById("main-date").value || getTodayStr();
     const existingIdx = gratitudeEntries.findIndex(g => g.date === dateStr);
     if (existingIdx >= 0) {
@@ -2900,12 +2722,10 @@
       gratitudeEntries.unshift({ id: dateStr, date: dateStr, items });
       gratitudeEntries.sort((a, b) => b.date.localeCompare(a.date));
     }
-
     await syncNoteTypeToCloud("gratitude", dateStr, items);
     noticeEl.textContent = t("noticeSavedGrat");
     renderGratitudeList();
   }
-
   function clearGratitudeSlots() {
     for (let i = 1; i <= 10; i++) {
       const el = document.getElementById(`grat-slots-input-${i}`);
@@ -2914,7 +2734,6 @@
     document.getElementById("grat-error").textContent = "";
     document.getElementById("grat-notice").textContent = "";
   }
-
   async function deleteGratitude(dateStr) {
     if (!confirm(t("confirmDelGrat"))) return;
     gratitudeEntries = gratitudeEntries.filter(g => g.date !== dateStr);
@@ -2925,13 +2744,11 @@
     }
     renderGratitudeList();
   }
-
   function renderNumberedEntryCard(entry, onDeleteFnName, isGratitude) {
     const rowsHtml = (entry.items || [])
       .map((txt, idx) => txt ? `<li value="${idx + 1}">${escapeHtml(txt)}</li>` : "")
       .filter(Boolean)
       .join("");
-
     return `
       <div class="gratitude-item">
         <div class="gratitude-meta">
@@ -2945,7 +2762,6 @@
       </div>
     `;
   }
-
   function loadGratitudeToForm(dateStr) {
     document.getElementById("main-date").value = dateStr;
     document.getElementById("ref-date").value = dateStr;
@@ -2953,7 +2769,6 @@
     applyDateChangeSideEffects();
     document.getElementById("grat-slots-input-1")?.focus();
   }
-
   function loadWinsToForm(dateStr) {
     document.getElementById("main-date").value = dateStr;
     document.getElementById("ref-date").value = dateStr;
@@ -2961,34 +2776,28 @@
     applyDateChangeSideEffects();
     document.getElementById("wins-slots-input-1")?.focus();
   }
-
   function renderGratitudeList() {
     const mode = document.getElementById("grat-filter-mode")?.value || "day";
     const refDate = document.getElementById("main-date")?.value || getTodayStr();
     const listEl = document.getElementById("gratitude-list");
     const entries = (mode === "all" ? gratitudeEntries : gratitudeEntries.filter(g => g.date === refDate))
       .filter(g => Array.isArray(g.items) && g.items.some(Boolean));
-
     if (!entries.length) {
       listEl.innerHTML = `<p class="subtitle" style="padding:12px 0;">${t("noGrat")}</p>`;
       return;
     }
-
     listEl.innerHTML = entries.map(g => renderNumberedEntryCard(g, "deleteGratitude", true)).join("");
   }
-
   async function saveWins() {
     const errEl = document.getElementById("wins-error");
     const noticeEl = document.getElementById("wins-notice");
     errEl.textContent = "";
     noticeEl.textContent = "";
-
     const items = readNumberedSlotValues("wins-slots", 5);
     if (!items.some(Boolean)) {
       errEl.textContent = t("errEmptyWins");
       return;
     }
-
     const dateStr = document.getElementById("main-date").value || getTodayStr();
     const existingIdx = winsEntries.findIndex(w => w.date === dateStr);
     if (existingIdx >= 0) {
@@ -2997,12 +2806,10 @@
       winsEntries.unshift({ id: dateStr, date: dateStr, items });
       winsEntries.sort((a, b) => b.date.localeCompare(a.date));
     }
-
     await syncNoteTypeToCloud("wins", dateStr, items);
     noticeEl.textContent = t("noticeSavedWins");
     renderWinsList();
   }
-
   function clearWinsSlots() {
     for (let i = 1; i <= 5; i++) {
       const el = document.getElementById(`wins-slots-input-${i}`);
@@ -3011,7 +2818,6 @@
     document.getElementById("wins-error").textContent = "";
     document.getElementById("wins-notice").textContent = "";
   }
-
   async function deleteWins(dateStr) {
     if (!confirm(t("confirmDelGrat"))) return;
     winsEntries = winsEntries.filter(w => w.date !== dateStr);
@@ -3022,32 +2828,26 @@
     }
     renderWinsList();
   }
-
   function renderWinsList() {
     const mode = document.getElementById("wins-filter-mode")?.value || "day";
     const refDate = document.getElementById("main-date")?.value || getTodayStr();
     const listEl = document.getElementById("wins-list");
     const entries = (mode === "all" ? winsEntries : winsEntries.filter(w => w.date === refDate))
       .filter(w => Array.isArray(w.items) && w.items.some(Boolean));
-
     if (!entries.length) {
       listEl.innerHTML = `<p class="subtitle" style="padding:12px 0;">${t("noWins")}</p>`;
       return;
     }
-
     listEl.innerHTML = entries.map(w => renderNumberedEntryCard(w, "deleteWins", false)).join("");
   }
-
   function renderSummaryAndCharts() {
     const refDate = document.getElementById("ref-date")?.value || document.getElementById("main-date")?.value || getTodayStr();
     const tbody = document.getElementById("summary-body");
-
     const dayLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, "day"));
     const weekLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, "week"));
     const monthLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, "month"));
     const yearLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, "year"));
     const selLogs = allLogs.filter(l => isInPeriod(l.log_date, refDate, currentChartPeriod));
-
     const sumByCat = logs => {
       const map = {};
       logs.forEach(l => {
@@ -3057,22 +2857,18 @@
       });
       return map;
     };
-
     const mDay = sumByCat(dayLogs);
     const mWeek = sumByCat(weekLogs);
     const mMonth = sumByCat(monthLogs);
     const mYear = sumByCat(yearLogs);
     const mSel = sumByCat(selLogs);
-
     const totalDay = Object.values(mDay).reduce((a, b) => a + b, 0);
     const totalWeek = Object.values(mWeek).reduce((a, b) => a + b, 0);
     const totalMonth = Object.values(mMonth).reduce((a, b) => a + b, 0);
     const totalYear = Object.values(mYear).reduce((a, b) => a + b, 0);
     const totalSel = Object.values(mSel).reduce((a, b) => a + b, 0);
-
     const toHrs = mins => (mins / 60).toFixed(1);
     const pct = (part, whole) => whole > 0 ? ((part / whole) * 100).toFixed(1) + "%" : "0.0%";
-
     tbody.innerHTML = userCategories.map(c => {
       const d = mDay[c.name] || 0;
       const w = mWeek[c.name] || 0;
@@ -3102,20 +2898,15 @@
         <td class="num-mono">100%</td>
       </tr>
     `;
-
     if (typeof window.Chart !== "function") return;
-
     const labels = userCategories.map(c => `${c.icon ? c.icon + " " : ""}${getCategoryLabel(c.name)}`);
     const colors = userCategories.map(c => c.color);
     const values = userCategories.map(c => Number(((mSel[c.name] || 0) / 60).toFixed(2)));
-
     if (pieChartInstance) pieChartInstance.destroy();
     if (barChartInstance) barChartInstance.destroy();
-
     const pieCanvas = document.getElementById("pieChart");
     const barCanvas = document.getElementById("barChart");
     if (!pieCanvas || !barCanvas) return;
-
     pieChartInstance = new Chart(pieCanvas.getContext("2d"), {
       type: "doughnut",
       data: {
@@ -3128,7 +2919,6 @@
         plugins: { legend: { labels: { color: "#e2e8f0" } } }
       }
     });
-
     barChartInstance = new Chart(barCanvas.getContext("2d"), {
       type: "bar",
       data: {
@@ -3146,12 +2936,10 @@
       }
     });
   }
-
   function applyPrintChartStyle(isPrinting) {
     const labelColor = isPrinting ? "#0f172a" : "#e2e8f0";
     const tickColor = isPrinting ? "#0f172a" : "#cbd5e1";
     const gridColor = isPrinting ? "rgba(15, 23, 42, 0.18)" : "rgba(148, 163, 184, 0.12)";
-
     if (pieChartInstance) {
       pieChartInstance.options.plugins.legend.labels.color = labelColor;
       pieChartInstance.resize();
@@ -3166,7 +2954,6 @@
       barChartInstance.update("none");
     }
   }
-
   function prepareChartsForPrint() {
     applyPrintChartStyle(true);
     [
@@ -3186,7 +2973,6 @@
       canvas.style.display = "none";
     });
   }
-
   function restoreChartsAfterPrint() {
     document.querySelectorAll(".print-chart-img").forEach(img => {
       img.style.display = "none";
@@ -3197,27 +2983,22 @@
     });
     applyPrintChartStyle(false);
   }
-
   function printReportSafe() {
     prepareChartsForPrint();
     setTimeout(() => {
       window.print();
     }, 120);
   }
-
   window.addEventListener("beforeprint", prepareChartsForPrint);
   window.addEventListener("afterprint", restoreChartsAfterPrint);
-
   function exportCSV(scope) {
     const mode = scope === "all" ? "all" : (document.getElementById("log-filter-mode")?.value || "day");
     const refDate = document.getElementById("main-date")?.value || getTodayStr();
     const rows = allLogs.filter(l => isInPeriod(l.log_date, refDate, mode));
-
     if (!rows.length) {
       alert(t("noExportData"));
       return;
     }
-
     const headers = ["Date_Gregorian", "Date_Jalali", "Start", "End", "Duration_Minutes", "Category", "Activity"];
     const csvLines = [
       headers.join(","),
@@ -3231,7 +3012,6 @@
         `"${String(r.activity || "").replace(/"/g, '""')}"`
       ].join(","))
     ];
-
     const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -3240,7 +3020,6 @@
     a.click();
     URL.revokeObjectURL(url);
   }
-
   (async function init() {
     applyLanguage();
     if (!sb) return;
@@ -3256,3 +3035,4 @@
 </script>
 </body>
 </html>
+```[cite: 1]
