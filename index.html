@@ -216,7 +216,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .nav-tab {
@@ -241,97 +241,6 @@
       color: #fff;
       border-color: rgba(147, 197, 253, 0.55);
       box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
-    }
-
-    .page-indicator {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      border-radius: 16px;
-      background: rgba(14, 24, 46, 0.92);
-      border: 1px solid rgba(96, 165, 250, 0.32);
-      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.28);
-    }
-
-    .indicator-current {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .indicator-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 34px;
-      height: 34px;
-      padding: 0 10px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: #ffffff;
-      font-family: var(--font-num);
-      font-size: 13.5px;
-      font-weight: 800;
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
-    }
-
-    .indicator-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: #f8fafc;
-      line-height: 1.35;
-    }
-
-    .indicator-desc {
-      margin: 2px 0 0 0;
-      font-size: 12.5px;
-      color: #94a3b8;
-      line-height: 1.4;
-    }
-
-    .stepper-track {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .step-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      background: #13203d;
-      color: #94a3b8;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .step-pill:hover {
-      color: #e2e8f0;
-      border-color: rgba(147, 197, 253, 0.35);
-    }
-
-    .step-pill.active {
-      background: rgba(59, 130, 246, 0.22);
-      color: #93c5fd;
-      border-color: rgba(96, 165, 250, 0.65);
-    }
-
-    .step-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
     }
 
     .date-strip {
@@ -1145,35 +1054,6 @@
       </button>
     </div>
 
-    <div class="page-indicator no-print" id="page-indicator">
-      <div class="indicator-current">
-        <span class="indicator-badge" id="indicator-step-badge">1 / 4</span>
-        <div>
-          <p class="indicator-title" id="indicator-title">صفحه ۱: کارهای امروز</p>
-          <p class="indicator-desc" id="indicator-desc">ثبت و تیک زدن کارهای روزانه در لیست انجام‌دادنی‌ها</p>
-        </div>
-      </div>
-
-      <div class="stepper-track" id="stepper-track">
-        <button type="button" class="step-pill active" data-step="todo" onclick="switchPage('todo')" id="step-pill-todo">
-          <span class="step-dot"></span>
-          <span>۱. کارهای امروز</span>
-        </button>
-        <button type="button" class="step-pill" data-step="daily" onclick="switchPage('daily')" id="step-pill-daily">
-          <span class="step-dot"></span>
-          <span>۲. ثبت زمان</span>
-        </button>
-        <button type="button" class="step-pill" data-step="gratitude" onclick="switchPage('gratitude')" id="step-pill-gratitude">
-          <span class="step-dot"></span>
-          <span>۳. شکرگزاری و افتخارات</span>
-        </button>
-        <button type="button" class="step-pill" data-step="analytics" onclick="switchPage('analytics')" id="step-pill-analytics">
-          <span class="step-dot"></span>
-          <span>۴. جداول و نمودارها</span>
-        </button>
-      </div>
-    </div>
-
     <div class="date-strip no-print">
       <div class="date-controls">
         <div>
@@ -1650,61 +1530,6 @@
     return acc;
   }, {});
 
-  const PAGE_META = {
-    fa: {
-      todo: {
-        badge: "۱ / ۴",
-        title: "صفحه ۱: کارهای امروز",
-        desc: "نوشتن و تیک زدن کارهای روزانه در فهرست امروز",
-        pill: "۱. کارهای امروز"
-      },
-      daily: {
-        badge: "۲ / ۴",
-        title: "صفحه ۲: تاریخ و ثبت زمان",
-        desc: "ثبت بازه‌های زمانی کارها، مدیریت حوزه‌ها و مشاهده فهرست ثبت‌شده",
-        pill: "۲. ثبت زمان"
-      },
-      gratitude: {
-        badge: "۳ / ۴",
-        title: "صفحه ۳: شکرگزاری و افتخارات",
-        desc: "ثبت ۱۰ مورد شکرگزاری و ۵ مورد افتخار برای تاریخ انتخابی",
-        pill: "۳. شکرگزاری و افتخارات"
-      },
-      analytics: {
-        badge: "۴ / ۴",
-        title: "صفحه ۴: جداول و نمودارها",
-        desc: "تحلیل عددی و نموداری زمان در بازه‌های روز، هفته، ماه و سال",
-        pill: "۴. جداول و نمودارها"
-      }
-    },
-    en: {
-      todo: {
-        badge: "1 / 4",
-        title: "Page 1: Today's Tasks",
-        desc: "Add and check off your tasks for the selected date",
-        pill: "1. Today's Tasks"
-      },
-      daily: {
-        badge: "2 / 4",
-        title: "Page 2: Date & Time Log",
-        desc: "Log 24h time blocks, manage categories, and view entries",
-        pill: "2. Time Log"
-      },
-      gratitude: {
-        badge: "3 / 4",
-        title: "Page 3: Gratitude & Wins",
-        desc: "Record up to 10 gratitude items and 5 wins for the date",
-        pill: "3. Gratitude & Wins"
-      },
-      analytics: {
-        badge: "4 / 4",
-        title: "Page 4: Tables & Charts",
-        desc: "Compare category hours and percentages across periods",
-        pill: "4. Tables & Charts"
-      }
-    }
-  };
-
   const I18N = {
     fa: {
       langBtn: "🌐 English",
@@ -1985,28 +1810,6 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
-  }
-
-  function updatePageIndicatorUI() {
-    const metaMap = PAGE_META[currentLang] || PAGE_META.fa;
-    const activeMeta = metaMap[currentPage] || metaMap.todo;
-
-    const badgeEl = document.getElementById("indicator-step-badge");
-    const titleEl = document.getElementById("indicator-title");
-    const descEl = document.getElementById("indicator-desc");
-
-    if (badgeEl) badgeEl.textContent = activeMeta.badge;
-    if (titleEl) titleEl.textContent = activeMeta.title;
-    if (descEl) descEl.textContent = activeMeta.desc;
-
-    ["todo", "daily", "gratitude", "analytics"].forEach(p => {
-      const pill = document.getElementById(`step-pill-${p}`);
-      if (pill) {
-        const labelSpan = pill.querySelector("span:last-child");
-        if (labelSpan && metaMap[p]) labelSpan.textContent = metaMap[p].pill;
-        pill.classList.toggle("active", p === currentPage);
-      }
-    });
   }
 
   function refreshBuilderCardLayer() {
@@ -2358,7 +2161,6 @@
 
     buildNumberedSlots("grat-slots", 10, "phGratSlot");
     buildNumberedSlots("wins-slots", 5, "phWinSlot");
-    updatePageIndicatorUI();
     const activeDate = document.getElementById("main-date")?.value || getTodayStr();
     syncCalendarUI(activeDate);
 
@@ -2745,7 +2547,6 @@
       document.getElementById(`page-${p}`)?.classList.toggle("hidden", p !== page);
       document.querySelector(`.nav-tab[data-page="${p}"]`)?.classList.toggle("active", p === page);
     });
-    updatePageIndicatorUI();
     if (page === "todo") {
       renderTodoList();
     } else if (page === "analytics") {
