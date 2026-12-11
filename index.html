@@ -18,7 +18,6 @@
       --bg-grad: radial-gradient(circle at top right, #132347 0%, #070d1b 55%, #050914 100%);
       --card: #0e182e;
       --soft-box: #13203d;
-      /* رنگ میانه متعادل و هماهنگ برای همه بخش‌ها و باکس‌ها */
       --mid-box: #223456;
       --mid-box-soft: #1d2d4b;
       --mid-box-border: rgba(148, 184, 232, 0.25);
@@ -57,7 +56,6 @@
       margin: 0 auto;
     }
 
-    /* هدر باریک، ظریف و جدا از کارت‌های محتوا */
     .app-header {
       position: relative;
       z-index: 10;
@@ -245,7 +243,6 @@
       box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
     }
 
-    /* نشانگر گرافیکیِ موقعیت در صفحات */
     .page-indicator {
       display: flex;
       align-items: center;
@@ -393,7 +390,6 @@
       color-scheme: dark;
     }
 
-    /* باکس میانه متعادل برای همه بخش‌های متنی و نوشتاری */
     .mid-note-box {
       background: var(--mid-box-soft);
       color: var(--text);
@@ -631,7 +627,6 @@
     }
     button.secondary:hover { background: #334155; }
 
-    /* دکمه حذف کم‌رنگ و ملایم به جای قرمز جیغ */
     button.danger {
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
@@ -696,7 +691,6 @@
       gap: 10px;
     }
 
-    /* باکس میانه برای کارهای امروز + تیک واضح و مشخص */
     .todo-item {
       display: flex;
       align-items: center;
@@ -875,7 +869,6 @@
       margin-top: 14px;
     }
 
-    /* باکس میانه برای ردیف‌های شکرگزاری و افتخارات */
     .slot-row {
       display: flex;
       align-items: center;
@@ -913,7 +906,6 @@
       box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
     }
 
-    /* باکس میانه برای کارت‌های یادداشت ثبت‌شده */
     .gratitude-item {
       background: var(--mid-box);
       color: var(--text);
@@ -1087,7 +1079,6 @@
 <body>
 <div class="container">
 
-  <!-- صفحه ورود با دکمه کوچک تغییر زبان در بالا -->
   <div id="login-view" class="card" style="max-width: 440px; margin: 55px auto;">
     <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
       <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-login">🌐 English</button>
@@ -1108,14 +1099,12 @@
       <input type="password" id="password" placeholder="••••••••" dir="ltr" autocomplete="new-password" onkeydown="if(event.key==='Enter') login()" />
     </div>
 
-    <button id="login-btn" onclick="login()" style="width:100%;">ورود به صفحه اصلی</button>
+    <button type="button" id="login-btn" onclick="login()" style="width:100%;">ورود به صفحه اصلی</button>
     <div id="login-error" class="error"></div>
   </div>
 
-  <!-- صفحه اصلی پس از ورود -->
   <div id="app-view" class="hidden">
 
-    <!-- هدر باریک، ظریف و جدا از کارت‌های محتوا -->
     <header class="app-header">
       <div class="header-brand">
         <h1 class="header-title" id="app-title">دفترچه ثبت و تحلیل زمان</h1>
@@ -1141,7 +1130,6 @@
       </div>
     </header>
 
-    <!-- منوی ۴ صفحه پس از ورود -->
     <div class="nav-tabs no-print">
       <button type="button" class="nav-tab active" data-page="todo" onclick="switchPage('todo')" id="nav-todo">
         ✓ ۱. کارهای امروز
@@ -1157,7 +1145,6 @@
       </button>
     </div>
 
-    <!-- نشانگر گرافیکیِ صفحه فعال -->
     <div class="page-indicator no-print" id="page-indicator">
       <div class="indicator-current">
         <span class="indicator-badge" id="indicator-step-badge">1 / 4</span>
@@ -1187,7 +1174,6 @@
       </div>
     </div>
 
-    <!-- انتخابگر تاریخ (شمسی + میلادی) -->
     <div class="date-strip no-print">
       <div class="date-controls">
         <div>
@@ -1210,7 +1196,6 @@
       </div>
     </div>
 
-    <!-- ==================== صفحه ۱: کارهای امروز (لیست تیک‌خور) ==================== -->
     <div id="page-todo">
       <div class="card">
         <h3 id="todo-title">لیست کارهای امروز</h3>
@@ -1228,7 +1213,6 @@
       </div>
     </div>
 
-    <!-- ==================== صفحه ۲: تاریخ و کارهای روزانه (ثبت زمان) ==================== -->
     <div id="page-daily" class="hidden">
       <div class="card no-print" id="cat-builder-card">
         <div class="cat-builder-bar">
@@ -1283,8 +1267,8 @@
             <p class="subtitle" id="entry-sub">ساعت شروع و پایان (۲۴ ساعته) و نوع کار را وارد کنید</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="outline" onclick="quickFill(30)" id="btn-q30">۳۰ دقیقه گذشته تا الان</button>
-            <button class="outline" onclick="quickFill(60)" id="btn-q60">۱ ساعت گذشته تا الان</button>
+            <button type="button" class="outline" onclick="quickFill(30)" id="btn-q30">۳۰ دقیقه گذشته تا الان</button>
+            <button type="button" class="outline" onclick="quickFill(60)" id="btn-q60">۱ ساعت گذشته تا الان</button>
           </div>
         </div>
 
@@ -1295,7 +1279,7 @@
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span class="timer-display" id="timer-display">00:00:00</span>
-            <button id="timer-btn" class="success" onclick="toggleTimer()">شروع کار</button>
+            <button type="button" id="timer-btn" class="success" onclick="toggleTimer()">شروع کار</button>
           </div>
         </div>
 
@@ -1317,7 +1301,7 @@
             <input type="text" id="activity" onkeydown="if(event.key==='Enter') addLog()" />
           </div>
           <div>
-            <button onclick="addLog()" id="btn-add-log" style="width:100%;">✓ ثبت کار</button>
+            <button type="button" onclick="addLog()" id="btn-add-log" style="width:100%;">✓ ثبت کار</button>
           </div>
         </div>
         <div id="form-error" class="error"></div>
@@ -1356,7 +1340,6 @@
       </div>
     </div>
 
-    <!-- ==================== صفحه ۳: شکرگزاری و افتخارات ==================== -->
     <div id="page-gratitude" class="hidden">
       <div class="card no-print">
         <h3 id="grat-title">دفترچه شکرگزاری (۱۰ مورد)</h3>
@@ -1415,7 +1398,6 @@
       </div>
     </div>
 
-    <!-- ==================== صفحه ۴: جداول و نمودارها ==================== -->
     <div id="page-analytics" class="hidden">
       <div class="card" style="overflow-x:auto;">
         <h3 id="summary-title">جدول خلاصه بر اساس حوزه‌ها (ساعت و درصد)</h3>
@@ -1447,10 +1429,10 @@
               <input type="date" id="ref-date" onchange="onChartDateChange()" />
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;" id="period-tabs">
-              <button class="outline active" data-period="day" onclick="setChartPeriod('day')" id="tab-p-day">روز</button>
-              <button class="outline" data-period="week" onclick="setChartPeriod('week')" id="tab-p-week">هفته</button>
-              <button class="outline" data-period="month" onclick="setChartPeriod('month')" id="tab-p-month">ماه</button>
-              <button class="outline" data-period="year" onclick="setChartPeriod('year')" id="tab-p-year">سال</button>
+              <button type="button" class="outline active" data-period="day" onclick="setChartPeriod('day')" id="tab-p-day">روز</button>
+              <button type="button" class="outline" data-period="week" onclick="setChartPeriod('week')" id="tab-p-week">هفته</button>
+              <button type="button" class="outline" data-period="month" onclick="setChartPeriod('month')" id="tab-p-month">ماه</button>
+              <button type="button" class="outline" data-period="year" onclick="setChartPeriod('year')" id="tab-p-year">سال</button>
             </div>
           </div>
         </div>
@@ -1482,12 +1464,19 @@
   const INTERNAL_DOMAIN = "timesheet.local";
   const MAX_DAY_MINUTES = 24 * 60;
 
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true
+  let sb = null;
+  try {
+    if (window.supabase && typeof window.supabase.createClient === "function") {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true
+        }
+      });
     }
-  });
+  } catch (err) {
+    console.error("Supabase init error:", err);
+  }
 
   const ICON_PRESETS = [
     "💼", "🌱", "🎯", "👨‍👩‍👧‍👦", "🧘", "🎮", "😴", "🍳",
@@ -1990,6 +1979,14 @@
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
   }
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function updatePageIndicatorUI() {
     const metaMap = PAGE_META[currentLang] || PAGE_META.fa;
     const activeMeta = metaMap[currentPage] || metaMap.todo;
@@ -2415,6 +2412,11 @@
       return;
     }
 
+    if (!sb) {
+      errEl.textContent = "خطا در اتصال به سرویس احراز هویت (Supabase بارگذاری نشد).";
+      return;
+    }
+
     btn.disabled = true;
     btn.textContent = t("loggingIn");
 
@@ -2435,7 +2437,9 @@
   }
 
   async function logout() {
-    await sb.auth.signOut();
+    if (sb) {
+      await sb.auth.signOut();
+    }
     currentUserKey = "guest";
     currentUserId = null;
     allLogs = [];
@@ -2550,7 +2554,7 @@
   }
 
   async function loadCloudNotesAndTodos() {
-    if (!currentUserId) return;
+    if (!currentUserId || !sb) return;
     try {
       const { data: notesData, error: notesErr } = await sb
         .from("daily_notes")
@@ -2597,7 +2601,7 @@
   async function syncNoteTypeToCloud(noteType, dateStr, items) {
     saveGratitudeLocal();
     saveWinsLocal();
-    if (!currentUserId) return;
+    if (!currentUserId || !sb) return;
     try {
       await sb.from("daily_notes").upsert(
         {
@@ -2613,7 +2617,7 @@
   }
 
   async function deleteNoteTypeFromCloud(noteType, dateStr) {
-    if (!currentUserId) return;
+    if (!currentUserId || !sb) return;
     try {
       await sb
         .from("daily_notes")
@@ -2643,7 +2647,7 @@
     input.value = "";
     renderTodoList();
 
-    if (currentUserId) {
+    if (currentUserId && sb) {
       try {
         const { data } = await sb
           .from("todo_items")
@@ -2671,7 +2675,7 @@
     saveTodosLocal();
     renderTodoList();
 
-    if (currentUserId) {
+    if (currentUserId && sb) {
       try {
         await sb
           .from("todo_items")
@@ -2687,7 +2691,7 @@
     saveTodosLocal();
     renderTodoList();
 
-    if (currentUserId) {
+    if (currentUserId && sb) {
       try {
         await sb
           .from("todo_items")
@@ -2924,6 +2928,7 @@
   }
 
   async function loadLogsFromDB() {
+    if (!sb) return;
     const { data, error } = await sb
       .from("time_logs")
       .select("*")
@@ -2973,9 +2978,9 @@
       return;
     }
 
-    const { data: userRes } = await sb.auth.getUser();
+    const { data: userRes } = sb ? await sb.auth.getUser() : { data: null };
     const payload = {
-      user_id: userRes?.user?.id,
+      user_id: userRes?.user?.id || currentUserId,
       log_date: logDate,
       start_time: startStr.slice(0, 5),
       end_time: endStr.slice(0, 5),
@@ -2983,6 +2988,11 @@
       category,
       activity
     };
+
+    if (!sb) {
+      errEl.textContent = t("errSaveLog") + "Supabase unavailable";
+      return;
+    }
 
     const { error } = await sb.from("time_logs").insert(payload);
     if (error) {
@@ -2999,7 +3009,9 @@
 
   async function deleteLog(id) {
     if (!confirm(t("confirmDelLog"))) return;
-    await sb.from("time_logs").delete().eq("id", id);
+    if (sb) {
+      await sb.from("time_logs").delete().eq("id", id);
+    }
     await loadLogsFromDB();
     renderLogsTable();
     renderSummaryAndCharts();
@@ -3054,7 +3066,7 @@
           <td>${formatDuration(l.duration_minutes)}</td>
           <td><span class="badge" style="background:${color}22; color:${color};"><span class="cat-icon">${escapeHtml(icon)}</span><span class="dot" style="background:${color};"></span>${escapeHtml(catLabel)}</span></td>
           <td>${escapeHtml(l.activity || "-")}</td>
-          <td class="no-print"><button class="danger" onclick="deleteLog('${l.id}')">${t("btnDel")}</button></td>
+          <td class="no-print"><button type="button" class="danger" onclick="deleteLog('${l.id}')">${t("btnDel")}</button></td>
         </tr>
       `;
     }).join("");
@@ -3290,6 +3302,8 @@
       </tr>
     `;
 
+    if (typeof window.Chart !== "function") return;
+
     const labels = userCategories.map(c => `${c.icon ? c.icon + " " : ""}${getCategoryLabel(c.name)}`);
     const colors = userCategories.map(c => c.color);
     const values = userCategories.map(c => Number(((mSel[c.name] || 0) / 60).toFixed(2)));
@@ -3297,10 +3311,11 @@
     if (pieChartInstance) pieChartInstance.destroy();
     if (barChartInstance) barChartInstance.destroy();
 
-    const pieCtx = document.getElementById("pieChart").getContext("2d");
-    const barCtx = document.getElementById("barChart").getContext("2d");
+    const pieCanvas = document.getElementById("pieChart");
+    const barCanvas = document.getElementById("barChart");
+    if (!pieCanvas || !barCanvas) return;
 
-    pieChartInstance = new Chart(pieCtx, {
+    pieChartInstance = new Chart(pieCanvas.getContext("2d"), {
       type: "doughnut",
       data: {
         labels,
@@ -3313,7 +3328,7 @@
       }
     });
 
-    barChartInstance = new Chart(barCtx, {
+    barChartInstance = new Chart(barCanvas.getContext("2d"), {
       type: "bar",
       data: {
         labels,
@@ -3425,19 +3440,16 @@
     URL.revokeObjectURL(url);
   }
 
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   (async function init() {
     applyLanguage();
-    const { data } = await sb.auth.getSession();
-    if (data?.session?.user) {
-      await showApp(data.session.user);
+    if (!sb) return;
+    try {
+      const { data } = await sb.auth.getSession();
+      if (data?.session?.user) {
+        await showApp(data.session.user);
+      }
+    } catch (err) {
+      console.error("Session restore error:", err);
     }
   })();
 </script>
