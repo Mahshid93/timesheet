@@ -204,6 +204,46 @@
       cursor: pointer;
     }
 
+    .icon-input {
+      text-align: center;
+      font-size: 22px;
+      padding: 8px;
+    }
+
+    .icon-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: rgba(9, 18, 36, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .icon-preset-btn {
+      min-width: 38px;
+      height: 38px;
+      min-height: 38px;
+      padding: 0 8px;
+      font-size: 18px;
+      border-radius: 10px;
+      background: var(--soft-box);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .icon-preset-btn:hover {
+      background: #1d315c;
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .icon-preset-btn.selected {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: rgba(147, 197, 253, 0.65);
+    }
+
     input[type="date"],
     input.time-24 {
       font-family: var(--font-num);
@@ -361,7 +401,7 @@
 
     .grid-form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 14px;
       align-items: end;
     }
@@ -449,6 +489,13 @@
       font-size: 13.5px;
       font-weight: 700;
       border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cat-icon {
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
     }
 
     .dot {
@@ -786,7 +833,11 @@
             <label id="lbl-new-cat-name">نام حوزه</label>
             <input type="text" id="cat-input-name" onkeydown="if(event.key==='Enter') saveCategory()" />
           </div>
-          <div style="max-width:120px;">
+          <div style="max-width:110px;">
+            <label id="lbl-new-cat-icon">آیکون</label>
+            <input type="text" id="cat-input-icon" class="icon-input" maxlength="4" value="✨" oninput="syncIconPaletteSelection()" />
+          </div>
+          <div style="max-width:110px;">
             <label id="lbl-new-cat-color">رنگ</label>
             <input type="color" id="cat-input-color" value="#3b82f6" />
           </div>
@@ -795,6 +846,8 @@
             <button type="button" class="outline hidden" onclick="cancelCategoryEdit()" id="btn-cancel-cat">انصراف</button>
           </div>
         </div>
+
+        <div class="icon-palette" id="icon-palette"></div>
         <div id="cat-error" class="error"></div>
 
         <div class="cat-chips" id="categories-manager-list"></div>
@@ -1019,6 +1072,12 @@
     }
   });
 
+  const ICON_PRESETS = [
+    "💼", "🌱", "🎯", "👨‍👩‍👧‍👦", "🧘", "🎮", "😴", "🍳",
+    "🚗", "🏠", "⏳", "📚", "💪", "💡", "🎨", "❤️",
+    "🔥", "✨", "🎵", "🧠"
+  ];
+
   const JALALI_MONTHS_FA = [
     "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
     "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
@@ -1029,7 +1088,6 @@
     "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"
   ];
 
-  /* --- تبدیل دقیق میلادی <-> جلالی --- */
   function isLeapJalali(jy) {
     const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
     let jp = breaks[0];
@@ -1157,23 +1215,23 @@
   }
 
   const DEFAULT_CATEGORIES = [
-    { name: "کار", fa: "کار", en: "Work", color: "#3b82f6" },
-    { name: "بهبودی", fa: "بهبودی", en: "Recovery", color: "#10b981" },
-    { name: "چشم انداز", fa: "چشم انداز", en: "Vision", color: "#a855f7" },
-    { name: "خانواده", fa: "خانواده", en: "Family", color: "#ec4899" },
-    { name: "مراقبت", fa: "مراقبت", en: "Care", color: "#06b6d4" },
-    { name: "لذت و تفریح", fa: "لذت و تفریح", en: "Leisure & Fun", color: "#f59e0b" },
-    { name: "خواب و استراحت", fa: "خواب و استراحت", en: "Sleep & Rest", color: "#6366f1" },
-    { name: "غذا و آشپزی", fa: "غذا و آشپزی", en: "Food & Cooking", color: "#f97316" },
-    { name: "رفت‌وآمد", fa: "رفت‌وآمد", en: "Commute", color: "#0ea5e9" },
-    { name: "امور خانه و روزمره", fa: "امور خانه و روزمره", en: "Household & Daily", color: "#94a3b8" },
-    { name: "از دست دادن زمان", fa: "از دست دادن زمان", en: "Wasted Time", color: "#ef4444" }
+    { name: "کار", fa: "کار", en: "Work", icon: "💼", color: "#3b82f6" },
+    { name: "بهبودی", fa: "بهبودی", en: "Recovery", icon: "🌱", color: "#10b981" },
+    { name: "چشم انداز", fa: "چشم انداز", en: "Vision", icon: "🎯", color: "#a855f7" },
+    { name: "خانواده", fa: "خانواده", en: "Family", icon: "👨‍👩‍👧‍👦", color: "#ec4899" },
+    { name: "مراقبت", fa: "مراقبت", en: "Care", icon: "🧘", color: "#06b6d4" },
+    { name: "لذت و تفریح", fa: "لذت و تفریح", en: "Leisure & Fun", icon: "🎮", color: "#f59e0b" },
+    { name: "خواب و استراحت", fa: "خواب و استراحت", en: "Sleep & Rest", icon: "😴", color: "#6366f1" },
+    { name: "غذا و آشپزی", fa: "غذا و آشپزی", en: "Food & Cooking", icon: "🍳", color: "#f97316" },
+    { name: "رفت‌وآمد", fa: "رفت‌وآمد", en: "Commute", icon: "🚗", color: "#0ea5e9" },
+    { name: "امور خانه و روزمره", fa: "امور خانه و روزمره", en: "Household & Daily", icon: "🏠", color: "#94a3b8" },
+    { name: "از دست دادن زمان", fa: "از دست دادن زمان", en: "Wasted Time", icon: "⏳", color: "#ef4444" }
   ];
 
   const DEFAULT_CATEGORY_TRANSLATIONS = DEFAULT_CATEGORIES.reduce((acc, item) => {
-    acc[item.name] = { fa: item.fa, en: item.en, color: item.color };
-    acc[item.fa] = { fa: item.fa, en: item.en, color: item.color };
-    acc[item.en] = { fa: item.fa, en: item.en, color: item.color };
+    acc[item.name] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
+    acc[item.fa] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
+    acc[item.en] = { fa: item.fa, en: item.en, icon: item.icon, color: item.color };
     return acc;
   }, {});
 
@@ -1253,6 +1311,7 @@
       catMgrSub: "هر تغییر فوراً در فرم ثبت کار، جدول خلاصه و نمودارها اعمال می‌شود",
       lblCatName: "نام حوزه",
       phCatName: "مثلاً: مطالعه یا ورزش",
+      lblCatIcon: "آیکون",
       lblCatColor: "رنگ",
       btnAddCat: "+ افزودن حوزه",
       btnUpdateCat: "✓ ذخیره ویرایش حوزه",
@@ -1377,6 +1436,7 @@
       catMgrSub: "Changes apply immediately to the activity form, summary table, and charts",
       lblCatName: "Category Name",
       phCatName: "e.g., Study or Exercise",
+      lblCatIcon: "Icon",
       lblCatColor: "Color",
       btnAddCat: "+ Add Category",
       btnUpdateCat: "✓ Save Category Edit",
@@ -1447,6 +1507,28 @@
 
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
+  }
+
+  function renderIconPalette() {
+    const palette = document.getElementById("icon-palette");
+    if (!palette) return;
+    const activeIcon = (document.getElementById("cat-input-icon")?.value || "").trim();
+    palette.innerHTML = ICON_PRESETS.map(ic => `
+      <button type="button" class="icon-preset-btn ${ic === activeIcon ? "selected" : ""}" onclick="selectPresetIcon('${escapeHtml(ic)}')" title="${escapeHtml(ic)}">${escapeHtml(ic)}</button>
+    `).join("");
+  }
+
+  function selectPresetIcon(ic) {
+    const inp = document.getElementById("cat-input-icon");
+    if (inp) inp.value = ic;
+    syncIconPaletteSelection();
+  }
+
+  function syncIconPaletteSelection() {
+    const activeIcon = (document.getElementById("cat-input-icon")?.value || "").trim();
+    document.querySelectorAll("#icon-palette .icon-preset-btn").forEach(btn => {
+      btn.classList.toggle("selected", btn.textContent.trim() === activeIcon);
+    });
   }
 
   function populateJalaliPickerOptions(selectedJ) {
@@ -1538,17 +1620,27 @@
       name: baseName,
       fa: matchedDef?.fa || cat.fa || baseName,
       en: matchedDef?.en || cat.en || baseName,
+      icon: (cat.icon || matchedDef?.icon || "✨").trim(),
       color: cat.color || matchedDef?.color || "#3b82f6"
     };
   }
 
-  function getCategoryLabel(categoryName) {
-    const found = userCategories.find(
+  function findCategoryObj(categoryName) {
+    return userCategories.find(
       c => c.name === categoryName || c.fa === categoryName || c.en === categoryName
-    ) || DEFAULT_CATEGORY_TRANSLATIONS[categoryName];
+    ) || DEFAULT_CATEGORY_TRANSLATIONS[categoryName] || null;
+  }
+
+  function getCategoryLabel(categoryName) {
+    const found = findCategoryObj(categoryName);
     if (!found) return categoryName;
     if (currentLang === "en") return found.en || found.name;
     return found.fa || found.name;
+  }
+
+  function getCategoryIcon(categoryName) {
+    const found = findCategoryObj(categoryName);
+    return (found && found.icon) ? found.icon : "✨";
   }
 
   function buildNumberedSlots(containerId, count, placeholderKey) {
@@ -1637,6 +1729,7 @@
     setText("cat-mgr-sub", "catMgrSub");
     setText("lbl-new-cat-name", "lblCatName");
     setPh("cat-input-name", "phCatName");
+    setText("lbl-new-cat-icon", "lblCatIcon");
     setText("lbl-new-cat-color", "lblCatColor");
     setText("btn-save-cat", editingCatIndex !== null ? "btnUpdateCat" : "btnAddCat");
     setText("btn-cancel-cat", "btnCancel");
@@ -1679,6 +1772,7 @@
 
     buildNumberedSlots("grat-slots", 10, "phGratSlot");
     buildNumberedSlots("wins-slots", 5, "phWinSlot");
+    renderIconPalette();
     const activeDate = document.getElementById("main-date")?.value || getTodayStr();
     syncCalendarUI(activeDate);
 
@@ -2099,8 +2193,7 @@
   }
 
   function getCategoryColor(name) {
-    const found = userCategories.find(c => c.name === name || c.fa === name || c.en === name)
-      || DEFAULT_CATEGORY_TRANSLATIONS[name];
+    const found = findCategoryObj(name);
     return found ? found.color : "#64748b";
   }
 
@@ -2108,7 +2201,7 @@
     const sel = document.getElementById("category");
     const prev = sel.value;
     sel.innerHTML = userCategories
-      .map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(getCategoryLabel(c.name))}</option>`)
+      .map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.icon)} ${escapeHtml(getCategoryLabel(c.name))}</option>`)
       .join("");
     if (prev && userCategories.some(c => c.name === prev)) {
       sel.value = prev;
@@ -2119,6 +2212,7 @@
     const box = document.getElementById("categories-manager-list");
     box.innerHTML = userCategories.map((c, idx) => `
       <div class="cat-chip">
+        <span class="cat-icon">${escapeHtml(c.icon)}</span>
         <span class="dot" style="background:${c.color};"></span>
         <span>${escapeHtml(getCategoryLabel(c.name))}</span>
         <button type="button" class="outline sm" onclick="startEditCategory(${idx})">${t("btnEdit")}</button>
@@ -2129,11 +2223,13 @@
 
   function saveCategory() {
     const nameInput = document.getElementById("cat-input-name");
+    const iconInput = document.getElementById("cat-input-icon");
     const colorInput = document.getElementById("cat-input-color");
     const errEl = document.getElementById("cat-error");
     errEl.textContent = "";
 
     const name = nameInput.value.trim();
+    const icon = (iconInput?.value || "").trim() || "✨";
     const color = colorInput.value || "#3b82f6";
 
     if (!name) {
@@ -2156,10 +2252,11 @@
         name,
         fa: currentLang === "fa" ? name : (existing.fa || name),
         en: currentLang === "en" ? name : (existing.en || name),
+        icon,
         color
       };
     } else {
-      userCategories.push({ name, fa: name, en: name, color });
+      userCategories.push({ name, fa: name, en: name, icon, color });
     }
 
     saveCategoriesLocal();
@@ -2174,18 +2271,22 @@
     editingCatIndex = idx;
     const cat = userCategories[idx];
     document.getElementById("cat-input-name").value = getCategoryLabel(cat.name);
+    document.getElementById("cat-input-icon").value = cat.icon || "✨";
     document.getElementById("cat-input-color").value = cat.color;
     document.getElementById("btn-save-cat").textContent = t("btnUpdateCat");
     document.getElementById("btn-cancel-cat").classList.remove("hidden");
+    syncIconPaletteSelection();
   }
 
   function cancelCategoryEdit() {
     editingCatIndex = null;
     document.getElementById("cat-input-name").value = "";
+    document.getElementById("cat-input-icon").value = "✨";
     document.getElementById("cat-input-color").value = "#3b82f6";
     document.getElementById("btn-save-cat").textContent = t("btnAddCat");
     document.getElementById("btn-cancel-cat").classList.add("hidden");
     document.getElementById("cat-error").textContent = "";
+    syncIconPaletteSelection();
   }
 
   function deleteCategory(idx) {
@@ -2350,6 +2451,7 @@
 
     tbody.innerHTML = filtered.map(l => {
       const color = getCategoryColor(l.category);
+      const icon = getCategoryIcon(l.category);
       const catLabel = getCategoryLabel(l.category);
       const jShort = formatJalaliShort(l.log_date);
       return `
@@ -2358,7 +2460,7 @@
           <td class="num-mono">${escapeHtml((l.start_time || "").slice(0, 5))}</td>
           <td class="num-mono">${escapeHtml((l.end_time || "").slice(0, 5))}</td>
           <td>${formatDuration(l.duration_minutes)}</td>
-          <td><span class="badge" style="background:${color}22; color:${color};"><span class="dot" style="background:${color};"></span>${escapeHtml(catLabel)}</span></td>
+          <td><span class="badge" style="background:${color}22; color:${color};"><span class="cat-icon">${escapeHtml(icon)}</span><span class="dot" style="background:${color};"></span>${escapeHtml(catLabel)}</span></td>
           <td>${escapeHtml(l.activity || "-")}</td>
           <td class="no-print"><button class="danger" onclick="deleteLog('${l.id}')">${t("btnDel")}</button></td>
         </tr>
@@ -2575,7 +2677,7 @@
       const catLabel = getCategoryLabel(c.name);
       return `
         <tr>
-          <td><span class="badge" style="background:${c.color}22; color:${c.color};"><span class="dot" style="background:${c.color};"></span>${escapeHtml(catLabel)}</span></td>
+          <td><span class="badge" style="background:${c.color}22; color:${c.color};"><span class="cat-icon">${escapeHtml(c.icon)}</span><span class="dot" style="background:${c.color};"></span>${escapeHtml(catLabel)}</span></td>
           <td class="num-mono">${toHrs(d)}</td>
           <td class="num-mono">${toHrs(w)}</td>
           <td class="num-mono">${toHrs(m)}</td>
@@ -2596,7 +2698,7 @@
       </tr>
     `;
 
-    const labels = userCategories.map(c => getCategoryLabel(c.name));
+    const labels = userCategories.map(c => `${c.icon ? c.icon + " " : ""}${getCategoryLabel(c.name)}`);
     const colors = userCategories.map(c => c.color);
     const values = userCategories.map(c => Number(((mSel[c.name] || 0) / 60).toFixed(2)));
 
