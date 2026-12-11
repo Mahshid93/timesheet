@@ -17,13 +17,13 @@
       --emerald: #34d399;
       --bg: #0a051e;
       --bg-grad:
-        radial-gradient(circle at 85% 5%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 12% 20%, rgba(168, 85, 247, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 85% 5%, rgba(99, 102, 241, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 12% 20%, rgba(168, 85, 247, 0.18) 0%, transparent 42%),
         linear-gradient(180deg, #0d0726 0%, #0a051e 55%, #060314 100%);
-      --soft-box: rgba(27, 19, 61, 0.78);
-      --mid-box: rgba(42, 32, 88, 0.86);
-      --mid-box-soft: rgba(51, 40, 104, 0.85);
-      --mid-box-input: rgba(62, 50, 122, 0.92);
+      --soft-box: rgba(27, 19, 61, 0.8);
+      --mid-box: rgba(42, 32, 88, 0.88);
+      --mid-box-soft: rgba(51, 40, 104, 0.86);
+      --mid-box-input: rgba(62, 50, 122, 0.94);
       --mid-box-border: rgba(167, 139, 250, 0.28);
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -58,7 +58,7 @@
     .hero-banner {
       text-align: center;
       margin-bottom: 18px;
-      padding: 8px 12px 4px;
+      padding: 6px 12px;
     }
 
     .hero-title {
@@ -101,7 +101,7 @@
       padding: 12px 18px;
       margin-bottom: 16px;
       border-radius: 20px;
-      background: rgba(18, 12, 42, 0.84);
+      background: rgba(18, 12, 42, 0.85);
       border: 1px solid rgba(167, 139, 250, 0.22);
       box-shadow: 0 12px 32px rgba(5, 2, 20, 0.5);
       backdrop-filter: blur(16px);
@@ -205,7 +205,7 @@
     }
 
     .nav-tab {
-      flex: 1 1 185px;
+      flex: 1 1 200px;
       background: rgba(255, 255, 255, 0.04);
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -241,7 +241,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 38px;
+      min-width: 40px;
       height: 36px;
       padding: 0 10px;
       border-radius: 12px;
@@ -292,17 +292,41 @@
       margin-bottom: 22px;
     }
 
-    .date-controls { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
-    .jalali-picker-row { display: flex; align-items: center; gap: 6px; width: 250px; }
+    .date-controls { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+    .jalali-picker-row { display: flex; align-items: center; gap: 6px; width: 255px; }
 
-    label { display: block; font-size: 14px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    .dual-date-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .date-chip {
+      font-family: var(--font-num);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      color: #e2e8f0;
+    }
+
+    .date-chip.emerald {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+    }
+
+    label { display: block; font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
 
     input, select, textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 500;
       background: rgba(9, 5, 26, 0.85);
       color: var(--text);
@@ -310,7 +334,11 @@
       color-scheme: dark;
     }
 
-    textarea { min-height: 95px; resize: vertical; }
+    input[type="time"], input[type="date"] {
+      font-family: var(--font-num);
+      direction: ltr;
+      text-align: center;
+    }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
@@ -325,7 +353,7 @@
       border-radius: 14px;
       padding: 11px 18px;
       min-height: 46px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       transition: 0.2s ease;
@@ -353,13 +381,16 @@
       width: auto;
       min-height: 42px;
       padding: 8px 14px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
     }
 
-    button.outline.active {
-      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
-      color: #fff;
+    button.sm {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+      width: auto;
     }
 
     button.danger {
@@ -369,14 +400,14 @@
       width: auto;
       min-height: 34px;
       padding: 5px 11px;
-      font-size: 12.5px;
+      font-size: 12px;
       border-radius: 10px;
     }
 
     .todo-add-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .todo-add-row input { flex: 1 1 240px; }
 
-    .todo-list { list-style: none; padding: 0; margin: 16px 0 0 0; display: flex; flex-direction: column; gap: 10px; }
+    .todo-list { list-style: none; padding: 0; margin: 14px 0 0 0; display: flex; flex-direction: column; gap: 10px; }
 
     .todo-item {
       display: flex;
@@ -410,42 +441,66 @@
 
     .todo-done-text { text-decoration: line-through; opacity: 0.65; }
 
-    .grid-form {
+    .time-entry-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
       align-items: end;
+    }
+
+    .cat-manager-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .emoji-preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .emoji-chip {
+      min-height: 32px;
+      height: 32px;
+      padding: 0 9px;
+      font-size: 15px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      width: auto;
+    }
+
+    .emoji-chip.active {
+      background: rgba(99, 102, 241, 0.35);
+      border-color: #a5b4fc;
+    }
+
+    .cat-cards-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cat-pill-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--mid-box-soft);
+      border: 1px solid var(--mid-box-border);
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
       gap: 20px;
-    }
-
-    .helper-bar {
-      background: var(--soft-box);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .timer-display {
-      font-family: var(--font-num);
-      font-size: 20px;
-      font-weight: 800;
-      color: #a5b4fc;
-      direction: ltr;
-      background: rgba(9, 5, 26, 0.9);
-      padding: 6px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
     }
 
     .chart-box { position: relative; height: 300px; width: 100%; }
@@ -461,7 +516,7 @@
       gap: 6px;
       padding: 4px 11px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
@@ -525,18 +580,18 @@
 <div class="container">
 
   <div class="hero-banner no-print">
-    <h1 class="hero-title">دفترچه <span class="hero-gradient-word">فراوانی و زمان</span></h1>
+    <h1 class="hero-title" id="hero-main-title">دفترچه <span class="hero-gradient-word" id="hero-grad-word">فراوانی و زمان</span></h1>
     <div class="hero-pill" id="hero-pill-text">روز پربرکتی داشته باشی همسفر</div>
   </div>
 
   <!-- صفحه ورود -->
   <div id="login-view" class="card" style="max-width: 440px; margin: 24px auto;">
     <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-      <button type="button" class="outline" onclick="toggleLanguage()" id="lang-btn-login">🌐 English</button>
+      <button type="button" class="outline sm" onclick="toggleLanguage()" id="lang-btn-login">🌐 English</button>
     </div>
     <div style="text-align:center; margin-bottom:20px;">
       <h2 id="login-title">ورود به دفترچه زمان</h2>
-      <p class="subtitle" id="login-subtitle">نام کاربری و رمز عبور خود را وارد کنید (پیش‌فرض: demo / 1234)</p>
+      <p class="subtitle" id="login-subtitle">نام کاربری و رمز عبور خود را وارد کنید</p>
     </div>
     <div style="margin-bottom:14px;">
       <label id="lbl-username">نام کاربری</label>
@@ -562,193 +617,195 @@
       </div>
       <div class="header-actions no-print">
         <button type="button" class="header-btn header-btn-ghost" onclick="toggleLanguage()" id="lang-btn-app">🌐 English</button>
-        <button type="button" class="header-btn header-btn-excel" onclick="exportCSV('filtered')" id="btn-export-filtered">📥 خروجی CSV</button>
+        <button type="button" class="header-btn header-btn-excel" onclick="exportCSV()" id="btn-export">📥 خروجی CSV</button>
         <button type="button" class="header-btn header-btn-ghost" onclick="window.print()" id="btn-print">🖨️ چاپ</button>
         <button type="button" class="header-btn header-btn-logout" onclick="logout()" id="btn-logout">خروج</button>
       </div>
     </header>
 
+    <!-- منوی ۳ صفحه (صفحه ۲ ثبت زمان حذف شده و به صفحه ۱ منتقل شده است) -->
     <div class="nav-tabs no-print">
-      <button type="button" class="nav-tab active" data-page="todo" onclick="switchPage('todo')" id="nav-todo">✓ ۱. کارهای امروز</button>
-      <button type="button" class="nav-tab" data-page="daily" onclick="switchPage('daily')" id="nav-daily">🗓️ ۲. تاریخ و ثبت زمان</button>
-      <button type="button" class="nav-tab" data-page="gratitude" onclick="switchPage('gratitude')" id="nav-gratitude">🙏 ۳. شکرگزاری و افتخارات</button>
-      <button type="button" class="nav-tab" data-page="analytics" onclick="switchPage('analytics')" id="nav-analytics">📈 ۴. جداول و نمودارها</button>
+      <button type="button" class="nav-tab active" data-page="todo" onclick="switchPage('todo')" id="nav-todo">✓ ۱. کارهای امروز و ثبت زمان</button>
+      <button type="button" class="nav-tab" data-page="gratitude" onclick="switchPage('gratitude')" id="nav-gratitude">🙏 ۲. شکرگزاری و افتخارات</button>
+      <button type="button" class="nav-tab" data-page="analytics" onclick="switchPage('analytics')" id="nav-analytics">📈 ۳. جداول و نمودارها</button>
     </div>
 
     <div class="page-indicator no-print">
       <div class="indicator-current">
-        <span class="indicator-badge" id="indicator-step-badge">1 / 4</span>
+        <span class="indicator-badge" id="indicator-step-badge">1 / 3</span>
         <div>
-          <p class="indicator-title" id="indicator-title">صفحه ۱: کارهای امروز</p>
-          <p class="indicator-desc" id="indicator-desc">ثبت و تیک زدن کارهای روزانه</p>
+          <p class="indicator-title" id="indicator-title">صفحه ۱: کارهای امروز و ثبت زمان</p>
+          <p class="indicator-desc" id="indicator-desc">ثبت و تیک زدن کارهای روزانه، مدیریت دسته‌بندی‌ها و ثبت زمان فعالیت‌ها</p>
         </div>
       </div>
       <div class="stepper-track">
-        <button type="button" class="step-pill active" data-step="todo" onclick="switchPage('todo')"><span class="step-dot"></span><span>۱</span></button>
-        <button type="button" class="step-pill" data-step="daily" onclick="switchPage('daily')"><span class="step-dot"></span><span>۲</span></button>
-        <button type="button" class="step-pill" data-step="gratitude" onclick="switchPage('gratitude')"><span class="step-dot"></span><span>۳</span></button>
-        <button type="button" class="step-pill" data-step="analytics" onclick="switchPage('analytics')"><span class="step-dot"></span><span>۴</span></button>
+        <button type="button" class="step-pill active" data-step="todo" onclick="switchPage('todo')" id="step-1"><span class="step-dot"></span><span>1</span></button>
+        <button type="button" class="step-pill" data-step="gratitude" onclick="switchPage('gratitude')" id="step-2"><span class="step-dot"></span><span>2</span></button>
+        <button type="button" class="step-pill" data-step="analytics" onclick="switchPage('analytics')" id="step-3"><span class="step-dot"></span><span>3</span></button>
       </div>
     </div>
 
-    <!-- نوار تاریخ -->
+    <!-- نوار تاریخ با نمایش هم‌زمان شمسی و میلادی -->
     <div class="date-strip no-print">
       <div class="date-controls">
         <div>
-          <label style="margin-bottom:4px;" id="lbl-main-date">تاریخ</label>
-          <div id="greg-date-wrap" style="width:185px;">
+          <label style="margin-bottom:4px;" id="lbl-greg-date">تاریخ میلادی</label>
+          <div style="width:170px;">
             <input type="date" id="main-date" onchange="onGregDateChange()" />
           </div>
-          <div id="jalali-date-wrap" class="jalali-picker-row hidden">
+        </div>
+        <div>
+          <label style="margin-bottom:4px;" id="lbl-jalali-date">تاریخ شمسی</label>
+          <div class="jalali-picker-row">
             <select id="j-year" onchange="onJalaliPickerChange()"></select>
             <select id="j-month" onchange="onJalaliPickerChange()"></select>
             <select id="j-day" onchange="onJalaliPickerChange()"></select>
           </div>
         </div>
-        <button type="button" class="outline" onclick="toggleCalendarSystem()" id="btn-cal-system">📅 شمسی</button>
         <button type="button" class="outline" onclick="setTodayDate()" id="btn-today">امروز</button>
       </div>
       <div>
-        <h3 style="margin:0;" id="date-display-label">تاریخ فعال</h3>
-        <p class="subtitle">همه بخش‌ها با این تاریخ همگام می‌شوند</p>
+        <h3 style="margin:0;" id="date-strip-heading">تاریخ فعال گزارش و کارها</h3>
+        <div class="dual-date-badges">
+          <span class="date-chip emerald" id="badge-jalali">شمسی: -</span>
+          <span class="date-chip" id="badge-greg">میلادی: -</span>
+        </div>
       </div>
     </div>
 
-    <!-- صفحه ۱: کارهای امروز -->
+    <!-- ==================== صفحه ۱: کارهای امروز + ثبت زمان + دسته‌بندی‌ها ==================== -->
     <section id="page-todo" class="card">
-      <h2>کارهای امروز</h2>
-      <p class="subtitle">کارهای مهم روز را اضافه کنید و پس از انجام تیک بزنید</p>
+      <h2 id="p1-title">کارهای امروز</h2>
+      <p class="subtitle" id="p1-sub">کارهای روزانه را اضافه کنید و پس از انجام تیک بزنید</p>
+
       <div class="todo-add-row no-print">
         <input type="text" id="todo-input" placeholder="عنوان کار جدید..." onkeydown="if(event.key==='Enter') addTodo()" />
-        <button type="button" class="success" onclick="addTodo()">+ افزودن کار</button>
+        <button type="button" class="success" onclick="addTodo()" id="btn-add-todo">+ افزودن کار</button>
       </div>
       <ul id="todo-list" class="todo-list"></ul>
-    </section>
 
-    <!-- صفحه ۲: ثبت زمان -->
-    <section id="page-daily" class="card hidden">
-      <h2>ثبت زمان و دسته‌بندی</h2>
-      <p class="subtitle">فعالیت‌ها را با زمان شروع و پایان یا تایمر زنده ثبت کنید</p>
+      <!-- بخش ثبت زمان به ترتیب خواسته شده: ساعت شروع -> ساعت پایان -> دسته‌بندی -> توضیحات -> ثبت -->
+      <div style="margin-top:28px; padding-top:22px; border-top:1px solid var(--border);">
+        <h3 id="time-sec-title">ثبت زمان فعالیت‌ها</h3>
+        <p class="subtitle" id="time-sec-sub">ابتدا ساعت شروع و پایان را مشخص کنید، سپس دسته‌بندی و توضیحات را وارد کرده و ثبت کنید</p>
 
-      <div class="helper-bar no-print">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span class="timer-display" id="timer-display">00:00:00</span>
-          <button type="button" class="success" onclick="startTimer()">شروع</button>
-          <button type="button" class="outline" onclick="pauseTimer()">مکث</button>
-          <button type="button" class="outline" onclick="resetTimer()">صفر کردن</button>
-        </div>
-        <button type="button" class="outline" onclick="applyTimerToForm()">انتقال به فرم ثبت</button>
-      </div>
-
-      <div class="grid-form">
-        <div>
-          <label>دسته‌بندی</label>
-          <select id="entry-category"></select>
-        </div>
-        <div>
-          <label>عنوان فعالیت</label>
-          <input type="text" id="entry-title" placeholder="مثلاً مطالعه یا کدنویسی" />
-        </div>
-        <div>
-          <label>شروع</label>
-          <input type="time" id="entry-start" value="09:00" />
-        </div>
-        <div>
-          <label>پایان</label>
-          <input type="time" id="entry-end" value="10:30" />
-        </div>
-        <div>
-          <button type="button" style="width:100%;" onclick="addTimeEntry()">ثبت زمان</button>
-        </div>
-      </div>
-      <div id="entry-msg" class="notice"></div>
-
-      <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);" class="no-print">
-        <h4>افزودن دسته‌بندی جدید</h4>
-        <div class="grid-form">
+        <div class="time-entry-row" style="margin-top:14px;">
           <div>
-            <label>نام دسته</label>
-            <input type="text" id="new-cat-name" placeholder="مثلاً ورزش" />
+            <label id="lbl-start">ساعت شروع</label>
+            <input type="time" id="entry-start" value="09:00" />
           </div>
           <div>
-            <label>آیکون</label>
-            <input type="text" id="new-cat-icon" value="⚡" maxlength="4" />
+            <label id="lbl-end">ساعت پایان</label>
+            <input type="time" id="entry-end" value="10:30" />
           </div>
           <div>
-            <label>رنگ</label>
-            <input type="color" id="new-cat-color" value="#818cf8" style="padding:4px;" />
+            <label id="lbl-cat">دسته‌بندی</label>
+            <select id="entry-category"></select>
           </div>
           <div>
-            <button type="button" class="outline" style="width:100%;" onclick="addCategory()">+ افزودن دسته</button>
+            <label id="lbl-desc">توضیحات</label>
+            <input type="text" id="entry-desc" placeholder="توضیحات فعالیت..." />
+          </div>
+          <div>
+            <button type="button" class="success" style="width:100%;" onclick="addTimeEntry()" id="btn-save-entry">ثبت</button>
           </div>
         </div>
-      </div>
+        <div id="entry-msg" class="notice"></div>
 
-      <div style="margin-top:22px;">
-        <h4>فعالیت‌های ثبت‌شده در این تاریخ</h4>
-        <table>
-          <thead>
-            <tr>
-              <th>دسته</th>
-              <th>عنوان</th>
-              <th>بازه زمانی</th>
-              <th>مدت (دقیقه)</th>
-              <th class="no-print">حذف</th>
-            </tr>
-          </thead>
-          <tbody id="entries-tbody"></tbody>
-        </table>
+        <!-- مدیریت دسته‌بندی‌ها (افزودن، ویرایش آیکون/رنگ/نام، حذف) -->
+        <div style="margin-top:22px; padding:16px; border-radius:18px; background:var(--soft-box); border:1px solid var(--border);" class="no-print">
+          <h4 style="margin:0 0 10px 0;" id="cat-mgr-title">مدیریت دسته‌بندی‌ها (افزودن، ویرایش و حذف)</h4>
+
+          <div class="cat-manager-grid">
+            <div>
+              <label id="lbl-cat-name">نام دسته‌بندی</label>
+              <input type="text" id="new-cat-name" placeholder="مثلاً مطالعه" />
+            </div>
+            <div>
+              <label id="lbl-cat-icon">آیکون</label>
+              <input type="text" id="new-cat-icon" value="⚡" maxlength="4" style="text-align:center; font-size:18px;" />
+            </div>
+            <div>
+              <label id="lbl-cat-color">رنگ</label>
+              <input type="color" id="new-cat-color" value="#818cf8" style="padding:4px;" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" onclick="saveCategory()" id="btn-save-cat" style="flex:1;">+ ذخیره دسته</button>
+              <button type="button" class="outline hidden" onclick="cancelEditCategory()" id="btn-cancel-cat">لغو</button>
+            </div>
+          </div>
+
+          <div class="emoji-preset-bar" id="emoji-presets"></div>
+          <div class="cat-cards-list" id="categories-list-view"></div>
+        </div>
+
+        <!-- جدول فعالیت‌های ثبت‌شده امروز -->
+        <div style="margin-top:22px;">
+          <h4 id="entries-table-title">فعالیت‌های ثبت‌شده در تاریخ انتخابی</h4>
+          <table>
+            <thead>
+              <tr>
+                <th id="th-time">بازه زمانی</th>
+                <th id="th-cat">دسته‌بندی</th>
+                <th id="th-desc">توضیحات</th>
+                <th id="th-dur">مدت (دقیقه)</th>
+                <th class="no-print" id="th-del">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="entries-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- صفحه ۳: شکرگزاری و افتخارات -->
+    <!-- ==================== صفحه ۲: شکرگزاری و افتخارات ==================== -->
     <section id="page-gratitude" class="card hidden">
-      <h2>شکرگزاری و افتخارات روزانه</h2>
-      <p class="subtitle">نکات قدردانی و موفقیت‌های امروز را بنویسید</p>
+      <h2 id="p2-title">شکرگزاری و افتخارات</h2>
+      <p class="subtitle" id="p2-sub">نکات قدردانی و موفقیت‌های امروز را بنویسید</p>
 
       <div class="grid-2" style="margin-top:16px;">
         <div class="card" style="margin-bottom:0;">
-          <h3>شکرگزاری امروز</h3>
+          <h3 id="g-box-title">شکرگزاری امروز</h3>
           <div class="numbered-slots" id="gratitude-slots"></div>
         </div>
         <div class="card" style="margin-bottom:0;">
-          <h3>افتخارات و دستاوردها</h3>
+          <h3 id="w-box-title">افتخارات و دستاوردها</h3>
           <div class="numbered-slots" id="wins-slots"></div>
         </div>
       </div>
 
       <div style="margin-top:16px;" class="no-print">
-        <button type="button" class="success" onclick="saveGratitudeAndWins()">ذخیره یادداشت‌های امروز</button>
+        <button type="button" class="success" onclick="saveGratitudeAndWins()" id="btn-save-gw">ذخیره یادداشت‌های امروز</button>
         <span id="gratitude-msg" class="notice" style="margin-inline-start:12px;"></span>
       </div>
 
       <div style="margin-top:24px;">
-        <h4>سوابق ذخیره‌شده</h4>
+        <h4 id="gw-hist-title">سوابق ذخیره‌شده</h4>
         <div id="gratitude-history"></div>
       </div>
     </section>
 
-    <!-- صفحه ۴: جداول و نمودارها -->
+    <!-- ==================== صفحه ۳: جداول و نمودارها ==================== -->
     <section id="page-analytics" class="card hidden">
-      <h2>جداول و نمودارها</h2>
-      <p class="subtitle">تحلیل توزیع زمان بر اساس دسته‌بندی‌ها در تاریخ انتخاب‌شده</p>
+      <h2 id="p3-title">جداول و نمودارها</h2>
+      <p class="subtitle" id="p3-sub">تحلیل توزیع زمان بر اساس دسته‌بندی‌ها در تاریخ انتخاب‌شده</p>
 
       <div class="grid-2" style="margin-top:16px;">
         <div class="card" style="margin-bottom:0;">
-          <h4>نمودار زمانی (دقیقه)</h4>
+          <h4 id="chart-card-title">نمودار زمانی (دقیقه)</h4>
           <div class="chart-box">
             <canvas id="timeChart"></canvas>
           </div>
         </div>
         <div class="card" style="margin-bottom:0;">
-          <h4>خلاصه دسته‌بندی‌ها</h4>
+          <h4 id="summary-card-title">خلاصه دسته‌بندی‌ها</h4>
           <table>
             <thead>
               <tr>
-                <th>دسته‌بندی</th>
-                <th>تعداد</th>
-                <th>مجموع دقیقه</th>
-                <th>ساعت</th>
+                <th id="th-s-cat">دسته‌بندی</th>
+                <th id="th-s-cnt">تعداد</th>
+                <th id="th-s-min">مجموع دقیقه</th>
+                <th id="th-s-hr">ساعت</th>
               </tr>
             </thead>
             <tbody id="analytics-tbody"></tbody>
@@ -761,7 +818,6 @@
 </div>
 
 <script>
-  // در صورت نیاز به اتصال Supabase، آدرس و کلید را اینجا قرار دهید:
   const SUPABASE_URL = "";
   const SUPABASE_ANON_KEY = "";
   const sb = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase)
@@ -770,22 +826,248 @@
 
   let currentUser = null;
   let currentPage = "todo";
-  let isJalali = false;
   let lang = "fa";
-
-  let timerSec = 0;
-  let timerInterval = null;
+  let editingCategoryIndex = null;
   let chartInstance = null;
+
+  const presetIcons = ["⚡", "💼", "📚", "🏃", "🌿", "🎯", "💡", "🎨", "🧘", "🛠️", "📱", "☕"];
 
   const defaultCategories = [
     { name: "کار و پروژه", icon: "💼", color: "#6366f1" },
     { name: "مطالعه و یادگیری", icon: "📚", color: "#a855f7" },
     { name: "ورزش و سلامت", icon: "🏃", color: "#10b981" },
-    { name: "استراحت و خانواده", icon: "🌿", color: "#ec4899" }
+    { name: "استراحت و خانواده", icon: "🌿", color: "#f472b6" }
   ];
 
+  const i18n = {
+    fa: {
+      heroMain: 'دفترچه <span class="hero-gradient-word">فراوانی و زمان</span>',
+      heroPill: "روز پربرکتی داشته باشی همسفر",
+      langBtn: "🌐 English",
+      loginTitle: "ورود به دفترچه زمان",
+      loginSub: "نام کاربری و رمز عبور خود را وارد کنید",
+      lblUser: "نام کاربری",
+      lblPass: "رمز عبور",
+      loginBtn: "ورود به صفحه اصلی",
+      appTitle: "دفترچه ثبت و تحلیل زمان",
+      userPrefix: "کاربر:",
+      exportBtn: "📥 خروجی CSV",
+      printBtn: "🖨️ چاپ",
+      logoutBtn: "خروج",
+      navTodo: "✓ ۱. کارهای امروز و ثبت زمان",
+      navGratitude: "🙏 ۲. شکرگزاری و افتخارات",
+      navAnalytics: "📈 ۳. جداول و نمودارها",
+      lblGreg: "تاریخ میلادی",
+      lblJalali: "تاریخ شمسی",
+      btnToday: "امروز",
+      dateHeading: "تاریخ فعال گزارش و کارها",
+      p1Title: "کارهای امروز",
+      p1Sub: "کارهای روزانه را اضافه کنید و پس از انجام تیک بزنید",
+      todoPlaceholder: "عنوان کار جدید...",
+      btnAddTodo: "+ افزودن کار",
+      timeSecTitle: "ثبت زمان فعالیت‌ها",
+      timeSecSub: "ابتدا ساعت شروع و پایان را مشخص کنید، سپس دسته‌بندی و توضیحات را وارد کرده و ثبت کنید",
+      lblStart: "ساعت شروع",
+      lblEnd: "ساعت پایان",
+      lblCat: "دسته‌بندی",
+      lblDesc: "توضیحات",
+      descPlaceholder: "توضیحات فعالیت...",
+      btnSaveEntry: "ثبت",
+      catMgrTitle: "مدیریت دسته‌بندی‌ها (افزودن، ویرایش و حذف)",
+      lblCatName: "نام دسته‌بندی",
+      catNamePlaceholder: "مثلاً مطالعه",
+      lblCatIcon: "آیکون",
+      lblCatColor: "رنگ",
+      btnSaveCat: "+ ذخیره دسته",
+      btnCancelCat: "لغو",
+      entriesTableTitle: "فعالیت‌های ثبت‌شده در تاریخ انتخابی",
+      thTime: "بازه زمانی",
+      thCat: "دسته‌بندی",
+      thDesc: "توضیحات",
+      thDur: "مدت (دقیقه)",
+      thDel: "حذف",
+      p2Title: "شکرگزاری و افتخارات",
+      p2Sub: "نکات قدردانی و موفقیت‌های امروز را بنویسید",
+      gBoxTitle: "شکرگزاری امروز",
+      wBoxTitle: "افتخارات و دستاوردها",
+      btnSaveGw: "ذخیره یادداشت‌های امروز",
+      gwHistTitle: "سوابق ذخیره‌شده",
+      p3Title: "جداول و نمودارها",
+      p3Sub: "تحلیل توزیع زمان بر اساس دسته‌بندی‌ها در تاریخ انتخاب‌شده",
+      chartCardTitle: "نمودار زمانی (دقیقه)",
+      summaryCardTitle: "خلاصه دسته‌بندی‌ها",
+      thSCat: "دسته‌بندی",
+      thSCnt: "تعداد",
+      thSMin: "مجموع دقیقه",
+      thSHr: "ساعت",
+      pages: {
+        todo: { badge: "1 / 3", title: "صفحه ۱: کارهای امروز و ثبت زمان", desc: "ثبت و تیک زدن کارهای روزانه، مدیریت دسته‌بندی‌ها و ثبت زمان فعالیت‌ها" },
+        gratitude: { badge: "2 / 3", title: "صفحه ۲: شکرگزاری و افتخارات", desc: "یادداشت نکات قدردانی و موفقیت‌ها" },
+        analytics: { badge: "3 / 3", title: "صفحه ۳: جداول و نمودارها", desc: "بررسی آماری و نمودار زمان" }
+      }
+    },
+    en: {
+      heroMain: 'Abundance & <span class="hero-gradient-word">Time Journal</span>',
+      heroPill: "Have a productive day, traveler",
+      langBtn: "🌐 فارسی",
+      loginTitle: "Sign in to Time Journal",
+      loginSub: "Enter your username and password",
+      lblUser: "Username",
+      lblPass: "Password",
+      loginBtn: "Sign In",
+      appTitle: "Time Tracking & Analytics Journal",
+      userPrefix: "User:",
+      exportBtn: "📥 Export CSV",
+      printBtn: "🖨️ Print",
+      logoutBtn: "Logout",
+      navTodo: "✓ 1. Today's Tasks & Time Log",
+      navGratitude: "🙏 2. Gratitude & Wins",
+      navAnalytics: "📈 3. Tables & Charts",
+      lblGreg: "Gregorian Date",
+      lblJalali: "Jalali Date",
+      btnToday: "Today",
+      dateHeading: "Active Report & Task Date",
+      p1Title: "Today's Tasks",
+      p1Sub: "Add daily tasks and check them off as you complete them",
+      todoPlaceholder: "New task title...",
+      btnAddTodo: "+ Add Task",
+      timeSecTitle: "Log Activity Time",
+      timeSecSub: "Set start and end time first, then choose category, add description, and save",
+      lblStart: "Start Time",
+      lblEnd: "End Time",
+      lblCat: "Category",
+      lblDesc: "Description",
+      descPlaceholder: "Activity description...",
+      btnSaveEntry: "Save",
+      catMgrTitle: "Category Manager (Add, Edit & Delete)",
+      lblCatName: "Category Name",
+      catNamePlaceholder: "e.g. Study",
+      lblCatIcon: "Icon",
+      lblCatColor: "Color",
+      btnSaveCat: "+ Save Category",
+      btnCancelCat: "Cancel",
+      entriesTableTitle: "Logged Activities for Selected Date",
+      thTime: "Time Range",
+      thCat: "Category",
+      thDesc: "Description",
+      thDur: "Duration (min)",
+      thDel: "Delete",
+      p2Title: "Gratitude & Wins",
+      p2Sub: "Write down what you are grateful for and today's achievements",
+      gBoxTitle: "Today's Gratitude",
+      wBoxTitle: "Wins & Achievements",
+      btnSaveGw: "Save Today's Notes",
+      gwHistTitle: "Saved History",
+      p3Title: "Tables & Charts",
+      p3Sub: "Time distribution analysis by category for the selected date",
+      chartCardTitle: "Time Chart (Minutes)",
+      summaryCardTitle: "Category Summary",
+      thSCat: "Category",
+      thSCnt: "Count",
+      thSMin: "Total Minutes",
+      thSHr: "Hours",
+      pages: {
+        todo: { badge: "1 / 3", title: "Page 1: Today's Tasks & Time Log", desc: "Daily checklist, category manager, and activity time logging" },
+        gratitude: { badge: "2 / 3", title: "Page 2: Gratitude & Wins", desc: "Daily gratitude items and personal wins" },
+        analytics: { badge: "3 / 3", title: "Page 3: Tables & Charts", desc: "Time statistics and visual breakdown" }
+      }
+    }
+  };
+
+  function applyTranslations() {
+    const t = i18n[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+
+    document.getElementById("hero-main-title").innerHTML = t.heroMain;
+    document.getElementById("hero-pill-text").textContent = t.heroPill;
+    document.getElementById("lang-btn-login").textContent = t.langBtn;
+    document.getElementById("lang-btn-app").textContent = t.langBtn;
+
+    document.getElementById("login-title").textContent = t.loginTitle;
+    document.getElementById("login-subtitle").textContent = t.loginSub;
+    document.getElementById("lbl-username").textContent = t.lblUser;
+    document.getElementById("lbl-password").textContent = t.lblPass;
+    document.getElementById("login-btn").textContent = t.loginBtn;
+
+    document.getElementById("app-title").textContent = t.appTitle;
+    document.getElementById("user-label-prefix").textContent = t.userPrefix;
+    document.getElementById("btn-export").textContent = t.exportBtn;
+    document.getElementById("btn-print").textContent = t.printBtn;
+    document.getElementById("btn-logout").textContent = t.logoutBtn;
+
+    document.getElementById("nav-todo").textContent = t.navTodo;
+    document.getElementById("nav-gratitude").textContent = t.navGratitude;
+    document.getElementById("nav-analytics").textContent = t.navAnalytics;
+
+    document.getElementById("lbl-greg-date").textContent = t.lblGreg;
+    document.getElementById("lbl-jalali-date").textContent = t.lblJalali;
+    document.getElementById("btn-today").textContent = t.btnToday;
+    document.getElementById("date-strip-heading").textContent = t.dateHeading;
+
+    document.getElementById("p1-title").textContent = t.p1Title;
+    document.getElementById("p1-sub").textContent = t.p1Sub;
+    document.getElementById("todo-input").placeholder = t.todoPlaceholder;
+    document.getElementById("btn-add-todo").textContent = t.btnAddTodo;
+
+    document.getElementById("time-sec-title").textContent = t.timeSecTitle;
+    document.getElementById("time-sec-sub").textContent = t.timeSecSub;
+    document.getElementById("lbl-start").textContent = t.lblStart;
+    document.getElementById("lbl-end").textContent = t.lblEnd;
+    document.getElementById("lbl-cat").textContent = t.lblCat;
+    document.getElementById("lbl-desc").textContent = t.lblDesc;
+    document.getElementById("entry-desc").placeholder = t.descPlaceholder;
+    document.getElementById("btn-save-entry").textContent = t.btnSaveEntry;
+
+    document.getElementById("cat-mgr-title").textContent = t.catMgrTitle;
+    document.getElementById("lbl-cat-name").textContent = t.lblCatName;
+    document.getElementById("new-cat-name").placeholder = t.catNamePlaceholder;
+    document.getElementById("lbl-cat-icon").textContent = t.lblCatIcon;
+    document.getElementById("lbl-cat-color").textContent = t.lblCatColor;
+    document.getElementById("btn-save-cat").textContent = editingCategoryIndex !== null
+      ? (lang === "fa" ? "✓ بروزرسانی دسته" : "✓ Update Category")
+      : t.btnSaveCat;
+    document.getElementById("btn-cancel-cat").textContent = t.btnCancelCat;
+
+    document.getElementById("entries-table-title").textContent = t.entriesTableTitle;
+    document.getElementById("th-time").textContent = t.thTime;
+    document.getElementById("th-cat").textContent = t.thCat;
+    document.getElementById("th-desc").textContent = t.thDesc;
+    document.getElementById("th-dur").textContent = t.thDur;
+    document.getElementById("th-del").textContent = t.thDel;
+
+    document.getElementById("p2-title").textContent = t.p2Title;
+    document.getElementById("p2-sub").textContent = t.p2Sub;
+    document.getElementById("g-box-title").textContent = t.gBoxTitle;
+    document.getElementById("w-box-title").textContent = t.wBoxTitle;
+    document.getElementById("btn-save-gw").textContent = t.btnSaveGw;
+    document.getElementById("gw-hist-title").textContent = t.gwHistTitle;
+
+    document.getElementById("p3-title").textContent = t.p3Title;
+    document.getElementById("p3-sub").textContent = t.p3Sub;
+    document.getElementById("chart-card-title").textContent = t.chartCardTitle;
+    document.getElementById("summary-card-title").textContent = t.summaryCardTitle;
+    document.getElementById("th-s-cat").textContent = t.thSCat;
+    document.getElementById("th-s-cnt").textContent = t.thSCnt;
+    document.getElementById("th-s-min").textContent = t.thSMin;
+    document.getElementById("th-s-hr").textContent = t.thSHr;
+
+    const pm = t.pages[currentPage];
+    document.getElementById("indicator-step-badge").textContent = pm.badge;
+    document.getElementById("indicator-title").textContent = pm.title;
+    document.getElementById("indicator-desc").textContent = pm.desc;
+
+    syncDatesDisplay();
+    if (currentUser) refreshCurrentPage();
+  }
+
+  function toggleLanguage() {
+    lang = lang === "fa" ? "en" : "fa";
+    applyTranslations();
+  }
+
   function storageKey(part) {
-    return `time_journal_${currentUser || "guest"}_${part}`;
+    return `tj_v2_${currentUser || "guest"}_${part}`;
   }
 
   function loadData(part, fallback) {
@@ -810,7 +1092,6 @@
     return document.getElementById("main-date").value || todayISO();
   }
 
-  // تبدیل ساده میلادی به شمسی و برعکس
   function gregorianToJalali(gy, gm, gd) {
     const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
     let jy = (gy > 1600) ? 979 : 0;
@@ -864,22 +1145,27 @@
     for (let y = 1400; y <= 1410; y++) ySel.add(new Option(y, y));
     for (let m = 1; m <= 12; m++) mSel.add(new Option(m, m));
     for (let d = 1; d <= 31; d++) dSel.add(new Option(d, d));
-    syncJalaliFromGreg();
+    syncDatesDisplay();
   }
 
-  function syncJalaliFromGreg() {
-    const [gy, gm, gd] = getActiveDate().split("-").map(Number);
+  function syncDatesDisplay() {
+    const gStr = getActiveDate();
+    const [gy, gm, gd] = gStr.split("-").map(Number);
     const [jy, jm, jd] = gregorianToJalali(gy, gm, gd);
-    document.getElementById("j-year").value = jy;
-    document.getElementById("j-month").value = jm;
-    document.getElementById("j-day").value = jd;
-    document.getElementById("date-display-label").textContent = isJalali
-      ? `تاریخ شمسی: ${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`
-      : `تاریخ میلادی: ${getActiveDate()}`;
+    const jStr = `${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`;
+
+    if (document.getElementById("j-year").options.length) {
+      document.getElementById("j-year").value = jy;
+      document.getElementById("j-month").value = jm;
+      document.getElementById("j-day").value = jd;
+    }
+
+    document.getElementById("badge-jalali").textContent = (lang === "fa" ? `شمسی: ${jStr}` : `Jalali: ${jStr}`);
+    document.getElementById("badge-greg").textContent = (lang === "fa" ? `میلادی: ${gStr}` : `Gregorian: ${gStr}`);
   }
 
   function onGregDateChange() {
-    syncJalaliFromGreg();
+    syncDatesDisplay();
     refreshCurrentPage();
   }
 
@@ -889,38 +1175,23 @@
     const jd = Number(document.getElementById("j-day").value);
     const [gy, gm, gd] = jalaliToGregorian(jy, jm, jd);
     document.getElementById("main-date").value = `${gy}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
-    syncJalaliFromGreg();
+    syncDatesDisplay();
     refreshCurrentPage();
-  }
-
-  function toggleCalendarSystem() {
-    isJalali = !isJalali;
-    document.getElementById("greg-date-wrap").classList.toggle("hidden", isJalali);
-    document.getElementById("jalali-date-wrap").classList.toggle("hidden", !isJalali);
-    document.getElementById("btn-cal-system").textContent = isJalali ? "📅 میلادی" : "📅 شمسی";
-    syncJalaliFromGreg();
   }
 
   function setTodayDate() {
     document.getElementById("main-date").value = todayISO();
-    syncJalaliFromGreg();
+    syncDatesDisplay();
     refreshCurrentPage();
-  }
-
-  function toggleLanguage() {
-    lang = (lang === "fa") ? "en" : "fa";
-    document.documentElement.lang = lang;
-    document.documentElement.dir = (lang === "fa") ? "rtl" : "ltr";
-    const label = (lang === "fa") ? "🌐 English" : "🌐 فارسی";
-    document.getElementById("lang-btn-login").textContent = label;
-    document.getElementById("lang-btn-app").textContent = label;
   }
 
   function login() {
     const u = document.getElementById("username").value.trim();
     const p = document.getElementById("password").value.trim();
     if (!u || !p) {
-      document.getElementById("login-error").textContent = "لطفاً نام کاربری و رمز عبور را وارد کنید.";
+      document.getElementById("login-error").textContent = lang === "fa"
+        ? "لطفاً نام کاربری و رمز عبور را وارد کنید."
+        : "Please enter username and password.";
       return;
     }
     currentUser = u;
@@ -933,6 +1204,7 @@
     }
     initJalaliPickers();
     initSlots();
+    renderEmojiPresets();
     refreshCurrentPage();
   }
 
@@ -942,35 +1214,34 @@
     document.getElementById("login-view").classList.remove("hidden");
   }
 
-  const pageMeta = {
-    todo: { badge: "1 / 4", title: "صفحه ۱: کارهای امروز", desc: "ثبت و تیک زدن کارهای روزانه" },
-    daily: { badge: "2 / 4", title: "صفحه ۲: تاریخ و ثبت زمان", desc: "ثبت بازه زمانی فعالیت‌ها و تایمر" },
-    gratitude: { badge: "3 / 4", title: "صفحه ۳: شکرگزاری و افتخارات", desc: "یادداشت نکات قدردانی و موفقیت‌ها" },
-    analytics: { badge: "4 / 4", title: "صفحه ۴: جداول و نمودارها", desc: "بررسی آماری و نمودار زمان" }
-  };
-
   function switchPage(page) {
     currentPage = page;
-    ["todo", "daily", "gratitude", "analytics"].forEach(p => {
+    ["todo", "gratitude", "analytics"].forEach(p => {
       document.getElementById(`page-${p}`).classList.toggle("hidden", p !== page);
       document.getElementById(`nav-${p}`).classList.toggle("active", p === page);
     });
     document.querySelectorAll(".step-pill").forEach(el => {
       el.classList.toggle("active", el.dataset.step === page);
     });
-    const m = pageMeta[page];
-    document.getElementById("indicator-step-badge").textContent = m.badge;
-    document.getElementById("indicator-title").textContent = m.title;
-    document.getElementById("indicator-desc").textContent = m.desc;
+    const pm = i18n[lang].pages[page];
+    document.getElementById("indicator-step-badge").textContent = pm.badge;
+    document.getElementById("indicator-title").textContent = pm.title;
+    document.getElementById("indicator-desc").textContent = pm.desc;
     refreshCurrentPage();
   }
 
   function refreshCurrentPage() {
     if (!currentUser) return;
-    if (currentPage === "todo") renderTodos();
-    if (currentPage === "daily") { renderCategories(); renderEntries(); }
-    if (currentPage === "gratitude") { loadGratitudeFormForDate(); renderGratitudeHistory(); }
-    if (currentPage === "analytics") renderAnalytics();
+    if (currentPage === "todo") {
+      renderTodos();
+      renderCategoriesUI();
+      renderEntries();
+    } else if (currentPage === "gratitude") {
+      loadGratitudeFormForDate();
+      renderGratitudeHistory();
+    } else if (currentPage === "analytics") {
+      renderAnalytics();
+    }
   }
 
   // --- کارهای امروز ---
@@ -988,7 +1259,7 @@
           <input type="checkbox" class="todo-tick-box" ${item.done ? "checked" : ""} onchange="toggleTodo(${idx})" />
           <span class="${item.done ? "todo-done-text" : ""}">${escapeHtml(item.text)}</span>
         </label>
-        <button type="button" class="danger" onclick="deleteTodo(${idx})">حذف</button>
+        <button type="button" class="danger" onclick="deleteTodo(${idx})">${lang === "fa" ? "حذف" : "Delete"}</button>
       `;
       ul.appendChild(li);
     });
@@ -1027,70 +1298,116 @@
     }
   }
 
-  // --- تایمر و ثبت زمان ---
-  function formatSec(sec) {
-    const h = String(Math.floor(sec / 3600)).padStart(2, "0");
-    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-    const s = String(sec % 60).padStart(2, "0");
-    return `${h}:${m}:${s}`;
-  }
-
-  function startTimer() {
-    if (timerInterval) return;
-    timerInterval = setInterval(() => {
-      timerSec++;
-      document.getElementById("timer-display").textContent = formatSec(timerSec);
-    }, 1000);
-  }
-
-  function pauseTimer() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-
-  function resetTimer() {
-    pauseTimer();
-    timerSec = 0;
-    document.getElementById("timer-display").textContent = "00:00:00";
-  }
-
-  function applyTimerToForm() {
-    const mins = Math.max(1, Math.round(timerSec / 60));
-    const startVal = document.getElementById("entry-start").value || "09:00";
-    const [sh, sm] = startVal.split(":").map(Number);
-    const totalEnd = sh * 60 + sm + mins;
-    const eh = String(Math.floor(totalEnd / 60) % 24).padStart(2, "0");
-    const em = String(totalEnd % 60).padStart(2, "0");
-    document.getElementById("entry-end").value = `${eh}:${em}`;
-  }
-
+  // --- مدیریت دسته‌بندی‌ها (افزودن، ویرایش آیکون/رنگ/نام، حذف) ---
   function getCategories() {
     return loadData("categories", defaultCategories);
   }
 
-  function renderCategories() {
+  function renderEmojiPresets() {
+    const bar = document.getElementById("emoji-presets");
+    const curIcon = document.getElementById("new-cat-icon").value.trim();
+    bar.innerHTML = "";
+    presetIcons.forEach(ic => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `emoji-chip ${curIcon === ic ? "active" : ""}`;
+      btn.textContent = ic;
+      btn.onclick = () => {
+        document.getElementById("new-cat-icon").value = ic;
+        renderEmojiPresets();
+      };
+      bar.appendChild(btn);
+    });
+  }
+
+  function renderCategoriesUI() {
     const cats = getCategories();
+    const prevSelected = document.getElementById("entry-category").value;
     const sel = document.getElementById("entry-category");
     sel.innerHTML = "";
     cats.forEach(c => {
       sel.add(new Option(`${c.icon} ${c.name}`, c.name));
     });
+    if (prevSelected && cats.some(c => c.name === prevSelected)) {
+      sel.value = prevSelected;
+    }
+
+    const listWrap = document.getElementById("categories-list-view");
+    listWrap.innerHTML = "";
+    cats.forEach((c, idx) => {
+      const pill = document.createElement("div");
+      pill.className = "cat-pill-item";
+      pill.style.borderColor = `${c.color}88`;
+      pill.innerHTML = `
+        <span style="color:${c.color}; font-size:15px;">${escapeHtml(c.icon)}</span>
+        <span>${escapeHtml(c.name)}</span>
+        <span style="width:10px; height:10px; border-radius:50%; background:${c.color}; display:inline-block;"></span>
+        <button type="button" class="outline sm" onclick="startEditCategory(${idx})">${lang === "fa" ? "ویرایش" : "Edit"}</button>
+        <button type="button" class="danger sm" onclick="deleteCategory(${idx})">×</button>
+      `;
+      listWrap.appendChild(pill);
+    });
   }
 
-  function addCategory() {
+  function saveCategory() {
     const name = document.getElementById("new-cat-name").value.trim();
-    const icon = document.getElementById("new-cat-icon").value.trim() || "✨";
+    const icon = document.getElementById("new-cat-icon").value.trim() || "⚡";
     const color = document.getElementById("new-cat-color").value || "#818cf8";
     if (!name) return;
+
     const cats = getCategories();
-    if (!cats.some(c => c.name === name)) {
+    if (editingCategoryIndex !== null && cats[editingCategoryIndex]) {
+      const oldName = cats[editingCategoryIndex].name;
+      cats[editingCategoryIndex] = { name, icon, color };
+      // بروزرسانی نام دسته در سوابق ثبت‌شده
+      const allEntries = loadData("entries", {});
+      Object.keys(allEntries).forEach(d => {
+        allEntries[d] = allEntries[d].map(e => e.category === oldName ? { ...e, category: name } : e);
+      });
+      saveData("entries", allEntries);
+      editingCategoryIndex = null;
+    } else {
       cats.push({ name, icon, color });
-      saveData("categories", cats);
     }
+
+    saveData("categories", cats);
     document.getElementById("new-cat-name").value = "";
-    renderCategories();
+    document.getElementById("btn-cancel-cat").classList.add("hidden");
+    document.getElementById("btn-save-cat").textContent = i18n[lang].btnSaveCat;
+    renderCategoriesUI();
+    renderEntries();
   }
 
+  function startEditCategory(idx) {
+    const cats = getCategories();
+    const c = cats[idx];
+    if (!c) return;
+    editingCategoryIndex = idx;
+    document.getElementById("new-cat-name").value = c.name;
+    document.getElementById("new-cat-icon").value = c.icon;
+    document.getElementById("new-cat-color").value = c.color;
+    document.getElementById("btn-cancel-cat").classList.remove("hidden");
+    document.getElementById("btn-save-cat").textContent = lang === "fa" ? "✓ بروزرسانی دسته" : "✓ Update Category";
+    renderEmojiPresets();
+  }
+
+  function cancelEditCategory() {
+    editingCategoryIndex = null;
+    document.getElementById("new-cat-name").value = "";
+    document.getElementById("btn-cancel-cat").classList.add("hidden");
+    document.getElementById("btn-save-cat").textContent = i18n[lang].btnSaveCat;
+  }
+
+  function deleteCategory(idx) {
+    const cats = getCategories();
+    if (cats.length <= 1) return;
+    cats.splice(idx, 1);
+    saveData("categories", cats);
+    if (editingCategoryIndex === idx) cancelEditCategory();
+    renderCategoriesUI();
+  }
+
+  // --- ثبت زمان ---
   function calcMinutes(start, end) {
     const [sh, sm] = start.split(":").map(Number);
     const [eh, em] = end.split(":").map(Number);
@@ -1100,21 +1417,23 @@
   }
 
   function addTimeEntry() {
-    const category = document.getElementById("entry-category").value;
-    const title = document.getElementById("entry-title").value.trim() || category;
     const start = document.getElementById("entry-start").value;
     const end = document.getElementById("entry-end").value;
+    const category = document.getElementById("entry-category").value;
+    const desc = document.getElementById("entry-desc").value.trim() || category;
     if (!start || !end) return;
 
     const minutes = calcMinutes(start, end);
     const date = getActiveDate();
     const entries = loadData("entries", {});
     entries[date] = entries[date] || [];
-    entries[date].push({ id: Date.now(), category, title, start, end, minutes });
+    entries[date].push({ id: Date.now(), start, end, category, desc, minutes });
     saveData("entries", entries);
 
-    document.getElementById("entry-title").value = "";
-    document.getElementById("entry-msg").textContent = `ثبت شد (${minutes} دقیقه).`;
+    document.getElementById("entry-desc").value = "";
+    document.getElementById("entry-msg").textContent = lang === "fa"
+      ? `ثبت شد (${minutes} دقیقه).`
+      : `Saved (${minutes} min).`;
     renderEntries();
   }
 
@@ -1133,14 +1452,14 @@
     const tbody = document.getElementById("entries-tbody");
     tbody.innerHTML = "";
     entries.forEach(e => {
-      const catObj = cats.find(c => c.name === e.category) || { icon: "📌", color: "#818cf8" };
+      const catObj = cats.find(c => c.name === e.category) || { icon: "⚡", color: "#818cf8" };
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td><span class="badge" style="background:${catObj.color}22; color:${catObj.color};">${catObj.icon} ${escapeHtml(e.category)}</span></td>
-        <td>${escapeHtml(e.title)}</td>
         <td class="num-mono">${e.start} - ${e.end}</td>
+        <td><span class="badge" style="background:${catObj.color}22; color:${catObj.color}; border-color:${catObj.color}55;">${escapeHtml(catObj.icon)} ${escapeHtml(e.category)}</span></td>
+        <td>${escapeHtml(e.desc)}</td>
         <td class="num-mono">${e.minutes}</td>
-        <td class="no-print"><button type="button" class="danger" onclick="deleteEntry(${e.id})">حذف</button></td>
+        <td class="no-print"><button type="button" class="danger" onclick="deleteEntry(${e.id})">${lang === "fa" ? "حذف" : "Delete"}</button></td>
       `;
       tbody.appendChild(tr);
     });
@@ -1156,12 +1475,12 @@
       gWrap.innerHTML += `
         <div class="slot-row">
           <span class="slot-num">${i}</span>
-          <input type="text" id="g-slot-${i}" placeholder="مورد شکرگزاری ${i}..." />
+          <input type="text" id="g-slot-${i}" />
         </div>`;
       wWrap.innerHTML += `
         <div class="slot-row">
           <span class="slot-num">${i}</span>
-          <input type="text" id="w-slot-${i}" placeholder="موفقیت یا افتخار ${i}..." />
+          <input type="text" id="w-slot-${i}" />
         </div>`;
     }
   }
@@ -1188,7 +1507,7 @@
     const all = loadData("gratitude", {});
     all[date] = { gratitude, wins };
     saveData("gratitude", all);
-    document.getElementById("gratitude-msg").textContent = "ذخیره شد.";
+    document.getElementById("gratitude-msg").textContent = lang === "fa" ? "ذخیره شد." : "Saved.";
     renderGratitudeHistory();
   }
 
@@ -1204,8 +1523,8 @@
       div.className = "gratitude-item";
       div.innerHTML = `
         <div class="gratitude-meta"><strong>${d}</strong></div>
-        ${item.gratitude.length ? `<div><strong>شکرگزاری:</strong><ol class="numbered-list">${item.gratitude.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol></div>` : ""}
-        ${item.wins.length ? `<div style="margin-top:8px;"><strong>افتخارات:</strong><ol class="numbered-list">${item.wins.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol></div>` : ""}
+        ${item.gratitude.length ? `<div><strong>${lang === "fa" ? "شکرگزاری:" : "Gratitude:"}</strong><ol class="numbered-list">${item.gratitude.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol></div>` : ""}
+        ${item.wins.length ? `<div style="margin-top:8px;"><strong>${lang === "fa" ? "افتخارات:" : "Wins:"}</strong><ol class="numbered-list">${item.wins.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol></div>` : ""}
       `;
       wrap.appendChild(div);
     });
@@ -1231,14 +1550,14 @@
     const colors = [];
 
     Object.entries(summary).forEach(([catName, info]) => {
-      const catObj = cats.find(c => c.name === catName) || { icon: "📌", color: "#818cf8" };
-      labels.push(catName);
+      const catObj = cats.find(c => c.name === catName) || { icon: "⚡", color: "#818cf8" };
+      labels.push(`${catObj.icon} ${catName}`);
       values.push(info.mins);
       colors.push(catObj.color);
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${catObj.icon} ${escapeHtml(catName)}</td>
+        <td>${escapeHtml(catObj.icon)} ${escapeHtml(catName)}</td>
         <td class="num-mono">${info.count}</td>
         <td class="num-mono">${info.mins}</td>
         <td class="num-mono">${(info.mins / 60).toFixed(1)}</td>
@@ -1265,9 +1584,9 @@
   function exportCSV() {
     const date = getActiveDate();
     const entries = (loadData("entries", {})[date]) || [];
-    let csv = "\uFEFFDate,Category,Title,Start,End,Minutes\n";
+    let csv = "\uFEFFDate,Start,End,Category,Description,Minutes\n";
     entries.forEach(e => {
-      csv += `${date},"${e.category}","${e.title}",${e.start},${e.end},${e.minutes}\n`;
+      csv += `${date},${e.start},${e.end},"${e.category}","${e.desc}",${e.minutes}\n`;
     });
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -1285,6 +1604,8 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
+
+  applyTranslations();
 </script>
 </body>
 </html>
